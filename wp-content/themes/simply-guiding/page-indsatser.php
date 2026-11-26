@@ -1,4 +1,5 @@
 <?php
+if (isset($_GET['ny'])) { require __DIR__ . '/indsatser-ny.php'; return; }
 /* Indsatser (/indsatser/) – samme adresse og tekst som på det gamle site */
 get_header();
 get_template_part('template-parts/site-header');
