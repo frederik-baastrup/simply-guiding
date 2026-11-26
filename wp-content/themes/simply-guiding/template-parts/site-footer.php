@@ -22,7 +22,7 @@
           </nav>
           <nav class="sg-footer__col" aria-label="Academy">
             <p class="sg-footer__head">Academy</p>
-            <ul class="sg-footer__list"><li><a href="/loesninger/#academy">Academy</a></li><li><a href="/ips-konsulentuddannelse/">IPS Konsulentuddannelse</a></li><li><a href="/grundkursus-i-ips/">Grundkursus i IPS</a></li></ul>
+            <ul class="sg-footer__list"><li><a href="/academy/">Academy</a></li><li><a href="/ips-konsulentuddannelse/">IPS Konsulentuddannelse</a></li><li><a href="/grundkursus-i-ips/">Grundkursus i IPS</a></li></ul>
           </nav>
           <nav class="sg-footer__col" aria-label="Simply Guiding">
             <p class="sg-footer__head">Simply Guiding</p>
