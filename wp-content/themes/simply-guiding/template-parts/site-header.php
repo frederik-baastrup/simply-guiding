@@ -1,3 +1,4 @@
+<div class="sg-topbar" aria-hidden="true"><div class="sg-topbar__inner"></div></div>
 
 <header class="sg-header" id="sgHeader">
   <div class="sg-header__inner">
