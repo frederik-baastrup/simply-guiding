@@ -10,7 +10,7 @@ return [
   'why_img' => 'samtale-vindue.jpg',
   'why_lead' => 'Jobcentre ringer til os, når de …',
   'why_items' => [
-    'vil undgå uendelige afklaringsforløb og har brug for specialister i IPS og Supported Employment, der arbejder direkte mod løntimer',
+    'vil undgå uendelige afklaringsforløb og har brug for specialister, der arbejder direkte mod løntimer og skaber bæredygtig beskæftigelse',
     'har brug for ro i sagsbehandlingen og gennemskuelige statusnotater i god tid før opfølgningen',
     'står med en sag i hårdknude og har brug for en intensiv indsats i borgerens eget nærmiljø',
     'møder en borger, der ikke er »systemklar«, og har brug for en aktør, der tager udgangspunkt i den enkeltes situation',
@@ -22,7 +22,7 @@ return [
     'Bag vores forløb ligger mere end 10 års erfaring, høj metodefidelitet og en solid beskæftigelsesfaglighed.',
   ],
   'meet_points' => [
-    ['pin', 'Vi starter dér, hvor borgeren er', 'Borgeren behøver hverken at være færdigbehandlet i psykiatrien eller 100 % arbejdsmarkedsafklaret, når forløbet starter.'],
+    ['pin', 'Vi starter dér, hvor borgeren er', 'Borgeren behøver hverken at være i psykiatrisk behandling, færdigbehandlet eller 100 % arbejdsmarkedsafklaret, når forløbet starter.'],
     ['anchor', 'Der skal ro på', 'Simply Guiding agerer ekstern beskæftigelsesaktør, som borgeren og jobcenteret kan læne sig op ad, når gulvet vipper, og der er behov for en specialist med fokus på fremdrift.'],
     ['arrow', 'Farvel til uendelige afklaringsforløb', 'Vi arbejder altid henimod løntimer, uddannelse eller selvhjulpenhed. Vi stemmer ’nej tak’ til uendelige afklaringsforløb, og vi formulerer altid et konkret næste skridt for borgeren.'],
   ],

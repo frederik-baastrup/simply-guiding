@@ -115,7 +115,7 @@ $topics = [
         <p class="sg-gk-label">Afslutning</p>
         <h2 class="sg-h2" id="ipsValueTitle">Afslut med Fidelity og bliv Advanced Practitioner</h2>
       </div>
-      <p class="sg-gk3-fid__lead">Som afsluttende led kan der gennemføres en Fidelity-evaluering, udført af vores egne IPS-konsulenter – jeres blåstempling af, at I udfører IPS-indsatsen korrekt og effektivt.</p>
+      <p class="sg-gk3-fid__lead">Som afsluttende led kan der gennemføres en Fidelity-evaluering, udført af vores egne fidelity review-teams af erfarne supervisorer med mange års praksiserfaring – jeres blåstempling af, at I udfører IPS-indsatsen korrekt og effektivt.</p>
     </div>
     <ol class="sg-gk3-fid__steps sg-gk3-fid__steps--line">
       <li><span>01</span><p>Jeres indsats vurderes ud fra Fidelity-skalaen</p></li>

@@ -94,7 +94,8 @@
         c.addEventListener('mouseenter', function () { setActive(c); });
         c.addEventListener('focusin', function () { setActive(c); });
       });
-      // Det sidst valgte kort forbliver stort, når musen forlader kortene
+      // Når musen forlader kortene, folder Jobcentre (første kort) sig ud igen
+      cards.addEventListener('mouseleave', function () { setActive(list[0]); });
 
       // Mobil-karrusel: prikkerne nedenunder følger, hvilket kort man har swipet til
       var dots = document.getElementById('sgCardsDots');

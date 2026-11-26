@@ -6,7 +6,7 @@
   <section class="sg-hero" aria-label="Introduktion">
     <video class="sg-hero__video" src="<?php echo get_template_directory_uri(); ?>/assets/hero.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
     <div class="sg-hero__inner">
-      <h1>Et nyt ståsted<br> i livet til mennesket<br> bag borgeren</h1>
+      <h1>Et nyt ståsted<br> i livet</h1>
       <p class="sg-hero__lead">Simply Guiding hjælper mennesker i en sårbar situation tilbage til fællesskabet, til jobbet eller i uddannelse.</p>
       <div class="sg-hero__actions">
         <a class="sg-btn sg-btn--lg" href="/kontakt/">Book et uforpligtende møde</a>

@@ -100,9 +100,9 @@ $sol = [
     <div class="sg-sol__media"><img src="<?php echo esc_url($u); ?>/assets/gen-supervision.jpg" alt="Supervision med en erfaren supervisor og tre konsulenter" loading="lazy"></div>
     <div class="sg-sol__copy">
       <h3 class="sg-h2" id="sgSol5">Academy</h3>
-      <p>Simply Guiding har som den eneste private aktør i Danmark uddannet kommunale IPS-teams i landets jobcentre. Vores uddannelsesforløb spænder bredt, og giver mulighed for særligt tilrettelagte uddannelsesforløb, uanset om det er målrettet en enkelt konsulent eller et samlet IPS-team.</p>
+      <p>Simply Guiding afholder Danmarks mest omfattende IPS-uddannelse og uddanner som den eneste private aktør i Danmark kommunale IPS-teams i landets jobcentre. Vores uddannelsesforløb spænder bredt, og giver mulighed for særligt tilrettelagte uddannelsesforløb, uanset om det er målrettet en enkelt konsulent eller et samlet IPS-team.</p>
       <p>Vores certificerede supervisorteam tilbyder også supervision i IPS. Dette kan både foregå individuelt for IPS-konsulenten, IPS-lederen eller for hele teamet.</p>
-      <p>Derudover har vi mulighed for at afholde kurser, hvor hele teamet får et boost for at opnå bedre resultater eller performance.</p>
+      <p>Derudover afholder vi kurser, hvor hele teamet får et boost for at opnå bedre resultater eller performance.</p>
       <p>Vores kurser og uddannelsesforløb kan sammensættes efter jeres behov, så kontakt os på tlf. 26 34 44 54, hvis du vil høre nærmere.</p>
     </div>
   </div>

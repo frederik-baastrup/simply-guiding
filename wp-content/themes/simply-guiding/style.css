@@ -4308,3 +4308,9 @@ section.sg-sol .sg-sol__copy ul.sg-principles li, .sg-pdetail__body ul.sg-princi
 .sg-ls-sol--dark .sg-ls-sol__badge { background: #F2AE45 !important; } .sg-ls-sol--dark .sg-ls-sol__badge svg, .sg-ls-sol--dark .sg-ls-sol__badge svg path { fill: #fff !important; }
 .sg-story__essence .sg-principles li svg { color: #7FD1B9 !important; stroke: #7FD1B9 !important; } .sg-story__essence .sg-principles li svg * { stroke: #7FD1B9 !important; }
 .sg-gk3-band--who .sg-gk3-band__label { color: #F2AE45 !important; }
+/* Indsats-kort: Jobcentre foldet ud fra start; smalle kort viser kun titel og pil, beskrivelsen glider frem ved hover */
+@media (min-width: 961px) {
+  .sg-cards { --grow: 2.4; }
+  .sg-card__text { max-height: 0; opacity: 0; overflow: hidden; margin: 0 !important; transition: max-height .6s var(--ease), opacity .4s ease, margin .6s var(--ease); }
+  .sg-card.is-active .sg-card__text { max-height: 6em; opacity: 1; margin-top: 12px !important; transition-delay: .15s; }
+}
