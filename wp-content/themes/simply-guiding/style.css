@@ -4328,3 +4328,9 @@ section.sg-sol .sg-sol__copy ul.sg-principles li, .sg-pdetail__body ul.sg-princi
 /* Topbar fjernet 26. nov. 2026: tom afstand = samme luft som hero har til siderne */
 .sg-topbar__inner { height: 18px; }
 @media (max-width: 860px) { .sg-topbar__inner { height: 0; } }
+/* Indsatser-forslag: menu som knapper, ikke klæbende (26. nov. 2026) */
+.sg-in-tabs { position: static; border: 0; background: none; padding-top: 56px; }
+.sg-in-tabs .sg-wrap { gap: 10px; padding-block: 0; flex-wrap: wrap; }
+.sg-in-tabs a { padding: 11px 20px; border: 1px solid rgba(0,0,0,.12); border-radius: 999px; font-size: 15px; transition: background .2s, color .2s, border-color .2s; }
+.sg-in-tabs a:hover { background: var(--sg-cta); border-color: var(--sg-cta); color: #fff; }
+.sg-in-group:first-of-type, .sg-in-tabs + .sg-in-group { padding-top: 56px; }
