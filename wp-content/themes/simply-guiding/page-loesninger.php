@@ -97,7 +97,7 @@ $sol = [
 
 <section class="sg-sol sg-sol--half" id="academy" aria-labelledby="sgSol5">
   <div class="sg-wrap sg-sol__grid">
-    <div class="sg-sol__media"><img src="<?php echo esc_url($u); ?>/assets/gen-supervision.jpg" alt="Supervision med en erfaren supervisor og tre konsulenter" loading="lazy"></div>
+    <div class="sg-sol__media"><img src="<?php echo esc_url($u); ?>/assets/supervision-sparring.jpg" alt="Supervision mellem to konsulenter" loading="lazy"></div>
     <div class="sg-sol__copy">
       <h3 class="sg-h2" id="sgSol5">Academy</h3>
       <p>Simply Guiding afholder Danmarks mest omfattende IPS-uddannelse og uddanner som den eneste private aktør i Danmark kommunale IPS-teams i landets jobcentre. Vores uddannelsesforløb spænder bredt, og giver mulighed for særligt tilrettelagte uddannelsesforløb, uanset om det er målrettet en enkelt konsulent eller et samlet IPS-team.</p>

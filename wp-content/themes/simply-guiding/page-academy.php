@@ -6,7 +6,7 @@ $u = get_template_directory_uri();
 get_template_part('template-parts/page-hero', null, [
   'label' => 'Academy', 'title' => 'Simply Guiding Academy',
   'lead'  => 'Uddannelser, kurser og temadage i IPS og Supported Employment – for kommunale teams, ledere og beskæftigelsesaktører.',
-  'img' => 'gen-kursusdag.jpg', 'img_w' => 1536, 'img_h' => 1024, 'alt' => 'Underviser og kursister på en kursusdag',
+  'img' => 'academy-undervisning.jpg', 'img_w' => 1536, 'img_h' => 1024, 'alt' => 'Underviser og kursister på en kursusdag',
   'btn1' => 'Kontakt os', 'btn1_href' => '/kontakt/', 'btn2' => 'Se vores tilbud', 'btn2_href' => '#tilbud',
 ]);
 $offers = [
