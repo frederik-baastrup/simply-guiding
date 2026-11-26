@@ -16,7 +16,7 @@ if ($fra && untrailingslashit($fra) === untrailingslashit(home_url())) $fra = ''
         <a class="sg-btn sg-btn--lg sg-btn--ghost" href="tel:+4526344454">Ring på 26 34 44 54</a>
       </div>
     </div></div>
-    <img class="sg-thanks__person" src="<?php echo esc_url(get_template_directory_uri() . '/assets/kontakt-marlene.webp'); ?>" alt="Marlene Mohn Ishøi, Driftsdirektør, Simply Guiding">
+    <img class="sg-thanks__person" src="<?php echo esc_url(get_template_directory_uri() . '/assets/kontakt-marlene-v2.webp'); ?>" alt="Marlene Mohn Ishøi, Driftsdirektør, Simply Guiding">
     <p class="sg-final__name sg-thanks__name"><b>Marlene Mohn Ishøi</b><span>Driftsdirektør, Simply Guiding</span>
       <span class="sg-final__name-contact"><a href="tel:+4551909603">51 90 96 03</a><a href="mailto:marlene@simplyguiding.dk">marlene@simplyguiding.dk</a></span>
     </p>
