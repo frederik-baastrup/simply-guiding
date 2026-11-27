@@ -1,7 +1,7 @@
 <?php
 /* Afsluttende CTA-boks med kontaktperson. Standard er Marlene; en side kan give en anden person med som $args. */
 $p = wp_parse_args(isset($args) && is_array($args) ? $args : [], [
-  'name' => 'Marlene Mohn Ishøi', 'role' => 'Driftsdirektør', 'img' => 'kontakt-marlene-v2.webp',
+  'name' => 'Marlene Mohn Ishøi', 'role' => 'Driftsdirektør', 'img' => 'kontakt-marlene-v3.webp',
   'tel' => '+4551909603', 'tel_txt' => '51 90 96 03', 'mail' => 'marlene@simplyguiding.dk',
 ]);
 ?>
