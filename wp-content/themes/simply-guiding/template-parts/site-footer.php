@@ -18,7 +18,7 @@
           </nav>
           <nav class="sg-footer__col" aria-label="Indsatser">
             <p class="sg-footer__head">Indsatser</p>
-            <ul class="sg-footer__list"><li><a href="/indsatser/">Indsatser</a></li><li><a href="/loesninger/">Løsninger</a></li><li><a href="/projekter/">Projekter</a></li></ul>
+            <ul class="sg-footer__list"><li><a href="/indsatser/">Indsatser</a></li><li><a href="/loesninger/">Løsninger</a></li></ul>
           </nav>
           <nav class="sg-footer__col" aria-label="Academy">
             <p class="sg-footer__head">Academy</p>

@@ -256,6 +256,7 @@ add_filter('template_include', function ($t) {
 });
 add_action('template_redirect', function () {
     if (is_page('omraade')) { wp_redirect(home_url('/loesninger/'), 301); exit; }
+    if (is_page('projekter')) { wp_redirect(home_url('/indsatser/'), 301); exit; } /* Projekter skjult 27. nov. 2026 */
 });
 add_action('init', function () {
     if (get_option('sg_omraade_created')) return;
