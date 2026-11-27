@@ -4342,3 +4342,8 @@ section.sg-sol .sg-sol__copy ul.sg-principles li, .sg-pdetail__body ul.sg-princi
 }
 /* Forside-H1 på én linje (27. nov. 2026) */
 @media (min-width: 570px) { body.home .sg-hero:not(.sg-hero--sub) h1 { max-width: none; white-space: nowrap; } }
+/* Forside-hero: mere luft over H1 (27. nov. 2026) */
+body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 220px; }
+@media (max-width: 1499px) { body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 200px; } }
+@media (max-width: 959px) { body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 150px; } }
+@media (max-width: 569px) { body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 130px; } }
