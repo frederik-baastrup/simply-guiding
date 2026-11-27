@@ -4340,3 +4340,5 @@ section.sg-sol .sg-sol__copy ul.sg-principles li, .sg-pdetail__body ul.sg-princi
   .sg-ac-over .sg-ls-over__side { grid-column: 1 / 6; }
   .sg-ac-over .sg-ls-over__list { grid-column: 7 / 13; }
 }
+/* Forside-H1 på én linje (27. nov. 2026) */
+@media (min-width: 570px) { .sg-hero h1 { max-width: none; white-space: nowrap; } }
