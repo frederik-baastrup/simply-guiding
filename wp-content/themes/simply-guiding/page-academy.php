@@ -32,7 +32,7 @@ $offers = [
   </div>
 </section>
 
-<section class="sg-ls-over" id="tilbud" aria-labelledby="acOffersTitle">
+<section class="sg-ls-over sg-ac-over" id="tilbud" aria-labelledby="acOffersTitle">
   <div class="sg-wrap sg-ls-over__grid">
     <div class="sg-ls-over__side">
       <h2 class="sg-h2" id="acOffersTitle">Det tilbyder vi</h2>
