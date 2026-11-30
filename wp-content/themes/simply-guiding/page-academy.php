@@ -97,12 +97,7 @@ $how = [
   ['10+', 'år i praksis', 'Med mere end et årtis erfaring fra beskæftigelsesområdet hjælper vi ledere og teams med at blive endnu bedre – med afsæt i et IPS-inspireret mindset.'],
 ]]); ?>
 
-<?php get_template_part('template-parts/quote', null, [
-  'label' => '', 'cls' => 'sg-quote--ac',
-  'quote' => '»Noget af undervisningen er blevet så integreret<br> i vores praksis, at vi nærmest ikke tænker over,<br> at det stammer fra kurset.«', 'logo' => 'aalborg.png',
-  'name' => '<strong>Sysser Nielsen</strong> – Konstitueret afdelingsleder', 'role' => 'Uddannelseshuset, Job og Social<br>Aalborg Kommune',
-  'btn_text' => 'Læs casen fra Aalborg', 'btn_href' => '/uddannelsesprogram-for-kommunale-medarbejdere-der-arbejder-med-ungeloeft-initiativet/',
-]); ?>
+
 
 <!-- Uddannelser -->
 <section class="sg-ls-over sg-ac-over" id="uddannelser" aria-labelledby="acEduTitle">
@@ -156,6 +151,13 @@ $how = [
     </div>
   </div>
 </section>
+
+<?php get_template_part('template-parts/quote', null, [
+  'label' => '', 'cls' => 'sg-quote--ac',
+  'quote' => '»Noget af undervisningen er blevet så integreret<br> i vores praksis, at vi nærmest ikke tænker over,<br> at det stammer fra kurset.«', 'logo' => 'aalborg.png',
+  'name' => '<strong>Sysser Nielsen</strong> – Konstitueret afdelingsleder', 'role' => 'Uddannelseshuset, Job og Social<br>Aalborg Kommune',
+  'btn_text' => 'Læs casen fra Aalborg', 'btn_href' => '/uddannelsesprogram-for-kommunale-medarbejdere-der-arbejder-med-ungeloeft-initiativet/',
+]); ?>
 
 <!-- Sådan går vi til opgaverne -->
 <section class="sg-gk-topics sg-ar-how" aria-labelledby="acHowTitle">
