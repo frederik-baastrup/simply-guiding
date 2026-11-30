@@ -4410,3 +4410,6 @@ body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 220px; }
 .sg-quote__by .sg-quote__logo { margin: 0 auto 16px !important; order: -1; }
 .sg-quote__name:has(strong) { font-weight: 400; }
 .sg-quote__name strong { font-weight: 600; }
+.sg-ac-mindset__btn { margin: 32px 0 48px !important; }
+.sg-ac-mindset__btn .sg-btn--outline { border: 1px solid rgba(0,0,0,.18) !important; padding: 13px 22px !important; color: #212121 !important; }
+.sg-ac-mindset__btn .sg-btn--outline:hover { border-color: var(--sg-cta) !important; color: var(--sg-cta) !important; }
