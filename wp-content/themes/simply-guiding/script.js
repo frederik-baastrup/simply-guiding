@@ -75,7 +75,7 @@
           var dt = Math.min((t - last) / 1000, 0.1); last = t;
           factor += (target - factor) * Math.min(dt * 4, 1);
           if (half) {
-            x += 28 * factor * dt; // fast fart (px/s), uanset antal logoer
+            x += 24 * factor * dt; // fast fart (px/s), uanset antal logoer
             if (x >= 0) x -= half;
             track.style.transform = 'translate3d(' + x + 'px,0,0)';
           }
