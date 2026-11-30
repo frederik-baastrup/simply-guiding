@@ -406,7 +406,12 @@ function sg_logo_list($hidden = false) {
         ['randers', 'Randers Kommune', 21],
     ];
     echo '<ul class="sg-logos__list sg-logos__list--off"' . ($hidden ? ' aria-hidden="true"' : '') . '>';
-    foreach ($logos as $l) printf('<li><img src="%s/assets/logos/%s.png" alt="%s" style="height:%dpx" loading="lazy"></li>', esc_url($u), $l[0], $hidden ? '' : esc_attr($l[1]), $l[2]);
+    $dir = get_template_directory() . '/assets/logos/';
+    foreach ($logos as $l) {
+        $sz = @getimagesize($dir . $l[0] . '.png');
+        $w = $sz ? round($sz[0] * $l[2] / $sz[1]) : 0; // fast bredde, så båndet ikke ændrer længde, mens billederne hentes
+        printf('<li><img src="%s/assets/logos/%s.png" alt="%s" width="%d" height="%d" style="height:%dpx;width:%dpx" decoding="async"></li>', esc_url($u), $l[0], $hidden ? '' : esc_attr($l[1]), $w, $l[2], $l[2], $w);
+    }
     echo '</ul>';
 }
 

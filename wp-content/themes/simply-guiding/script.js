@@ -64,10 +64,17 @@
         var DURATION = 75;       // sekunder pr. runde ved normal fart
         var HOVER_FACTOR = 0.45; // fart ved mouseover (andel af normal)
         var half = 0, x = 0, factor = 1, target = 1, last = null;
-        function measure() { half = track.scrollWidth / 2; if (!x) x = -half * (idx ? .5 : 1); }
+        function measure() {
+          var first = track.querySelector('.sg-logos__list');
+          var h = first ? first.offsetWidth : track.scrollWidth / 2; // præcis længde af én runde
+          if (!h) return;
+          if (!half) x = -h * (idx ? .5 : 1); else x = ((x % h) - h) % h; // behold positionen, ingen hop
+          half = h;
+        }
         measure();
         window.addEventListener('resize', measure);
         window.addEventListener('load', measure);
+        if ('ResizeObserver' in window) new ResizeObserver(measure).observe(track);
         logos.addEventListener('mouseenter', function () { target = HOVER_FACTOR; });
         logos.addEventListener('mouseleave', function () { target = 1; });
         function tick(t) {
@@ -76,7 +83,7 @@
           factor += (target - factor) * Math.min(dt * 4, 1);
           if (half) {
             x += 24 * factor * dt; // fast fart (px/s), uanset antal logoer
-            if (x >= 0) x -= half;
+            while (x >= 0) x -= half;
             track.style.transform = 'translate3d(' + x + 'px,0,0)';
           }
           requestAnimationFrame(tick);
