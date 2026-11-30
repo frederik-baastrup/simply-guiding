@@ -4393,3 +4393,15 @@ body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 220px; }
 .sg-law__list a { background: #fff; }
 .sg-law__list span { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: #fff; color: #212121; font-size: 15px; }
 .sg-law__list svg { width: 16px; height: 16px; }
+/* Roterende ord */
+.sg-rot { position: relative; display: inline-grid; vertical-align: bottom; color: #7FD1B9; }
+.sg-rot > span { grid-area: 1 / 1; white-space: nowrap; opacity: 0; transform: translateY(.5em); transition: opacity .5s ease, transform .6s cubic-bezier(.22,.7,.18,1); }
+.sg-rot > span.is-on { opacity: 1; transform: none; }
+.sg-rot > span.is-out { opacity: 0; transform: translateY(-.5em); }
+/* Academy-rettelser 30. nov. */
+.sg-quote__logo { display: block; height: 34px; width: auto; margin: 0 auto 22px; }
+.sg-quote__role { line-height: 1.5; }
+.sg-ac-grey .sg-fcard { background: #fff; }
+.sg-ac-pp__card { display: flex; flex-direction: column; }
+.sg-ac-pp__card p:last-of-type { margin-bottom: 28px !important; }
+.sg-ac-pp__cta { margin-top: auto; align-self: flex-start; }

@@ -4,10 +4,10 @@ get_header();
 get_template_part('template-parts/site-header');
 $u = get_template_directory_uri();
 get_template_part('template-parts/page-hero', null, [
-  'label' => 'Simply Guiding Academy', 'title' => 'Uddannelse, kurser og supervision til jeres beskæftigelsesindsats',
-  'lead'  => 'Et nyt fagligt ståsted for ledere og medarbejdere.',
+  'label' => 'Uddannelse', 'title' => 'Simply Guiding Academy',
+  'lead'  => 'Uddannelse, kurser og supervision til jeres beskæftigelsesindsats. Et nyt fagligt ståsted for ledere og medarbejdere.',
   'img' => 'academy-undervisning.jpg', 'img_w' => 1536, 'img_h' => 1024, 'alt' => 'Underviser fra Simply Guiding Academy underviser en gruppe IPS-konsulenter',
-  'btn1' => 'Book et uforpligtende møde', 'btn1_href' => '/kontakt/', 'btn2' => 'Se uddannelser og kurser', 'btn2_href' => '#uddannelser',
+  'btn1' => 'Book et uforpligtende møde', 'btn1_href' => '#formular', 'btn2' => 'Se uddannelser og kurser', 'btn2_href' => '#uddannelser',
 ]);
 $why = [
   'skal starte et nyt IPS-team og har brug for en grundig uddannelse',
@@ -57,7 +57,7 @@ $how = [
   <div class="sg-wrap sg-ar-why__grid">
     <div class="sg-ar-why__card">
       <img src="<?php echo esc_url($u . '/assets/kursus-tilmeld.jpg'); ?>" alt="" loading="lazy">
-      <h2 class="sg-h2" id="acWhyTitle">Derfor kontakter jobcentre og ungeenheder Simply Guiding</h2>
+      <h2 class="sg-h2" id="acWhyTitle">Derfor kontakter <span class="sg-rot" aria-live="off"><span class="is-on">jobcentre</span><span>ungeenheder</span><span>kommuner</span><span>ledere og teams</span></span> Simply Guiding</h2>
       <p>Simply Guiding Academy er jeres eksterne kompetence- og uddannelsesafdeling. Vi udbyder uddannelser, kurser, temadage og supervision til jobcentre, ungeenheder og andre aktører inden for beskæftigelsesområdet.</p>
     </div>
     <div class="sg-ar-why__main">
@@ -99,8 +99,8 @@ $how = [
 
 <?php get_template_part('template-parts/quote', null, [
   'label' => 'Det siger vores kunder',
-  'quote' => '»Noget af undervisningen er blevet så integreret i vores praksis, at vi nærmest ikke tænker over, at det stammer fra kurset.«',
-  'name' => 'Sysser Nielsen', 'role' => 'Konstitueret afdelingsleder, Uddannelseshuset, Job og Social, Aalborg Kommune',
+  'quote' => '»Noget af undervisningen er blevet så integreret<br> i vores praksis, at vi nærmest ikke tænker over,<br> at det stammer fra kurset.«', 'logo' => 'aalborg.png',
+  'name' => 'Sysser Nielsen', 'role' => 'Konstitueret afdelingsleder<br>Uddannelseshuset, Job og Social<br>Aalborg Kommune',
   'btn_text' => 'Læs casen fra Aalborg', 'btn_href' => '/uddannelsesprogram-for-kommunale-medarbejdere-der-arbejder-med-ungeloeft-initiativet/',
 ]); ?>
 
@@ -109,7 +109,7 @@ $how = [
   <div class="sg-wrap sg-ls-over__grid">
     <div class="sg-ls-over__side">
       <h2 class="sg-h2" id="acEduTitle">Uddannelser</h2>
-      <p class="sg-ac-side-btn"><a class="sg-btn" href="/kontakt/">Book et uforpligtende møde</a></p>
+      <p class="sg-ac-side-btn"><a class="sg-btn" href="#formular">Book et uforpligtende møde</a></p>
     </div>
     <ol class="sg-ls-over__list">
       <?php foreach ($edu as $i => $o) : ?>
@@ -149,10 +149,10 @@ $how = [
           <h4><?php echo esc_html($k[0]); ?></h4>
           <p class="sg-ac-pp__sub"><?php echo esc_html($k[1]); ?></p>
           <p><?php echo esc_html($k[2]); ?></p>
+          <a class="sg-btn sg-ac-pp__cta" href="#formular">Book heldagskursus</a>
         </article>
         <?php endforeach; ?>
       </div>
-      <p class="sg-ac-pp__btn"><a class="sg-btn sg-btn--lg" href="/kontakt/">Book et heldagskursus</a></p>
     </div>
   </div>
 </section>
@@ -170,6 +170,8 @@ $how = [
 </section>
 
 <?php
+
+get_template_part('template-parts/team', null, ['title' => 'Holdet bag Simply Guiding Academy', 'id' => 'holdet']);
 get_template_part('template-parts/faq', null, ['title' => 'Ofte stillede spørgsmål', 'items' => [
   ['Kan I tilpasse et forløb til vores kommune, organisation eller virksomhed?', 'Ja. Kurser, temadage, oplæg og supervision kan skræddersys til jeres udfordringer og behov for kompetenceløft.'],
   ['Hvor foregår undervisningen?', 'Det afhænger af forløbet. Grundkurset i IPS foregår hos os i Odense. Temadage, supervision og træning foregår typisk hos jer og ude i praksis.'],
@@ -177,7 +179,6 @@ get_template_part('template-parts/faq', null, ['title' => 'Ofte stillede spørgs
   ['Kan man deltage i grundkurset uden forudsætninger?', 'Ja. Grundkurset kræver ingen forudsætninger og er åbent for alle, også selvbetalere. En gang om året udbydes de to dage som online kursus.'],
   ['Hvordan måler I, om et forløb virker?', 'Vi måler ikke på, om deltagerne har været på kursus, men på kvalitet, metodefidelitet og de resultater og effekter, jeres team skaber for og med borgerne.'],
 ]]);
-get_template_part('template-parts/team', null, ['title' => 'Holdet bag Simply Guiding Academy', 'id' => 'holdet']);
-get_template_part('template-parts/final-cta', null, ['title' => 'Et nyt fagligt ståsted i livet']);
+get_template_part('template-parts/contact-form', null, ['title' => 'Et nyt fagligt ståsted i livet']);
 get_template_part('template-parts/site-footer');
 get_footer();

@@ -442,3 +442,14 @@
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { el.classList.add('is-in'); io.disconnect(); } }); }, { threshold: .35 });
   io.observe(el);
 })();
+
+/* Roterende ord i overskrift (Academy: "Derfor kontakter … Simply Guiding"), skifter hvert 3,5 sek. */
+(function () {
+  [].forEach.call(document.querySelectorAll('.sg-rot'), function (rot) {
+    var w = [].slice.call(rot.children); if (w.length < 2) return;
+    rot.style.width = Math.max.apply(null, w.map(function (s) { return s.offsetWidth; })) + 'px';
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var i = 0;
+    setInterval(function () { w[i].classList.remove('is-on'); w[i].classList.add('is-out'); var o = w[i]; setTimeout(function () { o.classList.remove('is-out'); }, 600); i = (i + 1) % w.length; w[i].classList.add('is-on'); }, 3500);
+  });
+})();
