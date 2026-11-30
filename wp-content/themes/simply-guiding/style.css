@@ -4407,3 +4407,6 @@ body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 220px; }
 .sg-ac-pp__cta { margin-top: auto; align-self: flex-start; }
 .sg-quote__by .sg-quote__logo { margin: 18px auto 0; height: 30px; }
 .sg-quote__text + .sg-quote__by { margin-top: 56px !important; }
+.sg-quote__by .sg-quote__logo { margin: 0 auto 16px !important; order: -1; }
+.sg-quote__name:has(strong) { font-weight: 400; }
+.sg-quote__name strong { font-weight: 600; }
