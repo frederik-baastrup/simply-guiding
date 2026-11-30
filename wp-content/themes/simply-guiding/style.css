@@ -4405,3 +4405,5 @@ body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 220px; }
 .sg-ac-pp__card { display: flex; flex-direction: column; }
 .sg-ac-pp__card p:last-of-type { margin-bottom: 28px !important; }
 .sg-ac-pp__cta { margin-top: auto; align-self: flex-start; }
+.sg-quote__by .sg-quote__logo { margin: 18px auto 0; height: 30px; }
+.sg-quote__text + .sg-quote__by { margin-top: 56px !important; }

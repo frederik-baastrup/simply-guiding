@@ -98,7 +98,7 @@ $how = [
 ]]); ?>
 
 <?php get_template_part('template-parts/quote', null, [
-  'label' => 'Det siger vores kunder',
+  'label' => '', 'cls' => 'sg-quote--ac',
   'quote' => '»Noget af undervisningen er blevet så integreret<br> i vores praksis, at vi nærmest ikke tænker over,<br> at det stammer fra kurset.«', 'logo' => 'aalborg.png',
   'name' => 'Sysser Nielsen', 'role' => 'Konstitueret afdelingsleder<br>Uddannelseshuset, Job og Social<br>Aalborg Kommune',
   'btn_text' => 'Læs casen fra Aalborg', 'btn_href' => '/uddannelsesprogram-for-kommunale-medarbejdere-der-arbejder-med-ungeloeft-initiativet/',
