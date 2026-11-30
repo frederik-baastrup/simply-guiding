@@ -13,6 +13,14 @@ get_template_part('template-parts/page-hero', null, [
 ]);
 ?>
 <div id="indhold"></div>
+<?php if (!empty($c['law'])) : ?>
+<section class="sg-law" aria-labelledby="sgLawTitle">
+  <div class="sg-wrap sg-law__inner">
+    <h2 class="sg-law__title" id="sgLawTitle">Lovgrundlag</h2>
+    <ul class="sg-law__list"><?php foreach ($c['law'] as $l) : ?><li><a href="#forloeb"><?php echo sg_icon('book'); ?><?php echo esc_html($l); ?></a></li><?php endforeach; ?></ul>
+  </div>
+</section>
+<?php endif; ?>
 <?php
 require get_template_directory() . '/omraade-ny.php';
 get_template_part('template-parts/team', null, ['title' => 'Holdet bag Simply Guiding']);

@@ -4375,3 +4375,11 @@ body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 220px; }
 }
 .sg-tile__text + .sg-tile__text { margin-top: 14px; }
 .sg-tile__text + .sg-tile__text { margin-top: 12px; }
+/* Lovgrundlag øverst på områdeside (30. nov. 2026) */
+.sg-law { padding: 40px 0 8px; }
+.sg-law__inner { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.sg-law__title { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sg-cta); }
+.sg-law__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.sg-law__list a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: #F1F4F2; color: #212121; font-size: 15px; transition: background .2s, color .2s; }
+.sg-law__list a:hover { background: var(--sg-cta); color: #fff; }
+.sg-law__list svg { width: 16px; height: 16px; }

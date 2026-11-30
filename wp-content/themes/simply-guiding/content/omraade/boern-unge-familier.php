@@ -33,6 +33,7 @@ return [
     ['10+', 'år i branchen', 'Mere end 10 års erfaring som anden aktør for børne- og familieafdelinger og ungeenheder i hele landet.'],
   ],
   'table_title' => 'Sådan kan vi hjælpe jeres børn, unge og familier til et nyt ståsted i livet',
+  'law' => ['Serviceloven § 82 b', 'Serviceloven § 85', 'Barnets lov § 32, stk. 1, nr. 5 (familiebehandling)', 'Barnets lov (Recharge)'],
   'table' => [
     ['Recharge', "Børn og unge (12-17 år) med svær mistrivsel og skolevægring, som er uafklarede om fremtiden i skole eller arbejde.\nIndsatsen er reguleret af Barnets lov.", "Vi reducerer eller fjerner skolevægringen og afklarer sammen med barnet/den unge, hvad der skal ske bagefter. Det kan være skole, fritidsjob eller praktik.\nI forløbet kan der indgå undervisning i skolemateriale, udflugter, socialt samvær og ungegrupper med fokus på trivsel og udvikling.\nVi arbejder med IPS, også for de børn/unge, der endnu ikke har en diagnose."],
     ['Familiebehandling', 'Børn og forældre, typisk i familier, hvor barnet har deltaget i et Recharge-forløb.', 'Vi arbejder systemisk og ressourceorienteret, så hele familien kan bære forandringen videre ind i hverdagen.'],
