@@ -56,7 +56,7 @@ $how = [
 <section class="sg-gk-intro sg-ar-why" aria-labelledby="acWhyTitle">
   <div class="sg-wrap sg-ar-why__grid">
     <div class="sg-ar-why__card">
-      <img src="<?php echo esc_url($u . '/assets/kursus-tilmeld.jpg'); ?>" alt="" loading="lazy">
+      <img src="<?php echo esc_url($u . '/assets/academy-jobudvikling.jpg'); ?>" alt="" loading="lazy">
       <h2 class="sg-h2" id="acWhyTitle">Derfor kontakter <span class="sg-rot" aria-live="off"><span class="is-on">jobcentre</span><span>ungeenheder</span><span>kommuner</span><span>ledere og teams</span></span> Simply Guiding</h2>
       <p>Simply Guiding Academy er jeres eksterne kompetence- og uddannelsesafdeling. Vi udbyder uddannelser, kurser, temadage og supervision til jobcentre, ungeenheder og andre aktører inden for beskæftigelsesområdet.</p>
     </div>
@@ -74,7 +74,7 @@ $how = [
 <!-- Vi underviser i det, vi selv gør -->
 <section class="sg-gk-format sg-ar-meet" aria-labelledby="acMeetTitle">
   <div class="sg-wrap sg-gk-split sg-gk-split--media sg-gk-split--flip">
-    <div class="sg-gk-split__media sg-os-tall"><img src="<?php echo esc_url($u . '/assets/mindset.jpg'); ?>" alt="Underviser fra Simply Guiding på en kursusdag" loading="lazy"></div>
+    <div class="sg-gk-split__media sg-os-tall"><img src="<?php echo esc_url($u . '/assets/academy-samtale.jpg'); ?>" alt="Underviser i samtale med en kursist" loading="lazy"></div>
     <div class="sg-gk-split__main">
       <h2 class="sg-h2" id="acMeetTitle">Vi underviser i det, som vi selv gør i praksis</h2>
       <p class="sg-gk-lead">Simply Guiding Academy bygger på mere end 10 års erfaring som beskæftigelsesaktør. Med afsæt i den erfaring har vi udviklet vores eget IPS-inspirerede mindset – en særlig måde at møde mennesker i en udsat position.</p>
@@ -102,7 +102,8 @@ $how = [
 <!-- Uddannelser -->
 <section class="sg-ls-over sg-ac-over" id="uddannelser" aria-labelledby="acEduTitle">
   <div class="sg-wrap sg-ls-over__grid">
-    <div class="sg-ls-over__side">
+    <div class="sg-ls-over__side sg-ac-edu-card">
+      <img src="<?php echo esc_url($u . '/assets/academy-team-traening.jpg'); ?>" alt="" loading="lazy">
       <h2 class="sg-h2" id="acEduTitle">Uddannelser</h2>
       <p class="sg-ac-side-btn"><a class="sg-btn" href="#formular">Book et uforpligtende møde</a></p>
     </div>

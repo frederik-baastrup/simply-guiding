@@ -4413,3 +4413,12 @@ body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 220px; }
 .sg-ac-mindset__btn { margin: 32px 0 48px !important; }
 .sg-ac-mindset__btn .sg-btn--outline { border: 1px solid rgba(0,0,0,.18) !important; padding: 13px 22px !important; color: #212121 !important; }
 .sg-ac-mindset__btn .sg-btn--outline:hover { border-color: var(--sg-cta) !important; color: var(--sg-cta) !important; }
+.sg-logos__list--off { gap: 64px; padding-right: 64px; }
+.sg-logos__list--off img { width: auto !important; max-width: none; }
+/* Academy: Uddannelser – billedkort til venstre med overskrift og knap inden i */
+.sg-ac-edu-card { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; min-height: 520px; padding: 40px; border-radius: var(--sg-radius-sm); overflow: hidden; align-self: start; position: sticky; top: 110px; }
+.sg-ac-edu-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.sg-ac-edu-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(6,35,31,.78) 0%, rgba(6,35,31,.15) 45%, rgba(6,35,31,.8) 100%); }
+.sg-ac-edu-card .sg-h2 { color: #fff !important; margin: 0; }
+.sg-ac-edu-card .sg-ac-side-btn { margin: 0; }
+@media (max-width: 960px) { .sg-ac-edu-card { position: relative; top: 0; min-height: 340px; padding: 28px 24px; margin-bottom: 32px; } }

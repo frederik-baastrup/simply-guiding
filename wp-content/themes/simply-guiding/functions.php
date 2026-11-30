@@ -368,11 +368,45 @@ function sg_kommuner() {
     return ['Assens', 'Brøndby', 'Brønderslev', 'Faaborg-Midtfyn', 'Favrskov', 'Faxe', 'Frederiksberg', 'Gladsaxe', 'Halsnæs', 'Hedensted', 'Herlev', 'Herning', 'Hvidovre', 'Hjørring', 'Ikast-Brande', 'Høje-Taastrup', 'Kalundborg', 'Køge', 'Langeland', 'Nordfyn', 'Nyborg', 'Odder', 'Odense', 'Ringkøbing-Skjern', 'Slagelse', 'Stevns', 'Svendborg', 'Sønderborg', 'Thisted', 'Vallensbæk', 'Vejle', 'Varde', 'Ærø', 'Aabenraa', 'Aalborg', 'Randers'];
 }
 function sg_logo_list($hidden = false) {
-    /* Midlertidigt de gamle officielle logoer, indtil alle kommunernes logoer er hentet (30. nov. 2026) */
+    /* Kommunernes officielle logoer, hentet fra deres hjemmesider 30. nov. 2026. Højde pr. logo udligner den visuelle vægt. */
     $u = get_template_directory_uri();
-    $logos = [['aalborg', 'Aalborg Kommune'], ['varde', 'Varde Kommune'], ['svendborg', 'Svendborg Kommune'], ['soenderborg', 'Sønderborg Kommune'], ['koege', 'Køge Kommune'], ['faaborg-midtfyn', 'Faaborg-Midtfyn Kommune', 'is-tall'], ['gladsaxe', 'Gladsaxe Kommune']];
-    echo '<ul class="sg-logos__list"' . ($hidden ? ' aria-hidden="true"' : '') . '>';
-    foreach ($logos as $l) printf('<li><img src="%s/assets/%s.png" alt="%s"%s></li>', esc_url($u), $l[0], $hidden ? '' : esc_attr($l[1]), isset($l[2]) ? ' class="' . $l[2] . '"' : '');
+    $logos = [
+        ['assens', 'Assens Kommune', 33],
+        ['brondby', 'Brøndby Kommune', 35],
+        ['bronderslev', 'Brønderslev Kommune', 26],
+        ['faaborg-midtfyn', 'Faaborg-Midtfyn Kommune', 46],
+        ['favrskov', 'Favrskov Kommune', 34],
+        ['faxe', 'Faxe Kommune', 16],
+        ['gladsaxe', 'Gladsaxe Kommune', 25],
+        ['halsnaes', 'Halsnæs Kommune', 34],
+        ['hedensted', 'Hedensted Kommune', 32],
+        ['herlev', 'Herlev Kommune', 29],
+        ['herning', 'Herning Kommune', 35],
+        ['hvidovre', 'Hvidovre Kommune', 34],
+        ['hjoerring', 'Hjørring Kommune', 46],
+        ['ikast-brande', 'Ikast-Brande Kommune', 30],
+        ['hoeje-taastrup', 'Høje-Taastrup Kommune', 31],
+        ['kalundborg', 'Kalundborg Kommune', 32],
+        ['koege', 'Køge Kommune', 30],
+        ['nyborg', 'Nyborg Kommune', 21],
+        ['odder', 'Odder Kommune', 37],
+        ['odense', 'Odense Kommune', 32],
+        ['rebild', 'Rebild Kommune', 33],
+        ['ringkoebing-skjern', 'Ringkøbing-Skjern Kommune', 30],
+        ['stevns', 'Stevns Kommune', 24],
+        ['svendborg', 'Svendborg Kommune', 35],
+        ['soenderborg', 'Sønderborg Kommune', 33],
+        ['thisted', 'Thisted Kommune', 19],
+        ['vallensbaek', 'Vallensbæk Kommune', 26],
+        ['vejle', 'Vejle Kommune', 35],
+        ['varde', 'Varde Kommune', 32],
+        ['aeroe', 'Ærø Kommune', 24],
+        ['aabenraa', 'Aabenraa Kommune', 32],
+        ['aalborg', 'Aalborg Kommune', 30],
+        ['randers', 'Randers Kommune', 21],
+    ];
+    echo '<ul class="sg-logos__list sg-logos__list--off"' . ($hidden ? ' aria-hidden="true"' : '') . '>';
+    foreach ($logos as $l) printf('<li><img src="%s/assets/logos/%s.png" alt="%s" style="height:%dpx" loading="lazy"></li>', esc_url($u), $l[0], $hidden ? '' : esc_attr($l[1]), $l[2]);
     echo '</ul>';
 }
 
