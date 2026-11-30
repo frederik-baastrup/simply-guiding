@@ -4373,3 +4373,4 @@ body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 220px; }
   .sg-ac-pp__grid { grid-template-columns: 1fr; } .sg-ac-pp__card { padding: 28px; }
   .sg-ac-grey, #kurser { padding-block: 64px !important; }
 }
+.sg-tile__text + .sg-tile__text { margin-top: 14px; }

@@ -95,7 +95,8 @@
         <svg class="sg-tile__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M24 10 4 19l20 9 20-9-20-9Z"/><path d="M12 23.5V32c0 2.6 5.4 5 12 5s12-2.4 12-5v-8.5"/><path d="M44 19v10"/><circle cx="44" cy="31" r="1.4"/></svg>
         <p class="sg-gk-label sg-tile__label">Uddannelse</p>
         <h2 class="sg-tile__title">Simply Guiding Academy</h2>
-        <p class="sg-tile__text">Styrk fagligheden og skab endnu bedre resultater. Vores Academy bygger bro mellem viden og virkelighed. Vi uddanner og sparrer med kommunale teams, ledere og beskæftigelsesaktører med afsæt i IPS, Supported Employment og pædagogiske virkemidler.</p>
+        <p class="sg-tile__text">Styrk fagligheden og skab endnu bedre resultater. Vores Academy bygger bro mellem viden og virkelighed.</p>
+        <p class="sg-tile__text">Vi uddanner og sparrer med kommunale teams, ledere og beskæftigelsesaktører med afsæt i IPS, Supported Employment og pædagogiske virkemidler. Det gør vi gennem uddannelser, kurser og temadage, som vi skræddersyr til jeres behov, udfordringer og ønsker til kompetenceløft.</p>
       </div>
       <a class="sg-btn sg-btn--lg sg-tile__btn" href="/loesninger/#academy">Læs mere om Academy</a>
     </article>
