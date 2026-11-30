@@ -362,3 +362,17 @@ function sg_forloeb_cards($rows) {
 add_action('pre_get_posts', function ($q) {
     if (!is_admin() && $q->is_main_query() && ($q->is_home() || $q->is_archive())) $q->set('posts_per_page', 18);
 });
+
+/* Kommunebåndet: våben + navn for alle kommuner, vi har samarbejdet med (kundens liste 30. nov. 2026; Rebild mangler våben/logo) */
+function sg_kommuner() {
+    return ['Assens', 'Brøndby', 'Brønderslev', 'Faaborg-Midtfyn', 'Favrskov', 'Faxe', 'Frederiksberg', 'Gladsaxe', 'Halsnæs', 'Hedensted', 'Herlev', 'Herning', 'Hvidovre', 'Hjørring', 'Ikast-Brande', 'Høje-Taastrup', 'Kalundborg', 'Køge', 'Langeland', 'Nordfyn', 'Nyborg', 'Odder', 'Odense', 'Ringkøbing-Skjern', 'Slagelse', 'Stevns', 'Svendborg', 'Sønderborg', 'Thisted', 'Vallensbæk', 'Vejle', 'Varde', 'Ærø', 'Aabenraa', 'Aalborg', 'Randers'];
+}
+function sg_logo_list($hidden = false) {
+    $u = get_template_directory_uri();
+    echo '<ul class="sg-logos__list sg-logos__list--kom"' . ($hidden ? ' aria-hidden="true"' : '') . '>';
+    foreach (sg_kommuner() as $k) {
+        $slug = strtolower(strtr($k, ['æ' => 'ae', 'ø' => 'oe', 'å' => 'aa', 'Æ' => 'ae', 'Ø' => 'oe', 'Å' => 'aa']));
+        printf('<li><img src="%s/assets/kommuner/%s.png" alt="" loading="lazy"><span>%s<br>Kommune</span></li>', esc_url($u), esc_attr($slug), esc_html($k));
+    }
+    echo '</ul>';
+}

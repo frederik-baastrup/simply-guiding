@@ -33,7 +33,7 @@ if ($front) : ?>
     <div class="sg-hero-bottom">
       <div class="sg-hero__notch">
         <div class="sg-hero__notch-inner">
-          <div class="sg-logos" aria-label="Kommuner vi har samarbejdet med"><div class="sg-logos__track"><?php $logo_list(false); $logo_list(true); ?></div></div>
+          <div class="sg-logos" aria-label="Kommuner vi har samarbejdet med"><div class="sg-logos__track"><?php sg_logo_list(false); sg_logo_list(true); ?></div></div>
         </div>
         <svg class="sg-hero__curve" viewBox="0 0 200 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 C100 0 100 64 200 64 L0 64 Z" fill="#fff"/></svg>
       </div>
@@ -70,7 +70,7 @@ if ($front) : ?>
     <div class="sg-logobar__inner">
       <p class="sg-logobar__label">Vi har bl.a. samarbejdet med</p>
       <div class="sg-logos" aria-label="Kommuner vi har samarbejdet med">
-        <div class="sg-logos__track"><?php $logo_list(false); $logo_list(true); ?></div>
+        <div class="sg-logos__track"><?php sg_logo_list(false); sg_logo_list(true); ?></div>
       </div>
     </div>
   </div>

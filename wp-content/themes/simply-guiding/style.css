@@ -4383,3 +4383,9 @@ body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 220px; }
 .sg-law__list a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: #F1F4F2; color: #212121; font-size: 15px; transition: background .2s, color .2s; }
 .sg-law__list a:hover { background: var(--sg-cta); color: #fff; }
 .sg-law__list svg { width: 16px; height: 16px; }
+/* Kommunebånd med våben + navn (30. nov. 2026) */
+.sg-logos__list--kom { gap: 56px; padding-right: 56px; }
+.sg-logos__list--kom li { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.sg-logos__list--kom img, .sg-logobar .sg-logos__list--kom img { height: 40px !important; width: auto; }
+.sg-logos__list--kom span { font-size: 13px; line-height: 1.15; font-weight: 600; color: #212121; letter-spacing: -.005em; }
+.sg-final .sg-logos__list--kom span, .sg-band .sg-logos__list--kom span { color: inherit; }
