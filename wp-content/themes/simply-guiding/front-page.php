@@ -96,9 +96,10 @@
         <p class="sg-gk-label sg-tile__label">Uddannelse</p>
         <h2 class="sg-tile__title">Simply Guiding Academy</h2>
         <p class="sg-tile__text">Styrk fagligheden og skab endnu bedre resultater. Vores Academy bygger bro mellem viden og virkelighed.</p>
-        <p class="sg-tile__text">Vi uddanner og sparrer med kommunale teams, ledere og beskæftigelsesaktører med afsæt i IPS, Supported Employment og pædagogiske virkemidler. Det gør vi gennem uddannelser, kurser og temadage, som vi skræddersyr til jeres behov, udfordringer og ønsker til kompetenceløft.</p>
+        <p class="sg-tile__text">Vi uddanner og sparrer med kommunale teams, ledere og beskæftigelsesaktører med afsæt i IPS, Supported Employment og pædagogiske virkemidler.</p>
+        <p class="sg-tile__text">Det gør vi gennem uddannelser, kurser og temadage, som vi skræddersyr til jeres behov, udfordringer og ønsker til kompetenceløft.</p>
       </div>
-      <a class="sg-btn sg-btn--lg sg-tile__btn" href="/loesninger/#academy">Læs mere om Academy</a>
+      <a class="sg-btn sg-btn--lg sg-tile__btn" href="/academy/">Læs mere om Academy</a>
     </article>
     <article class="sg-tile sg-tile--dark sg-tile--news">
       <div class="sg-news-letter" aria-hidden="true"><svg viewBox="0 0 200 260"><rect x="0" y="0" width="200" height="260" rx="14" fill="#F2AE45"/><path d="M36.0685 24.4063H28.8548V12.3145L26.3312 14.8382C20.2048 20.9646 11.8956 24.4063 3.2316 24.4063H0V17.1926H0.243599C8.9076 17.1926 17.2168 13.7509 23.3432 7.62446L23.754 7.21366H11.7824V0L36.0685 9.53674e-06V24.4063Z" fill="#0A2F2A" transform="translate(28 34) scale(1.35)"/><rect x="28" y="96" width="120" height="12" rx="6" fill="#0A2F2A" opacity=".85"/><rect x="28" y="126" width="144" height="7" rx="3.5" fill="#0A2F2A" opacity=".22"/><rect x="28" y="143" width="132" height="7" rx="3.5" fill="#0A2F2A" opacity=".22"/><rect x="28" y="160" width="140" height="7" rx="3.5" fill="#0A2F2A" opacity=".22"/><rect x="28" y="177" width="96" height="7" rx="3.5" fill="#0A2F2A" opacity=".22"/><rect x="28" y="206" width="64" height="22" rx="6" fill="#0A2F2A" opacity=".85"/></svg></div>
