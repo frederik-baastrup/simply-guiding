@@ -4422,3 +4422,5 @@ body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 220px; }
 .sg-ac-edu-card .sg-h2 { color: #fff !important; margin: 0; }
 .sg-ac-edu-card .sg-ac-side-btn { margin: 0; }
 @media (max-width: 960px) { .sg-ac-edu-card { position: relative; top: 0; min-height: 340px; padding: 28px 24px; margin-bottom: 32px; } }
+/* Logoer lodret centreret i det hvide bånd under undersidehero (30. nov.) */
+@media (min-width: 961px) { .sg-hero--sub .sg-hero__notch-inner { padding-top: 26px; } }
