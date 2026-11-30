@@ -4391,3 +4391,5 @@ body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 220px; }
 .sg-final .sg-logos__list--kom span, .sg-band .sg-logos__list--kom span { color: inherit; }
 .sg-law { padding: 28px 0 !important; }
 .sg-law__list a { background: #fff; }
+.sg-law__list span { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: #fff; color: #212121; font-size: 15px; }
+.sg-law__list svg { width: 16px; height: 16px; }
