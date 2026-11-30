@@ -4389,3 +4389,5 @@ body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 220px; }
 .sg-logos__list--kom img, .sg-logobar .sg-logos__list--kom img { height: 40px !important; width: auto; }
 .sg-logos__list--kom span { font-size: 13px; line-height: 1.15; font-weight: 600; color: #212121; letter-spacing: -.005em; }
 .sg-final .sg-logos__list--kom span, .sg-band .sg-logos__list--kom span { color: inherit; }
+.sg-law { padding: 28px 0 !important; }
+.sg-law__list a { background: #fff; }
