@@ -44,7 +44,7 @@
         <div class="sg-card__body">
           <div class="sg-card__copy">
             <h3 class="sg-card__title">Academy</h3>
-            <p class="sg-card__text">Uddannelse og kurser, der klæder konsulenter og samarbejdspartnere på til IPS.</p>
+            <p class="sg-card__text">Skræddersyet kompetenceudvikling for ledere og medarbejdere.</p>
           </div>
           <div class="sg-card__foot" aria-hidden="true"><span class="sg-card__cta">Læs om Academy</span><span class="sg-card__arrow"><svg viewBox="-1 -1 39 27" aria-hidden="true"><path d="M36.0685 24.4063H28.8548V12.3145L26.3312 14.8382C20.2048 20.9646 11.8956 24.4063 3.2316 24.4063H0V17.1926H0.243599C8.9076 17.1926 17.2168 13.7509 23.3432 7.62446L23.754 7.21366H11.7824V0L36.0685 9.53674e-06V24.4063Z"/></svg></span></div>
         </div>

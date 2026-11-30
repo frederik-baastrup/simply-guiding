@@ -2,7 +2,7 @@
 /* Afsluttende CTA-boks med kontaktperson. Standard er Marlene; en side kan give en anden person med som $args. */
 $p = wp_parse_args(isset($args) && is_array($args) ? $args : [], [
   'name' => 'Marlene Mohn Ishøi', 'role' => 'Driftsdirektør', 'img' => 'kontakt-marlene-v3.webp',
-  'tel' => '+4551909603', 'tel_txt' => '51 90 96 03', 'mail' => 'marlene@simplyguiding.dk',
+  'title' => 'Skal vi skabe det næste<br> ståsted sammen?', 'tel' => '+4551909603', 'tel_txt' => '51 90 96 03', 'mail' => 'marlene@simplyguiding.dk',
 ]);
 ?>
 <section class="sg-final" aria-labelledby="sgFinalTitle">
@@ -18,7 +18,7 @@ $p = wp_parse_args(isset($args) && is_array($args) ? $args : [], [
     </div>
     <div class="sg-final__inner">
       <p class="sg-final__label">Kom i gang</p>
-      <h2 class="sg-final__title" id="sgFinalTitle">Skal vi skabe det næste<br> ståsted sammen?</h2>
+      <h2 class="sg-final__title" id="sgFinalTitle"><?php echo wp_kses($p['title'], ['br' => []]); ?></h2>
       <div class="sg-final__actions">
         <a class="sg-final__btn" href="/kontakt/">Kontakt os for en uforpligtende snak</a>
       </div>

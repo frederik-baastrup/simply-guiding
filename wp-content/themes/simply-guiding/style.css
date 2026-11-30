@@ -4347,3 +4347,29 @@ body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 220px; }
 @media (max-width: 1499px) { body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 200px; } }
 @media (max-width: 959px) { body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 150px; } }
 @media (max-width: 569px) { body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 130px; } }
+
+/* Academy – ny side (30. nov. 2026) */
+.sg-ac-mindset { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.sg-ac-mindset li { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: #F1F4F2; font-size: 15px; color: #212121; }
+.sg-ac-mindset svg { width: 16px; height: 16px; fill: none; stroke: var(--sg-cta); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sg-ac-mindset__btn { margin: 24px 0 36px; }
+.sg-ac-side-btn { margin-top: 28px; }
+.sg-ac-grey { background: #F1F4F2; padding-block: 96px !important; }
+#kurser { padding-block: 96px !important; }
+.sg-ac-pp { margin-top: 72px; padding-top: 56px; border-top: 1px solid rgba(0,0,0,.08); }
+.sg-ac-pp__head { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); column-gap: 24px; }
+.sg-ac-pp__head h3 { grid-column: 1 / 6; margin: 0; font-size: 26px; line-height: 1.25; font-weight: 500; }
+.sg-ac-pp__head p { grid-column: 7 / 13; margin: 0; font-size: 17px; line-height: 1.6; color: #212121; }
+.sg-ac-pp__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
+.sg-ac-pp__card { background: var(--sg-panel, #0B2A26); color: #fff; border-radius: var(--sg-radius-sm); padding: 40px; }
+.sg-ac-pp__meta { display: flex; align-items: center; gap: 8px; margin: 0 0 22px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #7FD1B9; }
+.sg-ac-pp__meta svg { width: 18px; height: 18px; }
+.sg-ac-pp__card h4 { margin: 0; font-size: 26px; line-height: 1.2; font-weight: 500; color: #fff; }
+.sg-ac-pp__sub { margin: 6px 0 18px; font-size: 17px; color: #7FD1B9; }
+.sg-ac-pp__card p:last-child { margin: 0; font-size: 16px; line-height: 1.65; color: rgba(255,255,255,.82); }
+.sg-ac-pp__btn { margin: 40px 0 0; }
+@media (max-width: 960px) {
+  .sg-ac-pp__head { display: block; } .sg-ac-pp__head p { margin-top: 16px; }
+  .sg-ac-pp__grid { grid-template-columns: 1fr; } .sg-ac-pp__card { padding: 28px; }
+  .sg-ac-grey, #kurser { padding-block: 64px !important; }
+}
