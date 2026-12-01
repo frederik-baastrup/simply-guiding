@@ -89,7 +89,7 @@ $steps = [
       </figcaption>
     </figure>
     <ul class="sg-sw3-proof2__stats">
-      <li><strong>25+</strong><span>kommuner samarbejder med os</span></li>
+      <li><strong>35+</strong><span>kommuner samarbejder med os</span></li>
       <li><strong>1.500+</strong><span>mennesker har fået støtte</span></li>
       <li><strong>10+</strong><span>år i branchen</span></li>
     </ul>

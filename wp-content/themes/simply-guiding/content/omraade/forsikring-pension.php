@@ -28,7 +28,7 @@ return [
   ],
   'stats_title' => 'Et solidt afsæt',
   'stats' => [
-    ['25+', 'kommuner', 'Tæt og tillidsfuldt samarbejde om at løfte beskæftigelsesindsatsen i mere end 25 kommuner.'],
+    ['35+', 'kommuner', 'Tæt og tillidsfuldt samarbejde om at løfte beskæftigelsesindsatsen i mere end 35 kommuner.'],
     ['1.500+', 'mennesker', 'Individuel støtte til mere end 1.500 mennesker i deres søgen tilbage til fællesskabet, i job eller i uddannelse.'],
     ['10+', 'år i branchen', 'Siden 2015 har vi fungeret som en specialiseret og resultatskabende ekstern aktør.'],
   ],

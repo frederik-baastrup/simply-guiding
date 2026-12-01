@@ -27,7 +27,7 @@ $u = get_template_directory_uri();
 
 <?php
 get_template_part('template-parts/stats', null, ['title' => 'En stærk og erfaren aktør', 'items' => [
-  ['25+', 'kommuner', 'Tæt og tillidsfuldt samarbejde om at løfte beskæftigelses- og ungeindsatsen.'],
+  ['35+', 'kommuner', 'Tæt og tillidsfuldt samarbejde om at løfte beskæftigelses- og ungeindsatsen.'],
   ['1.500+', 'mennesker', 'Individuel støtte tilbage til job, uddannelse eller fællesskab.'],
   ['10+', 'år i branchen', 'Siden 2015 har vi fungeret som en specialiseret og resultatskabende ekstern aktør.'],
 ]]);

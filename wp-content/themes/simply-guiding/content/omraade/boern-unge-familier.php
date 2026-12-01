@@ -28,7 +28,7 @@ return [
   ],
   'stats_title' => 'Tallene taler for sig selv',
   'stats' => [
-    ['25+', 'kommuner', 'Tæt og tillidsfuldt samarbejde om at løfte beskæftigelses- og ungeindsatsen i mere end 25 kommuner.'],
+    ['35+', 'kommuner', 'Tæt og tillidsfuldt samarbejde om at løfte beskæftigelses- og ungeindsatsen i mere end 35 kommuner.'],
     ['1.500+', 'mennesker', 'Individuel støtte til mere end 1.500 mennesker i deres søgen tilbage til fællesskabet, i job eller i uddannelse.'],
     ['10+', 'år i branchen', 'Mere end 10 års erfaring som anden aktør for børne- og familieafdelinger og ungeenheder i hele landet.'],
   ],
