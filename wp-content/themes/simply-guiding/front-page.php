@@ -74,7 +74,7 @@
     <h3 class="sg-figures__title" id="sgFiguresTitle">Tallene fortæller en tydelig historie</h3>
     <div class="sg-stats">
       <div class="sg-stat">
-        <span class="sg-stat__num" aria-hidden="true">+25</span>
+        <span class="sg-stat__num" aria-hidden="true">35+</span>
         <div><p class="sg-stat__title">Samarbejde med 35+ kommuner</p><p class="sg-stat__text">Vi har samarbejdet med flere end 25 kommuner landet over om at løfte beskæftigelses- og ungeindsatsen.</p></div>
       </div>
       <div class="sg-stat">
