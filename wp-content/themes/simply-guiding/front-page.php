@@ -75,7 +75,7 @@
     <div class="sg-stats">
       <div class="sg-stat">
         <span class="sg-stat__num" aria-hidden="true">+25</span>
-        <div><p class="sg-stat__title">Samarbejde med +25 kommuner</p><p class="sg-stat__text">Vi har samarbejdet med flere end 25 kommuner landet over om at løfte beskæftigelses- og ungeindsatsen.</p></div>
+        <div><p class="sg-stat__title">Samarbejde med 35+ kommuner</p><p class="sg-stat__text">Vi har samarbejdet med flere end 25 kommuner landet over om at løfte beskæftigelses- og ungeindsatsen.</p></div>
       </div>
       <div class="sg-stat">
         <span class="sg-stat__num" aria-hidden="true">+1.500</span>
