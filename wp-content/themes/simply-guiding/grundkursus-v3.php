@@ -39,7 +39,7 @@ $topics = [
       <li><span class="sg-gk-ico"><?php echo sg_icon('calendar'); ?></span><span><small>Datoer</small>4 hold i 2027</span></li>
       <li><span class="sg-gk-ico"><?php echo sg_icon('clock'); ?></span><span><small>Omfang</small>2 dage · 12 timer</span></li>
       <li><span class="sg-gk-ico"><?php echo sg_icon('pin'); ?></span><span><small>Sted</small>Odense · november online</span></li>
-      <li><span class="sg-gk-ico"><?php echo sg_icon('tag'); ?></span><span><small>Pris</small>Fra 6.900 kr. ekskl. moms</span></li>
+      <li><span class="sg-gk-ico"><?php echo sg_icon('tag'); ?></span><span><small>Pris</small>8.900 kr. · ledige og selvbetalere 6.900 kr.</span></li>
     </ul>
   </div>
 </section>
