@@ -4424,3 +4424,17 @@ body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 220px; }
 @media (max-width: 960px) { .sg-ac-edu-card { position: relative; top: 0; min-height: 340px; padding: 28px 24px; margin-bottom: 32px; } }
 /* Logoer lodret centreret i det hvide bånd under undersidehero (30. nov.) */
 @media (min-width: 961px) { .sg-hero--sub .sg-hero__notch-inner { padding-top: 20px; } }
+/* Grundkursus: hold 2027 */
+.sg-gk3-dates { padding-block: 88px 24px; }
+.sg-gk3-dates__list { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.sg-gk3-dates__list li { display: flex; flex-direction: column; gap: 10px; padding: 28px; border: 1px solid rgba(0,0,0,.1); border-radius: var(--sg-radius-sm); background: #fff; }
+.sg-gk3-dates__date { margin: 0; font-size: 22px; font-weight: 500; line-height: 1.25; color: #212121; }
+.sg-gk3-dates__where { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 15px; color: #212121; }
+.sg-gk3-dates__where svg { width: 18px; height: 18px; stroke: var(--sg-cta); }
+.sg-gk3-dates__frist { margin: 0 0 14px; font-size: 14px; color: #5b5b5b; }
+.sg-gk3-dates__list .sg-btn { margin-top: auto; align-self: flex-start; }
+.sg-gk3-dates__note { margin: 24px 0 0; font-size: 15px; color: #5b5b5b; }
+.sg-datepick { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+.sg-datepick legend { margin-bottom: 8px; padding: 0; }
+@media (max-width: 1100px) { .sg-gk3-dates__list { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .sg-gk3-dates__list, .sg-datepick { grid-template-columns: 1fr; } .sg-gk3-dates { padding-top: 56px; } }

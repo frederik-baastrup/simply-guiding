@@ -12,7 +12,7 @@
           <div><dt>Afbud 7–13 dage før</dt><dd>50 % af prisen</dd></div>
           <div><dt>Afbud under 7 dage før eller udeblivelse</dt><dd>Fuld pris</dd></div>
         </dl>
-        <p class="sg-terms__note">Alle priser er ekskl. moms. Simply Guiding kan aflyse kurset ved for få tilmeldte.</p>
+        <p class="sg-terms__note">Alle priser er ekskl. moms. Tilmeldingsfrist er 14 dage før kursusstart (januar-holdet: en uge før). Kurset gennemføres ved mindst 3 deltagere – ellers tilbydes plads på et senere hold.</p>
       </div>
     </div>
     <div class="sg-cform__box" id="formular">
@@ -25,7 +25,7 @@
           <label class="sg-field"><span class="sg-field__label">Organisation / Arbejdssted</span><input type="text" name="organisation" placeholder="Indtast organisation eller arbejdssted"></label>
           <label class="sg-field"><span class="sg-field__label">Nuværende stilling / seneste, hvis ledig pt:</span><input type="text" name="stilling" placeholder="Indtast stilling"></label>
           <label class="sg-field sg-field--full"><span class="sg-field__label">Deltagertype *</span><select name="deltagertype" required><option value="">Vælg</option><option>Offentlig arbejdsgiver</option><option>Privat arbejdsgiver</option><option>Ledig / selvbetaler</option></select></label>
-          <label class="sg-check sg-field--full"><input type="checkbox" name="dato[]" value="1-2. september 2026"> 1-2. september 2026</label>
+          <fieldset class="sg-field--full sg-datepick"><legend class="sg-field__label">Vælg hold *</legend><label class="sg-check"><input type="radio" name="dato[]" value="27.–28. januar 2027 (Odense)" required> 27.–28. januar 2027 (Odense)</label><label class="sg-check"><input type="radio" name="dato[]" value="7.–8. april 2027 (Odense)" required> 7.–8. april 2027 (Odense)</label><label class="sg-check"><input type="radio" name="dato[]" value="1.–2. september 2027 (Odense)" required> 1.–2. september 2027 (Odense)</label><label class="sg-check"><input type="radio" name="dato[]" value="10.–11. november 2027 (online)" required> 10.–11. november 2027 (online)</label></fieldset>
           <label class="sg-field"><span class="sg-field__label">CVR-nummer</span><input type="text" name="cvr" placeholder="Indtast CVR-nummer"></label>
           <label class="sg-field"><span class="sg-field__label">EAN-nummer</span><input type="text" name="ean" placeholder="Indtast EAN-nummer"></label>
           <label class="sg-field sg-field--full"><span class="sg-field__label">Fakturareference:</span><input type="text" name="reference" placeholder="Indtast fakturareference"></label>

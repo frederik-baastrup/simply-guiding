@@ -31,16 +31,39 @@ $topics = [
         <h2 class="sg-h2" id="gkIntroTitle">Et praksisnært kompetenceløft i IPS-metoden</h2>
       </div>
       <div class="sg-gk3-intro__txt">
-        <p class="sg-gk-lead">I 2026 udbyder Simply Guiding et grundkursus i IPS (Individual Placement and Support) for fagprofessionelle, der arbejder – eller ønsker at arbejde – med beskæftigelse, mental sundhed og recovery.</p>
+        <p class="sg-gk-lead">I 2027 udbyder Simply Guiding fire grundkurser i IPS (Individual Placement and Support) for fagprofessionelle, der arbejder – eller ønsker at arbejde – med beskæftigelse, mental sundhed og recovery.</p>
         <p>Du får et solidt, fagligt funderet og anvendeligt kendskab til IPS-metoden og dens centrale redskaber. Undervisningen tager afsæt i konkrete cases fra hverdagen og i Simply Guidings mangeårige erfaring med IPS og Supported Employment.</p>
       </div>
     </div>
     <ul class="sg-gk3-facts" aria-label="Kurset kort fortalt">
-      <li><span class="sg-gk-ico"><?php echo sg_icon('calendar'); ?></span><span><small>Dato</small>1.–2. september 2026</span></li>
+      <li><span class="sg-gk-ico"><?php echo sg_icon('calendar'); ?></span><span><small>Datoer</small>4 hold i 2027</span></li>
       <li><span class="sg-gk-ico"><?php echo sg_icon('clock'); ?></span><span><small>Omfang</small>2 dage · 12 timer</span></li>
-      <li><span class="sg-gk-ico"><?php echo sg_icon('pin'); ?></span><span><small>Sted</small>Simply Guiding, Odense</span></li>
-      <li><span class="sg-gk-ico"><?php echo sg_icon('tag'); ?></span><span><small>Pris</small>Fra 4.900 kr. ekskl. moms</span></li>
+      <li><span class="sg-gk-ico"><?php echo sg_icon('pin'); ?></span><span><small>Sted</small>Odense · november online</span></li>
+      <li><span class="sg-gk-ico"><?php echo sg_icon('tag'); ?></span><span><small>Pris</small>Fra 6.900 kr. ekskl. moms</span></li>
     </ul>
+  </div>
+</section>
+
+<!-- 1b. Hold 2027 (fra Bianca 2. dec. 2026) -->
+<section class="sg-gk3-dates" id="datoer" aria-labelledby="gkDatesTitle">
+  <div class="sg-wrap">
+    <div class="sg-headline"><h2 class="sg-h2" id="gkDatesTitle">Hold i 2027</h2></div>
+    <ul class="sg-gk3-dates__list">
+      <?php foreach ([
+        ['27.–28. januar', 'Fysisk i Odense', '20. januar'],
+        ['7.–8. april', 'Fysisk i Odense', '24. marts'],
+        ['1.–2. september', 'Fysisk i Odense', '18. august'],
+        ['10.–11. november', 'Online begge dage', '27. oktober'],
+      ] as $d) : ?>
+      <li>
+        <p class="sg-gk3-dates__date"><?php echo esc_html($d[0]); ?> 2027</p>
+        <p class="sg-gk3-dates__where"><?php echo sg_icon($d[1] === 'Online begge dage' ? 'globe' : 'pin'); ?><?php echo esc_html($d[1]); ?></p>
+        <p class="sg-gk3-dates__frist">Tilmeldingsfrist <?php echo esc_html($d[2]); ?></p>
+        <a class="sg-btn sg-btn--outline" href="#tilmelding">Tilmeld dig</a>
+      </li>
+      <?php endforeach; ?>
+    </ul>
+    <p class="sg-gk3-dates__note">Kurset gennemføres ved mindst 3 deltagere. Er der færre, tilbydes du plads på et senere hold.</p>
   </div>
 </section>
 
@@ -124,12 +147,12 @@ $topics = [
     <div class="sg-gk3-price__cards">
       <div class="sg-gk3-price__card">
         <p class="sg-gk3-price__who">Offentlige og private arbejdsgivere</p>
-        <p class="sg-gk3-price__amt">6.900 kr.</p><p class="sg-gk3-price__vat">ekskl. moms</p>
+        <p class="sg-gk3-price__amt">8.900 kr.</p><p class="sg-gk3-price__vat">ekskl. moms</p>
         <a class="sg-btn sg-btn--lg" href="#tilmelding">Tilmeld dig</a>
       </div>
       <div class="sg-gk3-price__card">
         <p class="sg-gk3-price__who">Ledige og selvbetalere</p>
-        <p class="sg-gk3-price__amt">4.900 kr.</p><p class="sg-gk3-price__vat">ekskl. moms</p>
+        <p class="sg-gk3-price__amt">6.900 kr.</p><p class="sg-gk3-price__vat">ekskl. moms</p>
         <a class="sg-btn sg-btn--lg" href="#tilmelding">Tilmeld dig</a>
       </div>
       <div class="sg-gk3-price__incl">
