@@ -460,3 +460,13 @@
     setInterval(function () { w[i].classList.remove('is-on'); w[i].classList.add('is-out'); var o = w[i]; setTimeout(function () { o.classList.remove('is-out'); }, 600); i = (i + 1) % w.length; w[i].classList.add('is-on'); }, 3500);
   });
 })();
+
+/* Grundkursus: "Tilmeld dig" på et hold vælger holdet i formularen */
+(function () {
+  [].forEach.call(document.querySelectorAll('[data-hold]'), function (a) {
+    a.addEventListener('click', function () {
+      var key = a.getAttribute('data-hold').split('.')[0];
+      [].forEach.call(document.querySelectorAll('.sg-datepick input'), function (r) { if (r.value.indexOf(key + '.') === 0) r.checked = true; });
+    });
+  });
+})();

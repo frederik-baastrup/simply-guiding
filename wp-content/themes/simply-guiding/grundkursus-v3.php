@@ -59,7 +59,7 @@ $topics = [
         <p class="sg-gk3-dates__date"><?php echo esc_html($d[0]); ?> 2027</p>
         <p class="sg-gk3-dates__where"><?php echo sg_icon($d[1] === 'Online begge dage' ? 'globe' : 'pin'); ?><?php echo esc_html($d[1]); ?></p>
         <p class="sg-gk3-dates__frist">Tilmeldingsfrist <?php echo esc_html($d[2]); ?></p>
-        <a class="sg-btn sg-btn--outline" href="#tilmelding">Tilmeld dig</a>
+        <a class="sg-btn" href="#tilmelding" data-hold="<?php echo esc_attr($d[0]); ?>">Tilmeld dig</a>
       </li>
       <?php endforeach; ?>
     </ul>
