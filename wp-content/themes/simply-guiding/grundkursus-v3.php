@@ -118,7 +118,7 @@ $topics = [
         <ul class="sg-gk3-band__list">
           <li><?php echo sg_check_svg(); ?><span>arbejder med beskæftigelsesrettede indsatser – eller ønsker at arbejde med IPS og Supported Employment</span></li>
           <li><?php echo sg_check_svg(); ?><span>arbejder med mennesker med psykiske vanskeligheder</span></li>
-          <li><?php echo sg_check_svg(); ?><span>arbejder inden for social-, sundheds- eller beskæftigelsesområdet eller med mental sundhed</span></li>
+          <li><?php echo sg_check_svg(); ?><span>arbejder inden for social-, sundheds-, uddannelses- eller beskæftigelsesområdet eller med mental sundhed</span></li>
           <li><?php echo sg_check_svg(); ?><span>vil kvalificere dig til en IPS- eller Supported Employment-stilling</span></li>
           <li><?php echo sg_check_svg(); ?><span>er ledig eller selvbetaler og vil opkvalificere dig med henblik på beskæftigelse</span></li>
         </ul>
