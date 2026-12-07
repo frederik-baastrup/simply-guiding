@@ -22,7 +22,7 @@
         </div>
         <svg class="sg-hero__curve" viewBox="0 0 200 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 C100 0 100 64 200 64 L0 64 Z" fill="#fff"/></svg>
       </div>
-      <p class="sg-hero__stat">Vi har samarbejdet med 35+ kommuner</p>
+      <p class="sg-hero__stat">Vi har samarbejdet med 37 kommuner</p>
     </div>
   </section>
 </div>
@@ -63,7 +63,7 @@
     <div class="sg-about__media"><img src="<?php echo get_template_directory_uri(); ?>/assets/gen-kursusdag.jpg" alt="Undervisning på en kursusdag" loading="lazy"></div>
     <div class="sg-about__copy">
       <h2 class="sg-about__title" id="sgAboutTitle">Vores samarbejde bygger på forståelse, faglighed og erfaring</h2>
-      <p>Bag vores indsatser ligger mere end 10 års erfaring, dyb metodefidelitet og en solid beskæftigelsesfaglighed inden for IPS og Supported Employment.</p>
+      <p>Bag vores indsatser ligger 11 års erfaring, dyb metodefidelitet og en solid beskæftigelsesfaglighed inden for IPS og Supported Employment.</p>
       <p>Vi kombinerer høj faglighed med en dyb forståelse for de kommunale og samfundsmæssige rammer. Det gør os til en stærk, resultatskabende og troværdig partner for både borgere, jobcentre, virksomheder og uddannelsesinstitutioner.</p>
       <a class="sg-tlink" href="/saadan-arbejder-vi/">Læs mere om, hvordan vi arbejder</a>
     </div>
@@ -74,16 +74,16 @@
     <h3 class="sg-figures__title" id="sgFiguresTitle">Tallene fortæller en tydelig historie</h3>
     <div class="sg-stats">
       <div class="sg-stat">
-        <span class="sg-stat__num" aria-hidden="true">35+</span>
-        <div><p class="sg-stat__title">Samarbejde med 35+ kommuner</p><p class="sg-stat__text">Vi har samarbejdet med flere end 35 kommuner landet over om at løfte beskæftigelses- og ungeindsatsen.</p></div>
+        <span class="sg-stat__num" aria-hidden="true">37</span>
+        <div><p class="sg-stat__title">Samarbejde med 37 kommuner</p><p class="sg-stat__text">Vi har samarbejdet med 37 kommuner landet over om at løfte beskæftigelses- og ungeindsatsen.</p></div>
       </div>
       <div class="sg-stat">
         <span class="sg-stat__num" aria-hidden="true">+1.500</span>
         <div><p class="sg-stat__title">Individuel støtte til +1.500 mennesker</p><p class="sg-stat__text">Vi har hjulpet flere end 1.500 mennesker med at finde vej tilbage til fællesskabet, til jobbet eller i uddannelse.</p></div>
       </div>
       <div class="sg-stat">
-        <span class="sg-stat__num" aria-hidden="true">+10</span>
-        <div><p class="sg-stat__title">+10 års erfaring</p><p class="sg-stat__text">Siden 2015 har vi leveret evidensbaserede beskæftigelsesindsatser til kommuner, jobcentre og virksomheder.</p></div>
+        <span class="sg-stat__num" aria-hidden="true">11</span>
+        <div><p class="sg-stat__title">11 års erfaring</p><p class="sg-stat__text">Siden 2015 har vi leveret evidensbaserede beskæftigelsesindsatser til kommuner, jobcentre og virksomheder.</p></div>
       </div>
     </div>
   </div>

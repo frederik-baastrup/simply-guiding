@@ -2,7 +2,7 @@
 /* Kategori- og arkivsider for nyheder (samme layout som /blog/) */
 get_header();
 get_template_part('template-parts/site-header');
-$title = is_home() ? 'Nyheder' : wp_strip_all_tags(get_the_archive_title());
+$title = is_home() ? 'Hverdagen i SG' : wp_strip_all_tags(get_the_archive_title());
 ?>
 <div class="sg-hero-wrap">
   <section class="sg-hero sg-hero--split sg-hero--noimg sg-hero--blog" aria-labelledby="sgPageTitle">

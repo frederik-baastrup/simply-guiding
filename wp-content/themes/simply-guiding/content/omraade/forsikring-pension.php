@@ -6,7 +6,7 @@ return [
   'hero_img' => 'forsikring-koekkenbord.jpg', 'hero_alt' => 'Samtale mellem en sygemeldt og en konsulent',
   'btn1' => 'Henvis en sygemeldt', 'btn2' => 'Se vores indsatser',
   'why_title' => 'Når en sygemelding handler om mere end sygdom',
-  'why_intro' => 'Simply Guiding er en specialiseret aktør med mere end 10 års erfaring fra beskæftigelsesområdet.',
+  'why_intro' => 'Simply Guiding er en specialiseret aktør med 11 års erfaring fra beskæftigelsesområdet.',
   'why_img' => 'tilbage-i-job.jpg',
   'why_lead' => 'Forsikrings- og pensionsselskaber vælger Simply Guiding, når de …',
   'why_items' => [
@@ -28,9 +28,9 @@ return [
   ],
   'stats_title' => 'Et solidt afsæt',
   'stats' => [
-    ['35+', 'kommuner', 'Tæt og tillidsfuldt samarbejde om at løfte beskæftigelsesindsatsen i mere end 35 kommuner.'],
+    ['37', 'kommuner', 'Tæt og tillidsfuldt samarbejde om at løfte beskæftigelsesindsatsen i 37 kommuner.'],
     ['1.500+', 'mennesker', 'Individuel støtte til mere end 1.500 mennesker i deres søgen tilbage til fællesskabet, i job eller i uddannelse.'],
-    ['10+', 'år i branchen', 'Siden 2015 har vi fungeret som en specialiseret og resultatskabende ekstern aktør.'],
+    ['11', 'år i branchen', 'Siden 2015 har vi fungeret som en specialiseret og resultatskabende ekstern aktør.'],
   ],
   'table_title' => 'To veje tilbage til arbejdslivet',
   'table' => [

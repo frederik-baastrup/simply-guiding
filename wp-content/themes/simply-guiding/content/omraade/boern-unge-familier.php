@@ -19,7 +19,7 @@ return [
   'meet_text' => [
     'Børn og unge rykker sig, når de bliver mødt som de mennesker, de er.',
     'Nogle har en diagnose, nogle har det bare svært. Vi kigger på det hele menneske inklusive historien, hverdagen og den enkeltes drømme for fremtiden.',
-    'Bag vores forløb ligger mere end 10 års erfaring, høj metodefidelitet og en solid faglighed.',
+    'Bag vores forløb ligger 11 års erfaring, høj metodefidelitet og en solid faglighed.',
   ],
   'meet_points' => [
     ['unlock', 'Ingen diagnose påkrævet', 'Barnet eller den unge behøver hverken at have en diagnose eller at være klar til skole, når vi kommer ind i billedet.'],
@@ -28,9 +28,9 @@ return [
   ],
   'stats_title' => 'Tallene taler for sig selv',
   'stats' => [
-    ['35+', 'kommuner', 'Tæt og tillidsfuldt samarbejde om at løfte beskæftigelses- og ungeindsatsen i mere end 35 kommuner.'],
+    ['37', 'kommuner', 'Tæt og tillidsfuldt samarbejde om at løfte beskæftigelses- og ungeindsatsen i 37 kommuner.'],
     ['1.500+', 'mennesker', 'Individuel støtte til mere end 1.500 mennesker i deres søgen tilbage til fællesskabet, i job eller i uddannelse.'],
-    ['10+', 'år i branchen', 'Mere end 10 års erfaring som anden aktør for børne- og familieafdelinger og ungeenheder i hele landet.'],
+    ['11', 'år i branchen', '11 års erfaring som anden aktør for børne- og familieafdelinger og ungeenheder i hele landet.'],
   ],
   'table_title' => 'Sådan kan vi hjælpe jeres børn, unge og familier til et nyt ståsted i livet',
   'law' => ['Serviceloven § 82 b', 'Serviceloven § 85', 'Barnets lov § 32, stk. 1, nr. 5 (familiebehandling)', 'Barnets lov (Recharge)'],

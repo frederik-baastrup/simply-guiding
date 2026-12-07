@@ -14,9 +14,9 @@ $rest = array_slice($cases, 1);
 </section>
 
 <?php get_template_part('template-parts/stats', null, ['title' => 'En stærk og erfaren aktør', 'items' => [
-  ['35+', 'kommuner', 'Tæt og tillidsfuldt samarbejde om at løfte beskæftigelses- og ungeindsatsen.'],
+  ['37', 'kommuner', 'Tæt og tillidsfuldt samarbejde om at løfte beskæftigelses- og ungeindsatsen.'],
   ['1.500+', 'mennesker', 'Individuel støtte tilbage til job, uddannelse eller fællesskab.'],
-  ['10+', 'år i branchen', 'Siden 2015 har vi fungeret som en specialiseret og resultatskabende ekstern aktør.'],
+  ['11', 'år i branchen', 'Siden 2015 har vi fungeret som en specialiseret og resultatskabende ekstern aktør.'],
 ]]); ?>
 
 <!-- Historierne -->

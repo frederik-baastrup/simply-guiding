@@ -89,27 +89,11 @@ $steps = [
       </figcaption>
     </figure>
     <ul class="sg-sw3-proof2__stats">
-      <li><strong>35+</strong><span>kommuner samarbejder med os</span></li>
+      <li><strong>37</strong><span>kommuner samarbejder med os</span></li>
       <li><strong>1.500+</strong><span>mennesker har fået støtte</span></li>
-      <li><strong>10+</strong><span>år i branchen</span></li>
+      <li><strong>11</strong><span>år i branchen</span></li>
     </ul>
   </div>
 </section>
 
-<!-- 5. Jobcentre: handling -->
-<section class="sg-sw3-partner" aria-labelledby="sgPartnerTitle">
-  <div class="sg-wrap">
-    <div class="sg-sw3-partner__box">
-      <figure><img src="<?php echo esc_url($u); ?>/assets/samarbejde-v2.jpg" alt="" loading="lazy"></figure>
-      <div class="sg-sw3-partner__txt">
-        <p class="sg-gk-label">Til jobcentre</p>
-        <h2 class="sg-h2" id="sgPartnerTitle">Tæt samarbejde med landets jobcentre</h2>
-        <p>Samarbejdet med det enkelte jobcenter er funderet i et partnerskab. Vi tilbyder at inspirere jobcentrets medarbejdere med specifik viden og evt. undervisning – med den specialisterfaring, Simply Guiding har opbygget gennem årene.</p>
-        <div class="sg-sw-btns">
-          <a class="sg-btn sg-btn--lg" href="/kontakt/">Kontakt os og hør mere</a>
-          <a class="sg-btn sg-btn--lg sg-btn--outline" href="/om-os/">Læs mere om os</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+

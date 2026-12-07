@@ -203,12 +203,18 @@ function sg_checks($items, $class = 'sg-checks') {
 }
 
 /* Holdet: bruges på Om os og områdesiderne */
-function sg_team_members() {
-    return [
-        ['team-lars.jpg', 'Lars Olaf Nielsen', 'Direktør', '+4551905606', '51 90 56 06', 'lars@simplyguiding.dk'],
-        ['team-marlene.jpg', 'Marlene Mohn Ishøi', 'Driftsdirektør', '+4551909603', '51 90 96 03', 'marlene@simplyguiding.dk'],
-        ['team-tania.jpg', 'Tania Cortes', 'Økonomiansvarlig', '+4551903726', '51 90 37 26', 'tania@simplyguiding.dk'],
-    ];
+function sg_team_members($set = 'default') {
+    $lars = ['team-lars.jpg', 'Lars Olaf Nielsen', 'Direktør', '+4551905606', '51 90 56 06', 'lars@simplyguiding.dk'];
+    $marlene = ['team-marlene.jpg', 'Marlene Mohn Ishøi', 'Driftsdirektør', '+4551909603', '51 90 96 03', 'marlene@simplyguiding.dk'];
+    $tania = ['team-tania.jpg', 'Tania Cortes', 'Økonomiansvarlig', '+4551903726', '51 90 37 26', 'tania@simplyguiding.dk'];
+    $bianca = ['team-bianca.jpg', 'Bianca Bandholm Thomsen', 'Fagchef for Academy og Udvikling', '+4552151491', '52 15 14 91', 'bianca@simplyguiding.dk'];
+    if ($set === 'academy') return [$lars, $marlene, $bianca]; // Academy og områdesider: Bianca i stedet for Tania (7. dec. 2026)
+    if ($set === 'all') { // Om os: hele holdet (ca. 15). Pladsholdere, indtil billeder og navne kommer.
+        $all = [$lars, $marlene, $bianca, $tania];
+        for ($i = count($all); $i < 15; $i++) $all[] = ['', 'Navn Efternavn', 'Titel', '', '', ''];
+        return $all;
+    }
+    return [$lars, $marlene, $tania];
 }
 
 /* Små linjeikoner til punkter og kort */

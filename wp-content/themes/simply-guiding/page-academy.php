@@ -77,7 +77,7 @@ $how = [
     <div class="sg-gk-split__media sg-os-tall"><img src="<?php echo esc_url($u . '/assets/academy-samtale.jpg'); ?>" alt="Underviser i samtale med en kursist" loading="lazy"></div>
     <div class="sg-gk-split__main">
       <h2 class="sg-h2" id="acMeetTitle">Vi underviser i det, som vi selv gør i praksis</h2>
-      <p class="sg-gk-lead">Simply Guiding Academy bygger på mere end 10 års erfaring som beskæftigelsesaktør. Med afsæt i den erfaring har vi udviklet vores eget IPS-inspirerede mindset – en særlig måde at møde mennesker i en udsat position.</p>
+      <p class="sg-gk-lead">Simply Guiding Academy bygger på 11 års erfaring som beskæftigelsesaktør. Med afsæt i den erfaring har vi udviklet vores eget IPS-inspirerede mindset – en særlig måde at møde mennesker i en udsat position.</p>
       <ul class="sg-ac-mindset">
         <?php foreach ($mindset as $m) : ?><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><?php echo esc_html($m); ?></li><?php endforeach; ?>
       </ul>
@@ -94,7 +94,7 @@ $how = [
 <?php get_template_part('template-parts/stats', null, ['title' => 'Når uddannelse og undervisning bliver til praksis', 'items' => [
   ['140', 'ledere og medarbejdere', 'Uddannelseshuset i Aalborg Kommune har fået et fælles fagligt sprog på tværs af seks afdelinger.'],
   ['IPS UNG', 'konsulenter i Randers', 'Vi har uddannet Randers Kommunes IPS UNG-konsulenter til at arbejde selvstændigt med metoden.'],
-  ['10+', 'år i praksis', 'Med mere end et årtis erfaring fra beskæftigelsesområdet hjælper vi ledere og teams med at blive endnu bedre – med afsæt i et IPS-inspireret mindset.'],
+  ['11', 'år i praksis', 'Med 11 års erfaring fra beskæftigelsesområdet hjælper vi ledere og teams med at blive endnu bedre – med afsæt i et IPS-inspireret mindset.'],
 ]]); ?>
 
 
@@ -107,15 +107,18 @@ $how = [
       <h2 class="sg-h2" id="acEduTitle">Uddannelser</h2>
       <p class="sg-ac-side-btn"><a class="sg-btn" href="#formular">Book et uforpligtende møde</a></p>
     </div>
-    <ol class="sg-ls-over__list">
-      <?php foreach ($edu as $i => $o) : ?>
-      <li><a href="<?php echo esc_url($o[2]); ?>">
-        <span class="sg-ls-over__n"><?php echo sprintf('%02d', $i + 1); ?></span>
-        <span class="sg-ls-over__body"><strong><?php echo esc_html($o[0]); ?></strong><span><?php echo esc_html($o[1]); ?></span></span>
-        <span class="sg-ls-over__go" aria-hidden="true"><?php echo sg_arrow(); ?></span>
-      </a></li>
+    <div class="sg-ac-edu">
+      <?php foreach ($edu as $i => $o) : $feat = $i < 2; ?>
+      <article class="sg-ac-edu__item<?php echo $feat ? ' is-feat' : ''; ?>">
+        <span class="sg-ac-edu__n"><?php echo sprintf('%02d', $i + 1); ?></span>
+        <div class="sg-ac-edu__body">
+          <h3><?php echo esc_html($o[0]); ?></h3>
+          <p><?php echo esc_html($o[1]); ?></p>
+          <?php if ($feat) : ?><a class="sg-btn" href="<?php echo esc_url($o[2]); ?>"><?php echo $i === 0 ? 'Se IPS-konsulentuddannelsen' : 'Se grundkursus i IPS'; ?></a><?php endif; ?>
+        </div>
+      </article>
       <?php endforeach; ?>
-    </ol>
+    </div>
   </div>
 </section>
 
@@ -126,6 +129,7 @@ $how = [
     <?php sg_forloeb_cards($sup); ?>
   </div>
 </section>
+<?php get_template_part('template-parts/ac-contact'); ?>
 
 <!-- Kurser, temadage og oplæg -->
 <section class="sg-tablesec sg-forloeb" id="kurser" aria-labelledby="acKurTitle">
@@ -152,6 +156,7 @@ $how = [
     </div>
   </div>
 </section>
+<?php get_template_part('template-parts/ac-contact', null, ['title' => 'Skal vi skræddersy et kursus til jer?']); ?>
 
 <?php get_template_part('template-parts/quote', null, [
   'label' => '', 'cls' => 'sg-quote--ac',
@@ -174,7 +179,7 @@ $how = [
 
 <?php
 
-get_template_part('template-parts/team', null, ['title' => 'Holdet bag Simply Guiding Academy', 'id' => 'holdet']);
+get_template_part('template-parts/team', null, ['title' => 'Holdet bag Simply Guiding Academy', 'id' => 'holdet', 'set' => 'academy']);
 get_template_part('template-parts/faq', null, ['title' => 'Ofte stillede spørgsmål', 'items' => [
   ['Kan I tilpasse et forløb til vores kommune, organisation eller virksomhed?', 'Ja. Kurser, temadage, oplæg og supervision kan skræddersys til jeres udfordringer og behov for kompetenceløft.'],
   ['Hvor foregår undervisningen?', 'Det afhænger af forløbet. Grundkurset i IPS foregår hos os i Odense. Temadage, supervision og træning foregår typisk hos jer og ude i praksis.'],

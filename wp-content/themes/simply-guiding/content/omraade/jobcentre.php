@@ -19,7 +19,7 @@ return [
   'meet_img' => 'cafe-samtale.jpg', 'meet_alt' => 'Konsulent i samtale med en borger på en café',
   'meet_text' => [
     'Mennesker rykker sig kun, når de bliver mødt som dem, de er. Det er inklusiv den enkeltes historie, ønsker og drømme for fremtiden.',
-    'Bag vores forløb ligger mere end 10 års erfaring, høj metodefidelitet og en solid beskæftigelsesfaglighed.',
+    'Bag vores forløb ligger 11 års erfaring, høj metodefidelitet og en solid beskæftigelsesfaglighed.',
   ],
   'meet_points' => [
     ['pin', 'Vi starter dér, hvor borgeren er', 'Borgeren behøver hverken at være i psykiatrisk behandling, færdigbehandlet eller 100 % arbejdsmarkedsafklaret, når forløbet starter.'],
@@ -28,9 +28,9 @@ return [
   ],
   'stats_title' => 'Dokumenterede resultater fra den virkelige verden',
   'stats' => [
-    ['35+', 'kommuner', 'Tæt og tillidsfuldt samarbejde om at løfte beskæftigelses- og ungeindsatsen i mere end 35 kommuner.'],
+    ['37', 'kommuner', 'Tæt og tillidsfuldt samarbejde om at løfte beskæftigelses- og ungeindsatsen i 37 kommuner.'],
     ['1.500+', 'mennesker', 'Individuel støtte til mere end 1.500 mennesker i deres søgen tilbage til arbejdsmarkedet eller i uddannelse.'],
-    ['10+', 'år i branchen', 'Mere end 10 års erfaring som beskæftigelsesaktør for kommuner i hele landet.'],
+    ['11', 'år i branchen', '11 års erfaring som beskæftigelsesaktør for kommuner i hele landet.'],
   ],
   'table_title' => 'Sådan kan vi hjælpe jeres borgere til et nyt ståsted i livet',
   'table' => [
