@@ -4492,3 +4492,7 @@ body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 220px; }
   .sg-person__role { font-size: 13.5px !important; }
   .sg-person__contact { font-size: 13px !important; word-break: break-word; }
 }
+@media (max-width: 860px) {
+  /* Forside: Academy og nyhedsbrev under hinanden på mobil */
+  .sg-duo__grid { grid-template-columns: 1fr !important; }
+}
