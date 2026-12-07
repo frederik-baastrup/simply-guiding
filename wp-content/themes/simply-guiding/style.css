@@ -4467,3 +4467,16 @@ body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 220px; }
   .sg-acc__box { padding: 36px 24px 0; display: flex; flex-direction: column; }
   .sg-acc__person { position: static; height: 260px; align-self: flex-end; margin-top: 8px; }
 }
+
+/* ===== Mobil-optimering (7. dec. 2026) ===== */
+@media (max-width: 960px) {
+  /* Headeren får en bjælke, når man scroller, så logoet aldrig ligger oven på tekst */
+  .sg-header.is-scrolled { background: rgba(11, 42, 38, .94) !important; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .sg-header.is-scrolled.is-on-light { background: rgba(255, 255, 255, .95) !important; box-shadow: 0 1px 0 rgba(0,0,0,.06) !important; }
+}
+@media (max-width: 600px) {
+  /* Hero-knapper: under hinanden i fuld bredde med luft til kanterne */
+  .sg-hero__inner, .sg-hero--sub .sg-hero__inner { padding-left: 20px !important; padding-right: 20px !important; }
+  .sg-hero .sg-btns, .sg-hero__btns, .sg-hero__actions { display: flex; flex-direction: column; align-items: stretch; gap: 10px; width: 100%; }
+  .sg-hero .sg-btns .sg-btn, .sg-hero__btns .sg-btn, .sg-hero__actions .sg-btn { width: 100%; justify-content: center; margin: 0 !important; }
+}
