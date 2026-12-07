@@ -4471,7 +4471,7 @@ body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 220px; }
 /* ===== Mobil-optimering (7. dec. 2026) ===== */
 @media (max-width: 960px) {
   /* Headeren får en bjælke, når man scroller, så logoet aldrig ligger oven på tekst */
-  .sg-header.is-scrolled { background: rgba(11, 42, 38, .94) !important; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .sg-header.is-scrolled { background: rgba(255, 255, 255, .96) !important; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 1px 0 rgba(0,0,0,.06) !important; }
   .sg-header.is-scrolled.is-on-light { background: rgba(255, 255, 255, .95) !important; box-shadow: 0 1px 0 rgba(0,0,0,.06) !important; }
 }
 @media (max-width: 600px) {

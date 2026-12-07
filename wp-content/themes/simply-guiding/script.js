@@ -50,7 +50,7 @@
       var tb = topbar ? topbar.offsetHeight : 0;
       header.style.setProperty('--sg-hdr-top', Math.max(0, tb - y) + 'px');
       header.classList.toggle('is-scrolled', y > 4);
-      header.classList.toggle('is-on-light', !logoOverDark());
+      header.classList.toggle('is-on-light', (y > 4 && window.innerWidth <= 960) || !logoOverDark()); // mobil: fast hvid bjælke ved scroll
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
