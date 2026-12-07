@@ -4480,3 +4480,8 @@ body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 220px; }
   .sg-hero .sg-btns, .sg-hero__btns, .sg-hero__actions { display: flex; flex-direction: column; align-items: stretch; gap: 10px; width: 100%; }
   .sg-hero .sg-btns .sg-btn, .sg-hero__btns .sg-btn, .sg-hero__actions .sg-btn { width: 100%; justify-content: center; margin: 0 !important; }
 }
+@media (max-width: 960px) {
+  /* 12-kolonne-grids falder sammen til én kolonne på mobil */
+  .sg-gk-split, .sg-os-head { grid-template-columns: 1fr !important; row-gap: 32px; }
+  .sg-gk-split > *, .sg-os-head > * { grid-column: 1 / -1 !important; }
+}
