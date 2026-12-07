@@ -4485,3 +4485,10 @@ body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 220px; }
   .sg-gk-split, .sg-os-head { grid-template-columns: 1fr !important; row-gap: 32px; }
   .sg-gk-split > *, .sg-os-head > * { grid-column: 1 / -1 !important; }
 }
+@media (max-width: 760px) {
+  /* Holdet: to pr. række på mobil, så 15 personer ikke bliver en meget lang side */
+  .sg-team__grid { grid-template-columns: 1fr 1fr !important; gap: 24px 14px !important; }
+  .sg-person__name { font-size: 16px !important; }
+  .sg-person__role { font-size: 13.5px !important; }
+  .sg-person__contact { font-size: 13px !important; word-break: break-word; }
+}
