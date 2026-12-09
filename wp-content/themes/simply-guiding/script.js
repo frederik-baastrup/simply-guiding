@@ -470,3 +470,16 @@
     });
   });
 })();
+
+/* Mobilmenu: punkter med undermenu foldes ud/ind med pil i stedet for at gå til siden */
+(function () {
+  [].forEach.call(document.querySelectorAll('.sg-nav__item.has-sub > a'), function (a) {
+    a.addEventListener('click', function (e) {
+      if (window.innerWidth > 960) return;
+      e.preventDefault();
+      var li = a.parentNode, open = !li.classList.contains('is-mopen');
+      li.classList.toggle('is-mopen', open);
+      a.setAttribute('aria-expanded', open);
+    });
+  });
+})();

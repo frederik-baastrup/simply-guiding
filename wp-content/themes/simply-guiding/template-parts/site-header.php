@@ -13,6 +13,7 @@
           <div class="sg-sub">
             <div class="sg-sub__col">
               <p class="sg-sub__head">Vælg dit område</p>
+              <a class="sg-sub__link sg-sub__all" href="/loesninger/">Se alle områder</a>
               <a class="sg-sub__link" href="/omraade/jobcentre/">Jobcentre</a>
               <a class="sg-sub__link" href="/omraade/boern-unge-familier/">Børn, unge og familier</a>
               <a class="sg-sub__link" href="/omraade/forsikring-pension/">Forsikring og pension</a>
@@ -26,10 +27,14 @@
       </ul>
       <a class="sg-btn" href="/kontakt/">Kontakt os</a>
       <div class="sg-mobile-extra">
-        <a href="/blog/">Viden</a>
-        <a href="/loesninger/">Løsninger</a>
-        <a href="/cases/">Succeshistorier</a>
-        <a href="/hvad-er-ips/">Hvad er IPS</a>
+        <p class="sg-mobile-extra__head">Mere om Simply Guiding</p>
+        <div class="sg-mobile-extra__grid">
+          <a href="/hvad-er-ips/">Hvad er IPS</a>
+          <a href="/cases/">Succeshistorier</a>
+          <a href="/loesninger/">Løsninger</a>
+          <a href="/blog/">Viden</a>
+        </div>
+        <p class="sg-mobile-extra__contact"><a href="tel:+4526344454">26 34 44 54</a><a href="mailto:kontakt@simplyguiding.dk">kontakt@simplyguiding.dk</a></p>
       </div>
     </nav>
 
