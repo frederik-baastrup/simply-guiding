@@ -4540,7 +4540,6 @@ body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 220px; }
   /* Åben menu: hvid header og fuld skærm */
   html.sg-menu-open, html.sg-menu-open body { overflow: hidden; }
   html.sg-menu-open .sg-header { background: #fff !important; box-shadow: 0 1px 0 rgba(0,0,0,.08) !important; }
-  html.sg-menu-open .sg-logo svg path[fill="#fff"], html.sg-menu-open .sg-logo svg path[fill="#FFF"], html.sg-menu-open .sg-logo svg path[fill="white"] { fill: #313131; }
   .sg-nav {
     position: fixed !important; inset: var(--sg-mnav-top, 80px) 0 0 0 !important; top: var(--sg-mnav-top, 80px) !important;
     max-height: none !important; height: auto !important; border-radius: 0 !important; box-shadow: none !important;
@@ -4559,4 +4558,27 @@ body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 220px; }
 @media (max-width: 960px) {
   .sg-nav > .sg-btn { display: flex !important; align-items: center; justify-content: center; min-height: 56px !important; height: 56px !important; padding: 0 20px !important; font-size: 17px !important; line-height: 1 !important; }
   html.sg-menu-open .sg-header, html.sg-menu-open .sg-header__inner { background: #fff !important; }
+}
+
+/* ===== Mobil-header v4: hvid menuboks som på desktop – logo til venstre, burger til højre (9. dec. 2026) ===== */
+@media (max-width: 960px) {
+  .sg-header, .sg-header.is-scrolled, .sg-header.is-scrolled.is-on-light, html.sg-menu-open .sg-header { background: transparent !important; box-shadow: none !important; }
+  .sg-header__inner, .sg-header.is-scrolled .sg-header__inner, html.sg-menu-open .sg-header__inner {
+    height: 58px !important; margin: 12px var(--sg-gutter, 20px) 0; padding: 0 6px 0 16px !important;
+    background: #fff !important; border-radius: 8px; box-shadow: 0 4px 18px rgba(16, 32, 28, .10), 0 0 0 1px rgba(16, 32, 28, .04);
+    display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 2;
+  }
+  .sg-logo svg { width: 150px !important; height: auto; }
+  /* Mindre burger */
+  .sg-burger { width: 40px !important; height: 40px !important; }
+  .sg-burger span { left: 11px !important; right: 11px !important; background: #212121 !important; height: 1.8px !important; }
+  .sg-burger span:nth-child(1) { top: 15px !important; }
+  .sg-burger span:nth-child(3) { top: 23px !important; }
+  .sg-burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(4px) rotate(45deg) !important; }
+  .sg-burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-4px) rotate(-45deg) !important; }
+  /* Fuldskærmsmenu under boksen */
+  .sg-nav { inset: 0 !important; top: 0 !important; padding-top: 90px !important; z-index: 1; }
+  /* Menupunkter i H1-skriften (Nohemi), lidt mindre */
+  .sg-nav__list > .sg-nav__item > a { font-family: 'Nohemi', sans-serif !important; font-size: 20px !important; font-weight: 500 !important; letter-spacing: -.01em; padding: 17px 0 !important; }
+  .sg-nav__list .sg-sub__link { font-size: 16px !important; }
 }

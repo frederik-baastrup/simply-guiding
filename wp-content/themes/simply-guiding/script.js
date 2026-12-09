@@ -8,7 +8,7 @@
       burger.setAttribute('aria-expanded', open);
       burger.setAttribute('aria-label', open ? 'Luk menu' : 'Åbn menu');
       document.documentElement.classList.toggle('sg-menu-open', open); // fuldskærmsmenu på mobil
-      if (open) document.documentElement.style.setProperty('--sg-mnav-top', header.getBoundingClientRect().bottom + 'px');
+      
       window.dispatchEvent(new Event('scroll'));
     });
 
@@ -54,7 +54,7 @@
       var tb = topbar ? topbar.offsetHeight : 0;
       header.style.setProperty('--sg-hdr-top', Math.max(0, tb - y) + 'px');
       header.classList.toggle('is-scrolled', y > 4);
-      header.classList.toggle('is-on-light', document.documentElement.classList.contains('sg-menu-open') || (y > 4 && window.innerWidth <= 960) || !logoOverDark()); // mobil: fast hvid bjælke ved scroll
+      header.classList.toggle('is-on-light', window.innerWidth <= 960 || !logoOverDark()); // mobil: hvid menuboks, altid mørkt logo // mobil: fast hvid bjælke ved scroll
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
