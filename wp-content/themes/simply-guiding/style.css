@@ -4622,3 +4622,14 @@ body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 220px; }
   .sg-mobile-extra__grid a { padding: 11px 12px; font-size: 14px; }
   .sg-mobile-extra__contact { font-size: 13px; }
 }
+
+/* Mobil: kontaktfelt og footer går helt ud til kanten, tekst får luft (9. dec. 2026) */
+@media (max-width: 760px) {
+  .sg-final, .sg-footer { padding-left: 0 !important; padding-right: 0 !important; margin-left: 0 !important; margin-right: 0 !important; }
+  .sg-final > .sg-wrap, .sg-footer > .sg-wrap { padding-left: 0 !important; padding-right: 0 !important; }
+  .sg-final__box, .sg-footer__box { border-radius: 0 !important; margin-left: 0 !important; margin-right: 0 !important; }
+  .sg-final__inner, .sg-footer__inner { padding-left: 24px !important; padding-right: 24px !important; }
+  .sg-final__inner { padding-block: 64px 56px !important; }
+  .sg-final__title { font-size: 34px !important; line-height: 1.02; }
+  .sg-final__notch { display: none !important; }
+}
