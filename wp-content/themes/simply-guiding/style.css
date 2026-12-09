@@ -4586,3 +4586,22 @@ body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 220px; }
   .sg-logo, .sg-burger { position: relative; z-index: 5; }
   html.sg-menu-open .sg-header__inner { box-shadow: 0 0 0 1px rgba(16,32,28,.08) !important; }
 }
+
+/* ===== Mobilmenu v5: den hvide boks folder sig ud nedad (9. dec. 2026) ===== */
+@media (max-width: 960px) {
+  .sg-nav {
+    position: absolute !important; inset: auto !important; top: calc(100% - 8px) !important; left: 0 !important; right: 0 !important; bottom: auto !important;
+    padding: 0 20px 22px !important; border-radius: 0 0 8px 8px !important; background: #fff !important;
+    max-height: calc(100vh - 100px); max-height: calc(100dvh - 100px); overflow-y: auto;
+    box-shadow: 0 18px 30px rgba(16, 32, 28, .12) !important; z-index: 1;
+    animation: sgMenuDown .28s cubic-bezier(.22,.7,.18,1);
+  }
+  html.sg-menu-open .sg-header__inner { border-radius: 8px 8px 0 0 !important; box-shadow: none !important; }
+  html.sg-menu-open .sg-nav { border-top: 1px solid rgba(0,0,0,.08); padding-top: 4px !important; }
+  html.sg-menu-open, html.sg-menu-open body { overflow: hidden; }
+  html.sg-menu-open body::after { content: ""; position: fixed; inset: 0; z-index: 40; background: rgba(8, 26, 22, .45); }
+  /* Ens stregtykkelse: pil ned og ↘ */
+  .sg-nav__item.has-sub > a .sg-nav__chev { width: 18px !important; height: 18px !important; }
+  .sg-nav__item.has-sub > a .sg-nav__chev path { stroke-width: .9 !important; }
+}
+@keyframes sgMenuDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
