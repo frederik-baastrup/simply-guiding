@@ -4529,3 +4529,30 @@ body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 220px; }
   .sg-burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(5px) rotate(45deg) !important; }
   .sg-burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-5px) rotate(-45deg) !important; }
 }
+
+/* ===== Mobilmenu v3: fuldskærm som Manual-eksemplet, burger uden kasse (9. dec. 2026) ===== */
+@media (max-width: 960px) {
+  .sg-header.is-scrolled { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  /* Burger: kun stregerne, farve følger headeren */
+  .sg-burger, .sg-header.is-scrolled .sg-burger { background: transparent !important; box-shadow: none !important; border-radius: 0 !important; }
+  .sg-burger span { background: #fff !important; left: 9px !important; right: 9px !important; }
+  .sg-header.is-on-light .sg-burger span, html.sg-menu-open .sg-burger span { background: #212121 !important; }
+  /* Åben menu: hvid header og fuld skærm */
+  html.sg-menu-open, html.sg-menu-open body { overflow: hidden; }
+  html.sg-menu-open .sg-header { background: #fff !important; box-shadow: 0 1px 0 rgba(0,0,0,.08) !important; }
+  html.sg-menu-open .sg-logo svg path[fill="#fff"], html.sg-menu-open .sg-logo svg path[fill="#FFF"], html.sg-menu-open .sg-logo svg path[fill="white"] { fill: #313131; }
+  .sg-nav {
+    position: fixed !important; inset: var(--sg-mnav-top, 80px) 0 0 0 !important; top: var(--sg-mnav-top, 80px) !important;
+    max-height: none !important; height: auto !important; border-radius: 0 !important; box-shadow: none !important;
+    padding: 8px var(--sg-gutter, 26px) calc(28px + env(safe-area-inset-bottom, 0px)) !important; background: #fff !important; overflow-y: auto;
+  }
+  .sg-nav__list > .sg-nav__item > a { padding: 20px 0 !important; font-size: 24px !important; }
+  .sg-nav__list > .sg-nav__item:last-child > a { border-bottom: 1px solid rgba(0,0,0,.08) !important; }
+  /* Pil som i eksemplet på almindelige punkter */
+  .sg-nav__list > .sg-nav__item:not(.has-sub) > a::after { content: "" !important; display: block !important; position: static !important; width: 18px; height: 18px; flex: none; opacity: 1 !important; transform: none !important; background: none !important;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 6l12 12M18 8v10H8' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 6l12 12M18 8v10H8' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    background-color: #212121 !important; }
+  .sg-nav__item.has-sub > a .sg-nav__chev { width: 22px; height: 22px; opacity: 1; }
+  .sg-nav > .sg-btn { width: 100%; margin-top: 28px !important; }
+}
