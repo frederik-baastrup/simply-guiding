@@ -9,9 +9,9 @@ $u = get_template_directory_uri();
       <div class="sg-acc__txt">
         <h2 class="sg-acc__title"><?php echo esc_html($c['title']); ?></h2>
         <p><?php echo esc_html($c['text']); ?></p>
-        <a class="sg-btn sg-btn--white" href="#formular"><?php echo esc_html($c['btn']); ?></a>
+        <a class="sg-btn" href="#formular"><?php echo esc_html($c['btn']); ?></a>
       </div>
-      <img class="sg-acc__person" src="<?php echo esc_url($u . '/assets/kontakt-marlene-v3.webp'); ?>" alt="Marlene Mohn Ishøi, driftsdirektør i Simply Guiding" loading="lazy">
+      <img class="sg-acc__person" src="<?php echo esc_url($u . '/assets/kontakt-marlene-crop.webp'); ?>" alt="Marlene Mohn Ishøi, driftsdirektør i Simply Guiding" loading="lazy">
     </div>
   </div>
 </section>

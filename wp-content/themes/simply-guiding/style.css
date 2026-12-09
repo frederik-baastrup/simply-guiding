@@ -4605,3 +4605,10 @@ body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 220px; }
   .sg-nav__item.has-sub > a .sg-nav__chev path { stroke-width: .9 !important; }
 }
 @keyframes sgMenuDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+/* Academy-kontaktboks v2: mørkegrøn med mønster, Marlene beskåret under armene, hovedet lige over kanten */
+.sg-acc { padding-block: 56px 40px; }
+.sg-acc__box { background: #0A2F2A url("assets/pattern.png") center / 601px repeat; min-height: 320px; display: flex; align-items: center; }
+.sg-acc__person { height: calc(100% + 36px); right: 8%; }
+.sg-acc .sg-btn { background: var(--sg-cta); color: #fff; border-color: var(--sg-cta); }
+.sg-acc .sg-btn:hover { background: var(--sg-cta-hover, #005f4e); }
+@media (max-width: 860px) { .sg-acc__box { display: flex; flex-direction: column; align-items: stretch; } .sg-acc__person { height: 280px; } }
