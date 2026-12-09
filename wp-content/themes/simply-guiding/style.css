@@ -4582,3 +4582,7 @@ body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 220px; }
   .sg-nav__list > .sg-nav__item > a { font-family: 'Nohemi', sans-serif !important; font-size: 20px !important; font-weight: 500 !important; letter-spacing: -.01em; padding: 17px 0 !important; }
   .sg-nav__list .sg-sub__link { font-size: 16px !important; }
 }
+@media (max-width: 960px) {
+  .sg-logo, .sg-burger { position: relative; z-index: 5; }
+  html.sg-menu-open .sg-header__inner { box-shadow: 0 0 0 1px rgba(16,32,28,.08) !important; }
+}
