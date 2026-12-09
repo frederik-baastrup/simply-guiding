@@ -4615,3 +4615,10 @@ body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 220px; }
 .sg-ac-grey:has(+ .sg-acc) { padding-bottom: 8px !important; }
 #kurser:has(+ .sg-acc) { padding-bottom: 8px !important; }
 .sg-ac-grey + .sg-acc { padding-top: 64px; }
+@media (max-width: 960px) {
+  .sg-nav__list > .sg-nav__item > a { font-size: 17px !important; padding: 14px 0 !important; }
+  .sg-nav__list .sg-sub__link { font-size: 15px !important; padding: 9px 0 !important; }
+  .sg-nav > .sg-btn { min-height: 48px !important; height: 48px !important; font-size: 15px !important; margin-top: 20px !important; }
+  .sg-mobile-extra__grid a { padding: 11px 12px; font-size: 14px; }
+  .sg-mobile-extra__contact { font-size: 13px; }
+}
