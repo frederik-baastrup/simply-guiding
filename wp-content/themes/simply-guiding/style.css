@@ -4633,3 +4633,7 @@ body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 220px; }
   .sg-final__title { font-size: 34px !important; line-height: 1.02; }
   .sg-final__notch { border-radius: 0 !important; }
 }
+@media (max-width: 760px) {
+  .sg-final__title br { display: none; }
+  .sg-final__title { text-wrap: balance; }
+}
