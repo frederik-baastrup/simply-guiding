@@ -4631,5 +4631,5 @@ body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 220px; }
   .sg-final__inner, .sg-footer__inner { padding-left: 24px !important; padding-right: 24px !important; }
   .sg-final__inner { padding-block: 64px 56px !important; }
   .sg-final__title { font-size: 34px !important; line-height: 1.02; }
-  .sg-final__notch { display: none !important; }
+  .sg-final__notch { border-radius: 0 !important; }
 }
