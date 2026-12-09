@@ -4556,3 +4556,7 @@ body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 220px; }
   .sg-nav__item.has-sub > a .sg-nav__chev { width: 22px; height: 22px; opacity: 1; }
   .sg-nav > .sg-btn { width: 100%; margin-top: 28px !important; }
 }
+@media (max-width: 960px) {
+  .sg-nav > .sg-btn { display: flex !important; align-items: center; justify-content: center; min-height: 56px !important; height: 56px !important; padding: 0 20px !important; font-size: 17px !important; line-height: 1 !important; }
+  html.sg-menu-open .sg-header, html.sg-menu-open .sg-header__inner { background: #fff !important; }
+}
