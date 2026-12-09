@@ -422,28 +422,3 @@ function sg_logo_list($hidden = false) {
     echo '</ul>';
 }
 
-/* Midlertidig: modtag kommunelogoer (POST fra browser) og pak dem som zip. Fjernes når logoerne er på plads (30. nov. 2026) */
-add_action('init', function () {
-    $tok = 'a96382646a87de8a';
-    if (($_GET['sg_logo_up'] ?? '') === $tok) {
-        header('Access-Control-Allow-Origin: *'); header('Access-Control-Allow-Headers: Content-Type');
-        if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') exit;
-        $slug = preg_replace('/[^a-z0-9-]/', '', strtolower($_GET['slug'] ?? ''));
-        $ext = in_array($_GET['ext'] ?? '', ['png', 'svg', 'webp', 'jpg', 'gif'], true) ? $_GET['ext'] : '';
-        if (!$slug || !$ext) { status_header(400); exit('bad'); }
-        $dir = wp_upload_dir()['basedir'] . '/sg-kommuner'; wp_mkdir_p($dir);
-        $data = file_get_contents('php://input');
-        if (strlen($data) < 50 || strlen($data) > 5000000) { status_header(400); exit('size'); }
-        file_put_contents("$dir/$slug.$ext", $data); exit('ok ' . strlen($data));
-    }
-    if (($_GET['sg_logo_zip'] ?? '') === $tok) {
-        $dir = wp_upload_dir()['basedir'] . '/sg-kommuner'; $tmp = wp_tempnam('kl.zip');
-        $z = new ZipArchive(); $z->open($tmp, ZipArchive::OVERWRITE);
-        foreach (glob("$dir/*") as $f) $z->addFile($f, basename($f));
-        $z->close(); nocache_headers(); header('Content-Type: application/zip'); header('Content-Disposition: attachment; filename="kommunelogoer.zip"'); readfile($tmp); unlink($tmp); exit;
-    }
-    if (($_GET['sg_logo_list'] ?? '') === $tok) {
-        nocache_headers(); header('Content-Type: text/plain');
-        foreach (glob(wp_upload_dir()['basedir'] . '/sg-kommuner/*') as $f) echo basename($f) . ' ' . filesize($f) . "\n"; exit;
-    }
-});
