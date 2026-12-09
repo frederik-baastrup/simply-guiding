@@ -4612,3 +4612,6 @@ body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 220px; }
 .sg-acc .sg-btn { background: var(--sg-cta); color: #fff; border-color: var(--sg-cta); }
 .sg-acc .sg-btn:hover { background: var(--sg-cta-hover, #005f4e); }
 @media (max-width: 860px) { .sg-acc__box { display: flex; flex-direction: column; align-items: stretch; } .sg-acc__person { height: 280px; } }
+.sg-ac-grey:has(+ .sg-acc) { padding-bottom: 8px !important; }
+#kurser:has(+ .sg-acc) { padding-bottom: 8px !important; }
+.sg-ac-grey + .sg-acc { padding-top: 64px; }
