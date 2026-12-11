@@ -164,6 +164,7 @@ function sg_post_fallback_img($post = null) {
         'recharge-tilpasset-forloeb-for-12-17-aarige-med-sociale-og-psykiske-udfordringer' => 'loesninger-boern-unge.jpg',
         'naar-ips-teamet-faar-professionel-hjaelp-bliver-resultaterne-endnu-bedre' => 'news/naar-ips-teamet.jpg',
         '25-millioner-skal-sikre-at-psykisk-syge-kommer-i-arbejde' => 'ips-hero.jpg',
+        'ips-inspireret-mindset-i-aalborg-kommune' => 'blog-aalborg-mindset.jpg',
     ];
     $slug = get_post_field('post_name', $post);
     return isset($map[$slug]) ? get_template_directory_uri() . '/assets/' . $map[$slug] : '';
@@ -422,3 +423,21 @@ function sg_logo_list($hidden = false) {
     echo '</ul>';
 }
 
+
+/* Artikel: IPS-inspireret mindset i Aalborg Kommune (11. dec. 2026). Oprettes én gang; tekst i content/posts/. */
+add_action('init', function () {
+    if (get_option('sg_post_aalborg_mindset')) return;
+    $slug = 'ips-inspireret-mindset-i-aalborg-kommune';
+    if (!get_page_by_path($slug, OBJECT, 'post')) {
+        $cat = get_category_by_slug('cases') ?: get_category_by_slug('nyheder');
+        if (!$cat) { $last = get_posts(['numberposts' => 1]); $c = $last ? get_the_category($last[0]->ID) : []; $cat = $c ? $c[0] : null; }
+        wp_insert_post([
+            'post_type' => 'post', 'post_status' => 'publish', 'post_name' => $slug,
+            'post_title' => 'IPS-inspireret mindset i Aalborg Kommune: Når et fælles mindset forandrer den faglige praksis',
+            'post_excerpt' => 'Omkring 140 medarbejdere og ledere i Uddannelseshuset i Aalborg Kommune har været gennem forløbet »IPS-inspireret mindset«. Hvilket aftryk har det sat?',
+            'post_content' => file_get_contents(__DIR__ . '/content/posts/ips-mindset-aalborg.html'),
+            'post_category' => $cat ? [$cat->term_id] : [],
+        ]);
+    }
+    update_option('sg_post_aalborg_mindset', 1);
+});
