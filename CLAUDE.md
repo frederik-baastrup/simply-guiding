@@ -17,14 +17,9 @@ Når en side skal have sit eget layout (fx "Sådan arbejder vi", "Projekter"), l
 
 ## Udrulning
 
-Hvert push til `main` udrulles via GitHub Actions (FTPS) til `public_html/wp-content/themes/simply-guiding/` på FTP-kontoen (se `SITE_DIR` i `.github/workflows/deploy.yml`). Udrulningen stopper, hvis mappen ikke indeholder `wp-config.php`.
+Sitet ligger på simplyguiding.dk hos Simply.com (flyttet fra SiteGround-staging 14. dec. 2026). Hvert push til `main` udrulles via GitHub Actions (FTPS) til `public_html/wp-content/themes/simply-guiding/` (se `SITE_DIR` i `.github/workflows/deploy.yml`). Udrulningen stopper, hvis mappen ikke indeholder `wp-config.php`.
 
-GitHub-secrets der skal være sat på repoet (Settings → Secrets and variables → Actions):
-- `FTP_SERVER`
-- `FTP_USERNAME`
-- `FTP_PASSWORD`
-
-Midlertidigt domæne: frederikb9.sg-host.com. Flyttes til rigtigt domæne senere – ret `SITE_DIR` i deploy.yml hvis SiteGround omdøber mappen (ligesom på fitbase/kitzhen/outdoorland).
+GitHub-secrets (Settings → Secrets and variables → Actions): `FTP_SERVER` = ftp.simply.com, `FTP_USERNAME` = simplyguiding.dk, `FTP_PASSWORD` (Simply.com FTP).
 
 ## Cache
 
