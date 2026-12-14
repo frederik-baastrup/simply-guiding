@@ -4693,3 +4693,6 @@ html, body { overflow-x: clip; }
   .sg-acc__txt .sg-btn { margin-bottom: 28px; }
   .sg-acc__person { margin-left: auto; margin-right: auto; }
 }
+/* Mærkning af AI-genererede billeder (AI-forordningen art. 50, 14. dec. 2026): tilføj klassen sg-ai på billedets beholder */
+.sg-ai { position: relative; }
+.sg-ai::after { content: "AI-genereret illustration"; position: absolute; left: 14px; bottom: 14px; z-index: 3; padding: 5px 10px; border-radius: 999px; background: rgba(10,47,42,.78); color: #fff; font: 500 12px/1.2 "General Sans", -apple-system, system-ui, sans-serif; letter-spacing: .01em; pointer-events: none; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
