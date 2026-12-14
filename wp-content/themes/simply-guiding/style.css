@@ -4674,3 +4674,9 @@ body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 220px; }
 /* Ingen vandret scroll på mobil (hero-billede stak 19px ud på Academy) */
 html, body { overflow-x: clip; }
 .sg-hero--sub__media { max-width: 100%; overflow: hidden; }
+
+/* Mobil (14. dec. 2026): luft i Løsninger-boksen, ingen pil midt i billederne */
+@media (max-width: 960px) {
+  .sg-ls-over .sg-ls-over__grid { padding-inline: 22px !important; }
+  .sg-ls-sol__badge { display: none !important; }
+}

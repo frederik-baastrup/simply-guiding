@@ -217,7 +217,7 @@ function sg_team_members($set = 'default') {
         // Pladsholdere fjernet 14. dec. 2026 – kun de fire, indtil resten af holdet er klar (efter launch)
         return $all;
     }
-    return [$lars, $marlene, $tania];
+    return [$lars, $marlene, $bianca, $tania]; // Bianca med (14. dec. 2026)
 }
 
 /* Små linjeikoner til punkter og kort */
