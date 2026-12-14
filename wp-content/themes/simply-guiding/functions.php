@@ -299,6 +299,7 @@ function sg_seo_map() {
         'om-os' => ['Om os | Hvem er Simply Guiding? Se teamet her', 'Hos Simply Guiding sørger vi for, at historien ikke gentager sig. Sammen skaber vi et nyt ståsted i livet for mennesket bag borgeren. Mød holdet her.'],
         'cases/gunhilds-historie' => ['Læs Gunhilds historie her – Simply Guiding', 'Efter flere års kamp med sine psykiske lidelser endte Gunhild i et ressourceforløb, hjalp vi hende på arbejdsmarkedet. Læs mere her.'],
         'cases/ips-inspireret-mindset-i-aalborg-kommune' => ['IPS-inspireret mindset i Aalborg Kommune – Simply Guiding', 'Omkring 140 medarbejdere og ledere i Uddannelseshuset i Aalborg Kommune har været gennem forløbet IPS-inspireret mindset. Læs, hvilket aftryk det har sat.'],
+        'cases/aouns-historie' => ['Aouns historie: Ungeindsats med XL Byg Søborg – Simply Guiding', 'Da Aoun startede i XL Byg Søborg, sagde han ikke meget. Butikschef Sune Baltzersen fortæller, hvad forandringen har krævet, og hvad andre arbejdsgivere kan tage med.'],
         'cases' => ['Cases | Se vores cases her – Simply Guiding', 'Er du interesseret i at vide, hvad borgerne siger? Så kan du se et overblik over vores cases her.'],
         'cases/sannes-historie' => ['Læs Sannes historie her – Simply Guiding', 'Læs historien om, hvordan vi med IPS-metoden hjalp Sanne i job, efter hun havde været ledig i mere end syv år.'],
         'cases/kadans-historie' => ['Læs Kadans historie her – Simply Guiding', 'Læs om syriske Kadans vej til job som maler efter 1½ år i Danmark. Kadans IPS integrationskonsulent ved Simply Guiding er en succeshistorie.'],
@@ -443,3 +444,14 @@ add_action('template_redirect', function () {
         wp_redirect(home_url('/cases/ips-inspireret-mindset-i-aalborg-kommune/'), 301); exit;
     }
 }, 1);
+
+/* Case: Aoun og XL Byg Søborg (14. dec. 2026) */
+add_action('init', function () {
+    if (get_option('sg_case_aoun')) return;
+    $parent = get_page_by_path('cases');
+    if (!$parent) return;
+    if (!get_page_by_path('cases/aouns-historie')) {
+        wp_insert_post(['post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Aoun', 'post_name' => 'aouns-historie', 'post_parent' => $parent->ID]);
+    }
+    update_option('sg_case_aoun', 1);
+}, 20);

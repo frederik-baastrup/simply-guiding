@@ -4637,5 +4637,6 @@ body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 220px; }
   .sg-final__title br { display: none; }
   .sg-final__title { text-wrap: balance; }
 }
-/* Cases: 6 historier + kontaktkort i fuld bredde (14. dec. 2026) */
-.sg-cs-card--cta { grid-column: 1 / -1; }
+/* Cases: 7 historier + kontaktkort over 2 kolonner (14. dec. 2026) */
+.sg-cs-card--cta { grid-column: span 2; }
+@media (max-width: 1100px) { .sg-cs-card--cta { grid-column: auto; } }
