@@ -23,6 +23,6 @@ GitHub-secrets (Settings → Secrets and variables → Actions): `FTP_SERVER` = 
 
 ## Cache og cookies
 
-Simply.com har ingen sidecache ud over evt. et cache-plugin (ingen installeret), så et udrul er synligt med det samme. `mu-plugins/sg-purge-on-deploy.php` var til SiteGround-staging og bruges ikke længere.
+Sidecache: WP Super Cache (14. dec. 2026). `deploy.yml` udruller `mu-plugins/sg-purge-on-deploy.php` og kalder `?sg_deploy_purge=<token>` efter hvert push, som tømmer cachen (`wp_cache_clear_cache()`), så ændringer er synlige med det samme. Skrifttyperne ligger som woff2 i `assets/fonts/` (ikke base64 i style.css); Nohemi 600 og General Sans 400 forudindlæses.
 
 Cookie-samtykke ligger i temaet (`functions.php`, cookien `sg_consent`): uden samtykke tæller Matomo uden cookies (`requireCookieConsent`) og Leadinfo indlæses ikke. "Cookie-indstillinger" i footeren (`.sg-cookie-open`) åbner banneret igen. Cookiepolitikken (`page-cookies-og-privatlivspolitik.php`) nævner Matomo og Leadinfo.

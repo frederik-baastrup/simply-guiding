@@ -659,3 +659,9 @@ function sg_form_source($url) {
     $title = $id ? wp_strip_all_tags(get_the_title($id)) : '';
     return 'Sendt fra siden: ' . ($title !== '' ? $title . ' – ' : '') . $clean;
 }
+
+/* Forudindlæs skrifttyperne øverst på siden (hero-H1 og brødtekst) – 14. dec. 2026, efter at skrifterne blev flyttet ud af style.css */
+add_action('wp_head', function () {
+    $f = get_template_directory_uri() . '/assets/fonts/';
+    foreach (['nohemi-600', 'general-sans-400'] as $n) echo '<link rel="preload" href="' . esc_url($f . $n . '.woff2') . '" as="font" type="font/woff2" crossorigin>' . "\n";
+}, 1);
