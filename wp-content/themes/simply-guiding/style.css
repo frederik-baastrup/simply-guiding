@@ -4643,3 +4643,4 @@ body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 220px; }
 /* Se alle områder nederst i dropdown med luft (14. dec. 2026) */
 .sg-sub .sg-sub__all { margin-top: 10px; position: relative; }
 .sg-sub .sg-sub__all::before { content: ""; position: absolute; left: 12px; right: 12px; top: -6px; height: 1px; background: rgba(49,49,49,.1); }
+.sg-ls-sol__cta { margin-top: 28px !important; }

@@ -125,6 +125,7 @@ $sol = [
       <p>Vores certificerede supervisorteam tilbyder også supervision i IPS. Dette kan både foregå individuelt for IPS-konsulenten, IPS-lederen eller for hele teamet.</p>
       <p>Derudover afholder vi kurser, hvor hele teamet får et boost for at opnå bedre resultater eller performance.</p>
       <p>Vores kurser og uddannelsesforløb kan sammensættes efter jeres behov, så kontakt os på tlf. 26 34 44 54, hvis du vil høre nærmere.</p>
+      <p class="sg-ls-sol__cta"><a class="sg-btn sg-btn--lg" href="/academy/">Gå til Academy</a></p>
     </div>
   </div>
 </section>
