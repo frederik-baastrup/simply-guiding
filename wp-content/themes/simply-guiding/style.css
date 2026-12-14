@@ -4680,3 +4680,7 @@ html, body { overflow-x: clip; }
   .sg-ls-over .sg-ls-over__grid { width: auto !important; max-width: none !important; margin-inline: 0 !important; padding-inline: 22px !important; box-sizing: border-box; }
   .sg-ls-sol__badge { display: none !important; }
 }
+
+/* Mobil: kort-karrusellen under hero må kun scrolle vandret (ingen lodret "iframe"-træk) */
+.sg-cards { overflow-y: hidden !important; overscroll-behavior: contain; }
+.sg-logos { touch-action: pan-y; }
