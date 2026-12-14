@@ -4684,3 +4684,12 @@ html, body { overflow-x: clip; }
 /* Mobil: kort-karrusellen under hero må kun scrolle vandret (ingen lodret "iframe"-træk) */
 .sg-cards { overflow-y: hidden !important; overscroll-behavior: contain; }
 .sg-logos { touch-action: pan-y; }
+/* Mobil (14. dec. 2026): indre luft i alle farvede bokse, hvor teksten stod helt ude ved kanten */
+@media (max-width: 960px) {
+  .sg-method, .sg-gk-intro.sg-ar-why, .sg-sw3-intro, .sg-pdetail.sg-intro, .sg-law, .sg-gk3-intro { padding-left: 22px !important; padding-right: 22px !important; box-sizing: border-box; }
+  .sg-gk-intro.sg-ar-why > .sg-wrap, .sg-sw3-intro > .sg-wrap, .sg-pdetail.sg-intro > .sg-wrap, .sg-law > .sg-wrap, .sg-gk3-intro > .sg-wrap { width: auto !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+  /* Academy-kontaktboks: centreret, mere luft mellem knap og person */
+  .sg-acc__txt { text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .sg-acc__txt .sg-btn { margin-bottom: 28px; }
+  .sg-acc__person { margin-left: auto; margin-right: auto; }
+}
