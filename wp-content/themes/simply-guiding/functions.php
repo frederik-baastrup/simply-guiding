@@ -610,3 +610,43 @@ add_action('wp_head', function () {
     echo '<link rel="icon" type="image/png" sizes="192x192" href="' . esc_url($i . 'icon-192.png') . '">' . "\n";
     echo '<link rel="apple-touch-icon" href="' . esc_url($i . 'apple-touch-icon.png') . '">' . "\n";
 }, 2);
+/* SEO-titler og metabeskrivelser (godkendt af Frederik 14. dec. 2026) – skrives én gang til Rank Math (overskriver). */
+add_action('init', function () {
+    if (get_option('sg_seo_v3') === '1') return;
+    $m = [
+        'forside' => ['Simply Guiding – Et nyt ståsted i livet', 'Simply Guiding hjælper mennesker i en sårbar situation tilbage til fællesskabet, til jobbet eller i uddannelse. Læs mere om os her.'],
+        'omraade' => ['Vores områder – Find den rette indsats | Simply Guiding', 'Indsatser for jobcentre, børn, unge og familier samt forsikring og pension. Find dit område, og se, hvordan vi kan hjælpe jer.'],
+        'omraade/jobcentre' => ['Ekstern aktør for jobcentre – Se indsatserne | Simply Guiding', 'Vi hjælper borgere på alle forsørgelsesgrundlag tættere på job og uddannelse med IPS og Supported Employment. Se, hvordan vi arbejder med jobcentre.'],
+        'omraade/boern-unge-familier' => ['Indsatser for børn, unge og familier | Simply Guiding', 'Vi hjælper børn, unge og familier tilbage i trivsel, i skole og til et nyt ståsted i livet. Se vores forløb, og kontakt os for et uforpligtende møde.'],
+        'omraade/forsikring-pension' => ['Hjælp til sygemeldte – forsikring og pension | Simply Guiding', 'Vi hjælper sygemeldte tilbage i arbejde – hurtigt, trygt og med afsæt i den enkeltes situation. Læs, hvordan vi samarbejder med forsikrings- og pensionsselskaber.'],
+        'loesninger' => ['Løsninger – Se, hvad vi kan hjælpe med | Simply Guiding', 'Beskæftigelses-, unge-, forsikrings- og familieindsatser samt Academy. Se alle vores løsninger, og find den, der passer til jer.'],
+        'indsatser' => ['Vores indsatser – Se aktuelle projekter | Simply Guiding', 'Få overblik over Simply Guidings aktuelle indsatser og projekter for kommuner, unge og sygemeldte. Læs mere, og kontakt os.'],
+        'saadan-arbejder-vi' => ['Sådan arbejder vi – IPS og Supported Employment | Simply Guiding', 'Vi arbejder metodebaseret med IPS, Supported Employment og IPS UNG. Læs, hvordan vi skaber varige resultater for borgerne.'],
+        'hvad-er-ips' => ['Hvad er IPS? Læs om metoden her | Simply Guiding', 'IPS (Individuelt Planlagt job med Støtte) hjælper mennesker med psykiske udfordringer i ordinært job eller uddannelse. Læs, hvordan metoden virker.'],
+        'academy' => ['Simply Guiding Academy – IPS-uddannelse og kurser', 'Uddannelse, supervision og kurser i IPS for kommuner, ledere og teams. Se vores uddannelser, og find det rette forløb for jer.'],
+        'grundkursus-i-ips' => ['Grundkursus i IPS 2027 – Tilmeld dig her | Simply Guiding', 'Fire hold i 2027. Pris 8.900 kr. (ledige og selvbetalere 6.900 kr.). Se datoer og tilmeldingsfrister, og sikr dig en plads på holdet.'],
+        'ips-konsulentuddannelse' => ['IPS-konsulentuddannelsen – Se forløbet | Simply Guiding', 'Bliv uddannet IPS-konsulent hos Simply Guiding. Læs om indhold, form og opstart, og kontakt os for at høre mere om uddannelsen.'],
+        'cases' => ['Succeshistorier – Læs, hvad IPS kan | Simply Guiding', 'Læs historier fra kandidater, arbejdsgivere og kommuner, vi har arbejdet sammen med. Se, hvordan et nyt ståsted kan se ud.'],
+        'blog' => ['Hverdagen i SG – Nyheder og artikler | Simply Guiding', 'Nyheder, artikler og pressemeddelelser fra Simply Guiding om vores indsatser, metoder og mennesker. Læs med her.'],
+        'om-os' => ['Om os – Mød holdet bag Simply Guiding', 'Simply Guiding er en specialiseret beskæftigelsesaktør med høj faglighed. Mød holdet, og læs, hvad vi står for.'],
+        'kontakt' => ['Kontakt os – Book et uforpligtende møde | Simply Guiding', 'Ring på 26 34 44 54, eller skriv til os. Vi vender hurtigt tilbage og finder sammen ud af, hvordan vi kan hjælpe jer.'],
+        'cookies-og-privatlivspolitik' => ['Cookies og privatlivspolitik | Simply Guiding', 'Læs, hvordan Simply Guiding bruger cookies og behandler personoplysninger, og hvordan du ændrer dine valg.'],
+        'cases/ips-inspireret-mindset-i-aalborg-kommune' => ['IPS-inspireret mindset i Aalborg Kommune | Simply Guiding', 'Omkring 140 medarbejdere og ledere i Uddannelseshuset har fået et fælles fagligt sprog. Læs, hvilket aftryk forløbet har sat.'],
+        'cases/aouns-historie' => ['Aouns historie – Ungeindsats med XL Byg | Simply Guiding', 'Da Aoun startede i XL Byg Søborg, sagde han ikke meget. Læs, hvad forandringen har krævet, og hvad andre arbejdsgivere kan lære.'],
+        'cases/sannes-historie' => ['Sannes historie – Tilbage i job efter 7 år | Simply Guiding', 'Sanne havde været ledig i over syv år. Læs, hvordan IPS-metoden hjalp hende tilbage på arbejdsmarkedet.'],
+        'cases/kadans-historie' => ['Kadans historie – Fra Syrien til job som maler | Simply Guiding', 'Efter 1½ år i Danmark fik Kadan job som maler. Læs hans historie, og se, hvordan IPS gjorde forskellen.'],
+        'cases/sofies-historie' => ['Sofies historie – Fra patient til studerende | Simply Guiding', 'Sofie gik fra at være patient til at være studerende. Læs, hvordan et personligt IPS-forløb gjorde forskellen.'],
+        'cases/martins-historie' => ['Martins historie – Drømmejobbet kom uventet | Simply Guiding', 'Med ADHD var det svært for Martin at holde fast i et job. Læs, hvordan han og virksomheden fandt hinanden.'],
+        'cases/annas-historie' => ['Annas historie – Fra sygemelding til eget B&B | Simply Guiding', 'Efter 18 måneders sygemelding var 41-årige Anna selvforsørgende efter 5 måneder. Læs hendes historie her.'],
+        'cases/gunhilds-historie' => ['Gunhilds historie – Vejen tilbage til arbejdet | Simply Guiding', 'Efter flere år med psykiske lidelser fandt Gunhild vej tilbage til arbejdsmarkedet. Læs hendes historie her.'],
+    ];
+    foreach ($m as $path => $v) {
+        $p = $path === 'forside' ? get_post((int) get_option('page_on_front')) : get_page_by_path($path);
+        if (!$p) continue;
+        update_post_meta($p->ID, 'rank_math_title', $v[0]);
+        update_post_meta($p->ID, 'rank_math_description', $v[1]);
+    }
+    if ($t = get_page_by_path('tak')) update_post_meta($t->ID, 'rank_math_robots', ['noindex', 'follow']);
+    if ($s = get_page_by_path('sample-page')) wp_trash_post($s->ID);
+    update_option('sg_seo_v3', '1');
+}, 40);
