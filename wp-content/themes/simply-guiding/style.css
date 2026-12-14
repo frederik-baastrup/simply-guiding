@@ -4670,3 +4670,7 @@ body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 220px; }
 .sg-cookie__cat input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--sg-cta); flex: none; }
 .sg-cookie__cat b { display: block; font-weight: 600; font-size: 14px; }
 .sg-cookie__more { display: block; margin: 12px auto 0; background: none; border: 0; padding: 4px; font: inherit; font-size: 14px; color: var(--sg-text); text-decoration: underline; cursor: pointer; }
+
+/* Ingen vandret scroll på mobil (hero-billede stak 19px ud på Academy) */
+html, body { overflow-x: clip; }
+.sg-hero--sub__media { max-width: 100%; overflow: hidden; }
