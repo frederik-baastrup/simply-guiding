@@ -518,28 +518,38 @@ add_action('wp_head', function () { ?>
 <script>window._paq=window._paq||[];_paq.push(['requireCookieConsent']);
 (function(){var c=(document.cookie.match(/(?:^|; )sg_consent=([^;]+)/)||[])[1];window.sgConsent=c||null;
 window.sgLoadLeadinfo=function(){if(window.leadinfo)return;(function(l,e,a,d,i,n,f,o){if(!l[i]){l.GlobalLeadinfoNamespace=l.GlobalLeadinfoNamespace||[];l.GlobalLeadinfoNamespace.push(i);l[i]=function(){(l[i].q=l[i].q||[]).push(arguments)};l[i].t=l[i].t||n;l[i].q=l[i].q||[];o=e.createElement(a);f=e.getElementsByTagName(a)[0];o.async=1;o.src=d;f.parentNode.insertBefore(o,f);}}(window,document,'script','https://cdn.leadinfo.net/ping.js','leadinfo','LI-6B06FCE1C7898'));};
-<?php if (!is_user_logged_in()) : ?>if(c==='all'){_paq.push(['rememberCookieConsentGiven']);window.sgLoadLeadinfo();}<?php endif; ?>})();</script>
+<?php if (!is_user_logged_in()) : ?>if(c==='all'||c==='stats'){_paq.push(['rememberCookieConsentGiven']);}if(c==='all'||c==='leadinfo'){window.sgLoadLeadinfo();}<?php endif; ?>})();</script>
 <?php }, 0);
 add_action('wp_footer', function () { ?>
 <div class="sg-cookie" id="sgCookie" role="dialog" aria-labelledby="sgCookieT" hidden>
   <p class="sg-cookie__t" id="sgCookieT">Vi bruger cookies</p>
   <p class="sg-cookie__p">Simply Guiding vil gerne bruge cookies til statistik (Matomo) og til at se, hvilke virksomheder der besøger siden (Leadinfo). De sættes kun, hvis du accepterer, og du kan altid ændre dit valg. <a href="/cookies-og-privatlivspolitik/">Læs mere</a></p>
+  <div class="sg-cookie__cats" id="sgCookieCats" hidden>
+    <label class="sg-cookie__cat"><input type="checkbox" checked disabled><span><b>Nødvendige</b> Husker dit cookievalg (sg_consent, sg_cid). Altid aktive.</span></label>
+    <label class="sg-cookie__cat"><input type="checkbox" name="stats"><span><b>Statistik</b> Matomo på vores egen server – hvilke sider der besøges (_pk_id, _pk_ses).</span></label>
+    <label class="sg-cookie__cat"><input type="checkbox" name="leadinfo"><span><b>Virksomhedsbesøg</b> Leadinfo – viser, hvilke virksomheder der besøger siden.</span></label>
+  </div>
   <div class="sg-cookie__b"><button type="button" class="sg-btn sg-cookie__btn" data-c="necessary">Afvis</button><button type="button" class="sg-btn sg-cookie__btn" data-c="all">Accepter</button></div>
+  <button type="button" class="sg-cookie__more" id="sgCookieMore">Tilpas</button>
 </div>
-<script>(function(){var b=document.getElementById('sgCookie');if(!b)return;function show(){b.hidden=false;}
-if(!window.sgConsent)show();
-b.addEventListener('click',function(e){var v=e.target.getAttribute('data-c');if(!v)return;document.cookie='sg_consent='+v+';path=/;max-age=31536000;SameSite=Lax;Secure';
+<script>(function(){var b=document.getElementById('sgCookie');if(!b)return;var cats=document.getElementById('sgCookieCats'),more=document.getElementById('sgCookieMore');
+function show(){var c=window.sgConsent;cats.querySelector('[name=stats]').checked=(c==='all'||c==='stats');cats.querySelector('[name=leadinfo]').checked=(c==='all'||c==='leadinfo');b.hidden=false;}
+function save(v){document.cookie='sg_consent='+v+';path=/;max-age=31536000;SameSite=Lax;Secure';
 var id=(document.cookie.match(/(?:^|; )sg_cid=([^;]+)/)||[])[1];if(!id){id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2);document.cookie='sg_cid='+id+';path=/;max-age=31536000;SameSite=Lax;Secure';}
 try{var fd=new FormData();fd.append('id',id);fd.append('c',v);fd.append('u',location.pathname);navigator.sendBeacon('<?php echo esc_url_raw(rest_url('sg/v1/consent')); ?>',fd);}catch(x){}
-window._paq=window._paq||[];if(v==='all'){_paq.push(['rememberCookieConsentGiven']);window.sgLoadLeadinfo&&window.sgLoadLeadinfo();}else{_paq.push(['forgetCookieConsentGiven']);}window.sgConsent=v;b.hidden=true;});
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.sg-cookie-open');if(a){e.preventDefault();show();}});})();</script>
+window._paq=window._paq||[];if(v==='all'||v==='stats'){_paq.push(['rememberCookieConsentGiven']);}else{_paq.push(['forgetCookieConsentGiven']);}
+if(v==='all'||v==='leadinfo'){window.sgLoadLeadinfo&&window.sgLoadLeadinfo();}window.sgConsent=v;b.hidden=true;}
+if(!window.sgConsent)show();
+more.addEventListener('click',function(){if(cats.hidden){cats.hidden=false;more.textContent='Gem mine valg';}else{var s=cats.querySelector('[name=stats]').checked,l=cats.querySelector('[name=leadinfo]').checked;save(s&&l?'all':s?'stats':l?'leadinfo':'necessary');}});
+b.addEventListener('click',function(e){var v=e.target.getAttribute&&e.target.getAttribute('data-c');if(v)save(v);});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.sg-cookie-open');if(a){e.preventDefault();cats.hidden=false;more.textContent='Gem mine valg';show();}});})();</script>
 <?php });
 
 /*
  * Log over cookie-samtykker (14. dec. 2026) – dokumentation jf. cookiebekendtgørelsen. Gemmer tidspunkt, anonymt samtykke-ID (cookien sg_cid),
  * valg, bannerversion og side. Ingen IP-adresse. Slettes efter 12 måneder. Vises under Værktøjer → Cookie-samtykker.
  */
-define('SG_CONSENT_VERSION', '2026-12-14');
+define('SG_CONSENT_VERSION', '2026-12-14b');
 function sg_consent_table() { global $wpdb; return $wpdb->prefix . 'sg_consent'; }
 add_action('init', function () {
     if (get_option('sg_consent_db') === '1') return;
@@ -558,7 +568,7 @@ add_action('init', function () {
 });
 add_action('rest_api_init', function () {
     register_rest_route('sg/v1', '/consent', ['methods' => 'POST', 'permission_callback' => '__return_true', 'callback' => function ($r) {
-        $choice = $r->get_param('c'); if (!in_array($choice, ['all', 'necessary'], true)) return new WP_REST_Response(null, 400);
+        $choice = $r->get_param('c'); if (!in_array($choice, ['all', 'necessary', 'stats', 'leadinfo'], true)) return new WP_REST_Response(null, 400);
         $cid = substr(preg_replace('/[^a-zA-Z0-9-]/', '', (string) $r->get_param('id')), 0, 64); if ($cid === '') return new WP_REST_Response(null, 400);
         global $wpdb;
         $wpdb->insert(sg_consent_table(), ['ts' => current_time('mysql'), 'cid' => $cid, 'choice' => $choice, 'version' => SG_CONSENT_VERSION, 'page' => substr(sanitize_text_field((string) $r->get_param('u')), 0, 190)]);
@@ -578,7 +588,7 @@ add_action('admin_menu', function () {
         echo '<p><strong>Seneste 30 dage:</strong> Accepteret ' . (int) ($tot['all']->n ?? 0) . ' · Afvist ' . (int) ($tot['necessary']->n ?? 0) . '</p>';
         echo '<p><a class="button" href="' . esc_url(wp_nonce_url(admin_url('tools.php?page=sg-consent&sg_csv=1'), 'sg_consent_csv')) . '">Hent hele loggen som CSV</a></p>';
         echo '<table class="widefat striped"><thead><tr><th>Tidspunkt</th><th>Samtykke-ID</th><th>Valg</th><th>Version</th><th>Side</th></tr></thead><tbody>';
-        foreach ($rows as $x) echo '<tr><td>' . esc_html($x->ts) . '</td><td><code>' . esc_html($x->cid) . '</code></td><td>' . ($x->choice === 'all' ? 'Accepteret' : 'Afvist') . '</td><td>' . esc_html($x->version) . '</td><td>' . esc_html($x->page) . '</td></tr>';
+        foreach ($rows as $x) echo '<tr><td>' . esc_html($x->ts) . '</td><td><code>' . esc_html($x->cid) . '</code></td><td>' . (['all' => 'Accepteret alle', 'necessary' => 'Afvist', 'stats' => 'Kun statistik', 'leadinfo' => 'Kun Leadinfo'][$x->choice] ?? $x->choice) . '</td><td>' . esc_html($x->version) . '</td><td>' . esc_html($x->page) . '</td></tr>';
         if (!$rows) echo '<tr><td colspan="5">Ingen valg registreret endnu.</td></tr>';
         echo '</tbody></table></div>';
     });

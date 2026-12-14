@@ -4662,3 +4662,11 @@ body.home .sg-hero:not(.sg-hero--sub) .sg-hero__inner { padding-top: 220px; }
 .sg-hero--thanks .sg-split { display: flex !important; align-items: center; height: var(--sg-tak-h); min-height: 0 !important; padding-bottom: 0 !important; }
 .sg-thanks__person { height: var(--sg-tak-h) !important; max-height: none !important; }
 @media (max-width: 960px) { .sg-hero--thanks { height: auto; min-height: 0 !important; padding: 140px 0 80px !important; } .sg-hero--thanks .sg-split { height: auto; } }
+
+/* Cookie-banner: Tilpas med kategorier (14. dec. 2026) */
+.sg-cookie__cats { display: grid; gap: 10px; margin: 0 0 16px; padding: 14px; background: #F4F7F5; border-radius: 12px; }
+.sg-cookie__cats[hidden] { display: none; }
+.sg-cookie__cat { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; line-height: 1.45; cursor: pointer; }
+.sg-cookie__cat input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--sg-cta); flex: none; }
+.sg-cookie__cat b { display: block; font-weight: 600; font-size: 14px; }
+.sg-cookie__more { display: block; margin: 12px auto 0; background: none; border: 0; padding: 4px; font: inherit; font-size: 14px; color: var(--sg-text); text-decoration: underline; cursor: pointer; }
