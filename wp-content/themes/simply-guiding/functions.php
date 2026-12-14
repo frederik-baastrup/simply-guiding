@@ -604,11 +604,11 @@ add_action('admin_init', function () {
 add_action('wp_head', function () {
     if (has_site_icon()) return;
     $i = get_template_directory_uri() . '/assets/icons/';
-    echo '<link rel="icon" href="' . esc_url($i . 'favicon.ico') . '" sizes="any">' . "\n";
-    echo '<link rel="icon" type="image/svg+xml" href="' . esc_url($i . 'favicon.svg') . '">' . "\n";
-    echo '<link rel="icon" type="image/png" sizes="32x32" href="' . esc_url($i . 'favicon-32.png') . '">' . "\n";
-    echo '<link rel="icon" type="image/png" sizes="192x192" href="' . esc_url($i . 'icon-192.png') . '">' . "\n";
-    echo '<link rel="apple-touch-icon" href="' . esc_url($i . 'apple-touch-icon.png') . '">' . "\n";
+    echo '<link rel="icon" href="' . esc_url($i . 'favicon.ico?v=3') . '" sizes="any">' . "\n";
+    echo '<link rel="icon" type="image/svg+xml" href="' . esc_url($i . 'favicon.svg?v=3') . '">' . "\n";
+    echo '<link rel="icon" type="image/png" sizes="32x32" href="' . esc_url($i . 'favicon-32.png?v=3') . '">' . "\n";
+    echo '<link rel="icon" type="image/png" sizes="192x192" href="' . esc_url($i . 'icon-192.png?v=3') . '">' . "\n";
+    echo '<link rel="apple-touch-icon" href="' . esc_url($i . 'apple-touch-icon.png?v=3') . '">' . "\n";
 }, 2);
 /* SEO-titler og metabeskrivelser (godkendt af Frederik 14. dec. 2026) – skrives én gang til Rank Math (overskriver). */
 add_action('init', function () {
