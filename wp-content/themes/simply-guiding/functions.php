@@ -523,8 +523,8 @@ window.sgLoadLeadinfo=function(){if(window.leadinfo)return;(function(l,e,a,d,i,n
 add_action('wp_footer', function () { ?>
 <div class="sg-cookie" id="sgCookie" role="dialog" aria-labelledby="sgCookieT" hidden>
   <p class="sg-cookie__t" id="sgCookieT">Vi bruger cookies</p>
-  <p class="sg-cookie__p">Vi bruger cookies til statistik og til at se, hvilke virksomheder der besøger siden. Du vælger selv. <a href="/cookies-og-privatlivspolitik/">Læs mere</a></p>
-  <div class="sg-cookie__b"><button type="button" class="sg-btn sg-btn--outline" data-c="necessary">Kun nødvendige</button><button type="button" class="sg-btn" data-c="all">Accepter alle</button></div>
+  <p class="sg-cookie__p">Simply Guiding vil gerne bruge cookies til statistik (Matomo) og til at se, hvilke virksomheder der besøger siden (Leadinfo). De sættes kun, hvis du accepterer, og du kan altid ændre dit valg. <a href="/cookies-og-privatlivspolitik/">Læs mere</a></p>
+  <div class="sg-cookie__b"><button type="button" class="sg-btn sg-cookie__btn" data-c="necessary">Afvis</button><button type="button" class="sg-btn sg-cookie__btn" data-c="all">Accepter</button></div>
 </div>
 <script>(function(){var b=document.getElementById('sgCookie');if(!b)return;function show(){b.hidden=false;}
 if(!window.sgConsent)show();
