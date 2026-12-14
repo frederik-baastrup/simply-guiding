@@ -529,6 +529,64 @@ add_action('wp_footer', function () { ?>
 <script>(function(){var b=document.getElementById('sgCookie');if(!b)return;function show(){b.hidden=false;}
 if(!window.sgConsent)show();
 b.addEventListener('click',function(e){var v=e.target.getAttribute('data-c');if(!v)return;document.cookie='sg_consent='+v+';path=/;max-age=31536000;SameSite=Lax;Secure';
+var id=(document.cookie.match(/(?:^|; )sg_cid=([^;]+)/)||[])[1];if(!id){id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2);document.cookie='sg_cid='+id+';path=/;max-age=31536000;SameSite=Lax;Secure';}
+try{var fd=new FormData();fd.append('id',id);fd.append('c',v);fd.append('u',location.pathname);navigator.sendBeacon('<?php echo esc_url_raw(rest_url('sg/v1/consent')); ?>',fd);}catch(x){}
 window._paq=window._paq||[];if(v==='all'){_paq.push(['rememberCookieConsentGiven']);window.sgLoadLeadinfo&&window.sgLoadLeadinfo();}else{_paq.push(['forgetCookieConsentGiven']);}window.sgConsent=v;b.hidden=true;});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.sg-cookie-open');if(a){e.preventDefault();show();}});})();</script>
 <?php });
+
+/*
+ * Log over cookie-samtykker (14. dec. 2026) – dokumentation jf. cookiebekendtgørelsen. Gemmer tidspunkt, anonymt samtykke-ID (cookien sg_cid),
+ * valg, bannerversion og side. Ingen IP-adresse. Slettes efter 12 måneder. Vises under Værktøjer → Cookie-samtykker.
+ */
+define('SG_CONSENT_VERSION', '2026-12-14');
+function sg_consent_table() { global $wpdb; return $wpdb->prefix . 'sg_consent'; }
+add_action('init', function () {
+    if (get_option('sg_consent_db') === '1') return;
+    global $wpdb; require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+    dbDelta('CREATE TABLE ' . sg_consent_table() . ' (
+  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  ts datetime NOT NULL,
+  cid varchar(64) NOT NULL,
+  choice varchar(16) NOT NULL,
+  version varchar(16) NOT NULL,
+  page varchar(190) NOT NULL DEFAULT \'\',
+  PRIMARY KEY  (id),
+  KEY ts (ts)
+) ' . $wpdb->get_charset_collate() . ';');
+    update_option('sg_consent_db', '1');
+});
+add_action('rest_api_init', function () {
+    register_rest_route('sg/v1', '/consent', ['methods' => 'POST', 'permission_callback' => '__return_true', 'callback' => function ($r) {
+        $choice = $r->get_param('c'); if (!in_array($choice, ['all', 'necessary'], true)) return new WP_REST_Response(null, 400);
+        $cid = substr(preg_replace('/[^a-zA-Z0-9-]/', '', (string) $r->get_param('id')), 0, 64); if ($cid === '') return new WP_REST_Response(null, 400);
+        global $wpdb;
+        $wpdb->insert(sg_consent_table(), ['ts' => current_time('mysql'), 'cid' => $cid, 'choice' => $choice, 'version' => SG_CONSENT_VERSION, 'page' => substr(sanitize_text_field((string) $r->get_param('u')), 0, 190)]);
+        return new WP_REST_Response(null, 204);
+    }]);
+});
+add_action('sg_purge_submissions', function () { global $wpdb; $wpdb->query($wpdb->prepare('DELETE FROM ' . sg_consent_table() . ' WHERE ts < %s', gmdate('Y-m-d H:i:s', strtotime('-12 months')))); });
+add_action('admin_menu', function () {
+    add_management_page('Cookie-samtykker', 'Cookie-samtykker', 'manage_options', 'sg-consent', function () {
+        global $wpdb; $t = sg_consent_table();
+        if (isset($_GET['csv']) && check_admin_referer('sg_consent_csv')) {
+            // CSV håndteres i admin_init nedenfor
+        }
+        $tot = $wpdb->get_results("SELECT choice, COUNT(*) n FROM $t WHERE ts >= DATE_SUB(NOW(), INTERVAL 30 DAY) GROUP BY choice", OBJECT_K);
+        $rows = $wpdb->get_results("SELECT * FROM $t ORDER BY id DESC LIMIT 100");
+        echo '<div class="wrap"><h1>Cookie-samtykker</h1><p>Log over besøgendes valg i cookie-banneret (dokumentation). Der gemmes ingen IP-adresser, og poster slettes automatisk efter 12 måneder. Bannerversion: ' . esc_html(SG_CONSENT_VERSION) . '.</p>';
+        echo '<p><strong>Seneste 30 dage:</strong> Accepteret ' . (int) ($tot['all']->n ?? 0) . ' · Afvist ' . (int) ($tot['necessary']->n ?? 0) . '</p>';
+        echo '<p><a class="button" href="' . esc_url(wp_nonce_url(admin_url('tools.php?page=sg-consent&sg_csv=1'), 'sg_consent_csv')) . '">Hent hele loggen som CSV</a></p>';
+        echo '<table class="widefat striped"><thead><tr><th>Tidspunkt</th><th>Samtykke-ID</th><th>Valg</th><th>Version</th><th>Side</th></tr></thead><tbody>';
+        foreach ($rows as $x) echo '<tr><td>' . esc_html($x->ts) . '</td><td><code>' . esc_html($x->cid) . '</code></td><td>' . ($x->choice === 'all' ? 'Accepteret' : 'Afvist') . '</td><td>' . esc_html($x->version) . '</td><td>' . esc_html($x->page) . '</td></tr>';
+        if (!$rows) echo '<tr><td colspan="5">Ingen valg registreret endnu.</td></tr>';
+        echo '</tbody></table></div>';
+    });
+});
+add_action('admin_init', function () {
+    if (empty($_GET['sg_csv']) || ($_GET['page'] ?? '') !== 'sg-consent' || !current_user_can('manage_options')) return;
+    check_admin_referer('sg_consent_csv');
+    global $wpdb; $rows = $wpdb->get_results('SELECT ts, cid, choice, version, page FROM ' . sg_consent_table() . ' ORDER BY id', ARRAY_A);
+    header('Content-Type: text/csv; charset=utf-8'); header('Content-Disposition: attachment; filename=cookie-samtykker.csv');
+    $o = fopen('php://output', 'w'); fputcsv($o, ['tidspunkt', 'samtykke_id', 'valg', 'version', 'side']); foreach ($rows as $r) fputcsv($o, $r); fclose($o); exit;
+});

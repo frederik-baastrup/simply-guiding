@@ -18,7 +18,7 @@ get_template_part('template-parts/site-header');
     <p>Hvis du sletter eller blokerer cookies vil annoncer kunne blive mindre relevante for dig og optræde hyppigere. Du kan desuden risikere at websitet ikke fungerer optimalt samt at der er indhold, du ikke kan få adgang til.</p>
     <p>Websitet indeholder cookies fra tredjeparter, der i varierende omfang kan omfatte:</p>
     <ul><li>Matomo (statistik, kører på vores egen server – sætter kun cookies, hvis du accepterer)</li><li>Leadinfo (viser, hvilke virksomheder der besøger siden – indlæses kun, hvis du accepterer)</li></ul>
-    <p>Du kan altid ændre dit valg under <a href="#" class="sg-cookie-open">Cookie-indstillinger</a> nederst på siden.</p>
+    <p>Du kan altid ændre dit valg under <a href="#" class="sg-cookie-open">Cookie-indstillinger</a> nederst på siden. For at kunne dokumentere dit valg gemmer vi tidspunktet, dit valg og et tilfældigt samtykke-ID (cookien sg_cid) i 12 måneder. Vi gemmer ikke din IP-adresse sammen med valget.</p>
     <h3>Personoplysninger</h3>
     <h4>Generelt</h4>
     <p>Personoplysninger er alle slags informationer, der i et eller andet omfang kan henføres til dig. Når du benytter vores website indsamler og behandler vi en række sådanne informationer. Det sker f.eks. ved alm. tilgang af indhold, hvis du tilmelder dig vores nyhedsbrev, deltager i konkurrencer eller undersøgelser, registrerer dig som bruger eller abonnent, øvrig brug af services eller foretager køb via websitet.</p>
