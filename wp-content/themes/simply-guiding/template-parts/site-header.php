@@ -13,10 +13,10 @@
           <div class="sg-sub">
             <div class="sg-sub__col">
               <p class="sg-sub__head">Vælg dit område</p>
-              <a class="sg-sub__link sg-sub__all" href="/loesninger/">Se alle områder</a>
               <a class="sg-sub__link" href="/omraade/jobcentre/">Jobcentre</a>
               <a class="sg-sub__link" href="/omraade/boern-unge-familier/">Børn, unge og familier</a>
               <a class="sg-sub__link" href="/omraade/forsikring-pension/">Forsikring og pension</a>
+              <a class="sg-sub__link sg-sub__all" href="/loesninger/">Se alle områder</a>
             </div>
           </div>
         </li>
