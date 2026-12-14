@@ -509,3 +509,14 @@ add_action('admin_notices', function () {
     if (!current_user_can('edit_pages') || !($n = sg_unsent_count())) return;
     echo '<div class="notice notice-error"><p><strong>' . $n . ' henvendelse' . ($n > 1 ? 'r' : '') . ' blev ikke sendt som mail.</strong> Indholdet er gemt – se under <a href="' . esc_url(admin_url('edit.php?post_type=sg_henvendelse')) . '">Henvendelser</a> og svar afsenderen direkte.</p></div>';
 });
+/* Leadinfo (ønsket af Kristian Frost, 14. dec. 2026) – kun på det offentlige site, ikke for indloggede redaktører */
+add_action('wp_head', function () {
+    if (is_user_logged_in()) return; ?>
+<!-- Leadinfo tracking code -->
+<script>
+(function(l,e,a,d,i,n,f,o){if(!l[i]){l.GlobalLeadinfoNamespace=l.GlobalLeadinfoNamespace||[];
+l.GlobalLeadinfoNamespace.push(i);l[i]=function(){(l[i].q=l[i].q||[]).push(arguments)};l[i].t=l[i].t||n;
+l[i].q=l[i].q||[];o=e.createElement(a);f=e.getElementsByTagName(a)[0];o.async=1;o.src=d;f.parentNode.insertBefore(o,f);}
+}(window,document,'script','https://cdn.leadinfo.net/ping.js','leadinfo','LI-6B06FCE1C7898'));
+</script>
+<?php }, 20);
