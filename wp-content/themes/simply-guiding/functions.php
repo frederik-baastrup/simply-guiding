@@ -496,3 +496,15 @@ add_action('sg_purge_submissions', function () {
     foreach (get_posts(['post_type' => 'sg_henvendelse', 'post_status' => 'any', 'numberposts' => 200, 'fields' => 'ids', 'date_query' => [['before' => '12 months ago']]]) as $id) wp_delete_post($id, true);
 });
 add_action('init', function () { if (!wp_next_scheduled('sg_purge_submissions')) wp_schedule_event(time() + 3600, 'daily', 'sg_purge_submissions'); });
+/* Fejlede mails: rødt tal ved "Henvendelser" i menuen og en besked øverst i kontrolpanelet, så ingen henvendelse bliver overset. */
+function sg_unsent_count() {
+    return count(get_posts(['post_type' => 'sg_henvendelse', 'post_status' => 'any', 'numberposts' => 50, 'fields' => 'ids', 'meta_key' => 'sg_sent', 'meta_value' => '0']));
+}
+add_action('admin_menu', function () {
+    global $menu; $n = sg_unsent_count(); if (!$n) return;
+    foreach ($menu as $i => $m) if (($m[2] ?? '') === 'edit.php?post_type=sg_henvendelse') $menu[$i][0] .= ' <span class="awaiting-mod">' . $n . '</span>';
+}, 99);
+add_action('admin_notices', function () {
+    if (!current_user_can('edit_pages') || !($n = sg_unsent_count())) return;
+    echo '<div class="notice notice-error"><p><strong>' . $n . ' henvendelse' . ($n > 1 ? 'r' : '') . ' blev ikke sendt som mail.</strong> Indholdet er gemt – se under <a href="' . esc_url(admin_url('edit.php?post_type=sg_henvendelse')) . '">Henvendelser</a> og svar afsenderen direkte.</p></div>';
+});
