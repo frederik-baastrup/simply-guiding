@@ -112,7 +112,7 @@ function sg_form_handle() {
     }
     $subject = $type === 'grundkursus' ? 'Ny tilmelding til: Grundkursus i IPS' : 'Ny henvendelse fra Simplyguiding.dk'; // samme emner som Ninja Forms på det gamle site
     // Test af fejl-advarslen: står TESTFEJL-SG i beskeden, sendes ingen mail, og henvendelsen markeres som ikke sendt.
-    $sent = strpos((string) ($_POST['besked'] ?? ''), 'TESTFEJL-SG') !== false ? false : wp_mail(SG_FORM_TO, $subject, implode("\n", $lines) . "\n\nSendt fra: " . $back, ['Reply-To: ' . $email]);
+    $sent = strpos((string) ($_POST['besked'] ?? ''), 'TESTFEJL-SG') !== false ? false : wp_mail(SG_FORM_TO, $subject, sg_form_source($back) . "\n\n" . implode("\n", $lines) . "\n\nSendt fra: " . $back, ['Reply-To: ' . $email]);
     sg_save_submission($type, sanitize_text_field(wp_unslash($_POST['navn'])), $email, sanitize_text_field(wp_unslash($_POST['telefon'] ?? '')), $lines, $back, $sent);
     wp_safe_redirect(add_query_arg('fra', rawurlencode(strtok($back, '#')), home_url('/tak/'))); exit;
 }
@@ -650,3 +650,12 @@ add_action('init', function () {
     if ($s = get_page_by_path('sample-page')) wp_trash_post($s->ID);
     update_option('sg_seo_v3', '1');
 }, 40);
+
+/* Øverst i formular-mails: hvilken side henvendelsen kom fra (titel + adresse), 14. dec. 2026 */
+function sg_form_source($url) {
+    $clean = strtok($url, '#?');
+    $id = url_to_postid($clean);
+    if (!$id && untrailingslashit($clean) === untrailingslashit(home_url())) $id = (int) get_option('page_on_front');
+    $title = $id ? wp_strip_all_tags(get_the_title($id)) : '';
+    return 'Sendt fra siden: ' . ($title !== '' ? $title . ' – ' : '') . $clean;
+}
