@@ -4677,6 +4677,6 @@ html, body { overflow-x: clip; }
 
 /* Mobil (14. dec. 2026): luft i Løsninger-boksen, ingen pil midt i billederne */
 @media (max-width: 960px) {
-  .sg-ls-over .sg-ls-over__grid { padding-inline: 22px !important; }
+  .sg-ls-over .sg-ls-over__grid { width: auto !important; max-width: none !important; margin-inline: 0 !important; padding-inline: 22px !important; box-sizing: border-box; }
   .sg-ls-sol__badge { display: none !important; }
 }
