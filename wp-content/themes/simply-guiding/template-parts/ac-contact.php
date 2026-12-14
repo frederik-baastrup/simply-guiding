@@ -1,6 +1,6 @@
 <?php
-/* Grøn kontaktboks med Marlene (Academy, 7. dec. 2026). Args: title, text, btn */
-$c = wp_parse_args(isset($args) && is_array($args) ? $args : [], ['title' => 'Vil du vide mere?', 'text' => 'Skriv til os, så finder vi sammen ud af, hvad der passer til jer.', 'btn' => 'Kontakt os']);
+/* Grøn kontaktboks (Academy). Args: title, text, btn, img, alt. Bianca som standard (14. dec. 2026, før Marlene). */
+$c = wp_parse_args(isset($args) && is_array($args) ? $args : [], ['title' => 'Vil du vide mere?', 'text' => 'Skriv til os, så finder vi sammen ud af, hvad der passer til jer.', 'btn' => 'Kontakt os', 'img' => 'kontakt-bianca-crop.webp', 'alt' => 'Bianca Bandholm Thomsen, fagchef for Academy og Udvikling i Simply Guiding']);
 $u = get_template_directory_uri();
 ?>
 <section class="sg-acc" aria-label="<?php echo esc_attr($c['title']); ?>">
@@ -11,7 +11,7 @@ $u = get_template_directory_uri();
         <p><?php echo esc_html($c['text']); ?></p>
         <a class="sg-btn" href="#formular"><?php echo esc_html($c['btn']); ?></a>
       </div>
-      <img class="sg-acc__person" src="<?php echo esc_url($u . '/assets/kontakt-marlene-crop.webp'); ?>" alt="Marlene Mohn Ishøi, driftsdirektør i Simply Guiding" loading="lazy">
+      <img class="sg-acc__person" src="<?php echo esc_url($u . '/assets/' . $c['img']); ?>" alt="<?php echo esc_attr($c['alt']); ?>" loading="lazy">
     </div>
   </div>
 </section>
