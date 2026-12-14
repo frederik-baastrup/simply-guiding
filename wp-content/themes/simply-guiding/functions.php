@@ -320,14 +320,14 @@ function sg_seo_map() {
     ];
 }
 add_action('init', function () {
-    if (get_option('sg_seo_seeded') === '1') return;
+    if (get_option('sg_seo_seeded') === '2') return; // 2: nye cases (14. dec. 2026)
     foreach (sg_seo_map() as $path => $m) {
         $p = $path === 'forside' ? get_post((int) get_option('page_on_front')) : get_page_by_path($path);
         if (!$p) continue;
         if ($m[0] !== '' && get_post_meta($p->ID, 'rank_math_title', true) === '') update_post_meta($p->ID, 'rank_math_title', $m[0]);
         if ($m[1] !== '' && get_post_meta($p->ID, 'rank_math_description', true) === '') update_post_meta($p->ID, 'rank_math_description', $m[1]);
     }
-    update_option('sg_seo_seeded', '1');
+    update_option('sg_seo_seeded', '2');
 }, 30);
 if (!defined('RANK_MATH_VERSION')) {
     add_filter('pre_get_document_title', function ($t) {
