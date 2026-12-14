@@ -501,7 +501,7 @@
       if (img.getBoundingClientRect().width < 220 && img.naturalWidth < 220) return;
       if (getComputedStyle(p).position === 'static') p.style.position = 'relative';
       var b = document.createElement('span');
-      b.className = 'sg-ai-badge';
+      b.className = 'sg-ai-badge sg-ai-badge--top';
       b.textContent = 'AI-genereret illustration';
       p.appendChild(b);
     };
