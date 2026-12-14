@@ -595,6 +595,7 @@ add_action('wp_head', function () {
     if (has_site_icon()) return;
     $i = get_template_directory_uri() . '/assets/icons/';
     echo '<link rel="icon" href="' . esc_url($i . 'favicon.ico') . '" sizes="any">' . "\n";
+    echo '<link rel="icon" type="image/svg+xml" href="' . esc_url($i . 'favicon.svg') . '">' . "\n";
     echo '<link rel="icon" type="image/png" sizes="32x32" href="' . esc_url($i . 'favicon-32.png') . '">' . "\n";
     echo '<link rel="icon" type="image/png" sizes="192x192" href="' . esc_url($i . 'icon-192.png') . '">' . "\n";
     echo '<link rel="apple-touch-icon" href="' . esc_url($i . 'apple-touch-icon.png') . '">' . "\n";
