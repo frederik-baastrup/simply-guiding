@@ -6,7 +6,7 @@ Designet er bygget og itereres som et Claude-artefakt (ren HTML/CSS/JS), og konv
 
 ## Opbygning
 
-- `wp-content/themes/simply-guiding/style.css` – alt CSS (inkl. indlejrede base64-skrifttyper)
+- `wp-content/themes/simply-guiding/style.css` – alt CSS (skrifttyper i `assets/fonts/`)
 - `wp-content/themes/simply-guiding/front-page.php` – forsidens markup (konverteret 1:1 fra artefaktet)
 - `wp-content/themes/simply-guiding/header.php` / `footer.php` – fælles skelet
 - `wp-content/themes/simply-guiding/script.js` – al interaktivitet (scroll-reveal, menu, kort-animation osv.)
@@ -23,6 +23,6 @@ GitHub-secrets (Settings → Secrets and variables → Actions): `FTP_SERVER` = 
 
 ## Cache og cookies
 
-Sidecache: WP Super Cache (14. dec. 2026). `deploy.yml` udruller `mu-plugins/sg-purge-on-deploy.php` og kalder `?sg_deploy_purge=<token>` efter hvert push, som tømmer cachen (`wp_cache_clear_cache()`), så ændringer er synlige med det samme. Skrifttyperne ligger som woff2 i `assets/fonts/` (ikke base64 i style.css); Nohemi 600 og General Sans 400 forudindlæses.
+Sidecache: W3 Total Cache (installeret via Simplys "Optimer WordPress", 14. dec. 2026). `deploy.yml` udruller `mu-plugins/sg-purge-on-deploy.php` og kalder `?sg_deploy_purge=<token>` efter hvert push, som tømmer cachen (`w3tc_flush_all()`), så ændringer er synlige med det samme. Skrifttyperne ligger som woff2 i `assets/fonts/` (ikke base64 i style.css); Nohemi 600 og General Sans 400 forudindlæses.
 
 Cookie-samtykke ligger i temaet (`functions.php`, cookien `sg_consent`): uden samtykke tæller Matomo uden cookies (`requireCookieConsent`) og Leadinfo indlæses ikke. "Cookie-indstillinger" i footeren (`.sg-cookie-open`) åbner banneret igen. Cookiepolitikken (`page-cookies-og-privatlivspolitik.php`) nævner Matomo og Leadinfo.

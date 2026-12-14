@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: SG Purge on Deploy
- * Description: Lader GitHub Actions tømme sidecachen (WP Super Cache på Simply.com, før SiteGround) lige efter hvert udrul, så ændringer er synlige med det samme. Besøg ?sg_deploy_purge=<token> for at udløse det.
+ * Description: Lader GitHub Actions tømme sidecachen (W3 Total Cache på Simply.com, installeret via Simplys "Optimer WordPress"; før SiteGround) lige efter hvert udrul, så ændringer er synlige med det samme. Besøg ?sg_deploy_purge=<token> for at udløse det.
  */
 
 if (!defined('ABSPATH')) exit;
@@ -22,6 +22,11 @@ add_action('init', function () {
     header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
     header('X-Cache-Enabled: False');
 
+    if (function_exists('w3tc_flush_all')) {
+        w3tc_flush_all();
+        status_header(200);
+        exit('purged');
+    }
     if (function_exists('wp_cache_clear_cache')) {
         wp_cache_clear_cache();
         status_header(200);
