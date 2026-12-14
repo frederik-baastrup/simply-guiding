@@ -212,7 +212,7 @@ function sg_team_members($set = 'default') {
     if ($set === 'academy') return [$lars, $marlene, $bianca]; // Academy og områdesider: Bianca i stedet for Tania (7. dec. 2026)
     if ($set === 'all') { // Om os: hele holdet (ca. 15). Pladsholdere, indtil billeder og navne kommer.
         $all = [$lars, $marlene, $bianca, $tania];
-        for ($i = count($all); $i < 15; $i++) $all[] = ['', 'Navn Efternavn', 'Titel', '', '', ''];
+        // Pladsholdere fjernet 14. dec. 2026 – kun de fire, indtil resten af holdet er klar (efter launch)
         return $all;
     }
     return [$lars, $marlene, $tania];
