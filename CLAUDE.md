@@ -21,8 +21,8 @@ Sitet ligger på simplyguiding.dk hos Simply.com (flyttet fra SiteGround-staging
 
 GitHub-secrets (Settings → Secrets and variables → Actions): `FTP_SERVER` = ftp.simply.com, `FTP_USERNAME` = simplyguiding.dk, `FTP_PASSWORD` (Simply.com FTP).
 
-## Cache
+## Cache og cookies
 
-SiteGround cacher den udrullede HTML på serverniveau (`x-proxy-cache` header), uafhængigt af WordPress – et FTP-filskift trigger ikke selv en tømning. Derfor har `mu-plugins/sg-purge-on-deploy.php` en hemmelig URL (`?sg_deploy_purge=<token>`), som kalder SiteGrounds `sg_cachepress_purge_cache()`; `deploy.yml` udruller mu-plugin'et og kalder URL'en (med et unikt `&t=`, så selve kaldet aldrig caches) efter hvert push, så ændringer er synlige med det samme. Tokenet står i begge filer og skal være ens, hvis det nogensinde ændres.
+Simply.com har ingen sidecache ud over evt. et cache-plugin (ingen installeret), så et udrul er synligt med det samme. `mu-plugins/sg-purge-on-deploy.php` var til SiteGround-staging og bruges ikke længere.
 
-SiteGrounds bot-beskyttelse (sgcaptcha) blokerer dog ofte GitHub Actions' kald (svarer med en captcha-side i stedet for at køre PHP). Derfor sender mu-plugin'et også no-cache-headers på alle offentlige sider, så længe sitet ligger på `*.sg-host.com` – så er hvert udrul synligt med det samme. Når sitet flytter til simplyguiding.dk, skal der findes en anden løsning (fx tømning fra wp-admin).
+Cookie-samtykke ligger i temaet (`functions.php`, cookien `sg_consent`): uden samtykke tæller Matomo uden cookies (`requireCookieConsent`) og Leadinfo indlæses ikke. "Cookie-indstillinger" i footeren (`.sg-cookie-open`) åbner banneret igen. Cookiepolitikken (`page-cookies-og-privatlivspolitik.php`) nævner Matomo og Leadinfo.

@@ -509,14 +509,26 @@ add_action('admin_notices', function () {
     if (!current_user_can('edit_pages') || !($n = sg_unsent_count())) return;
     echo '<div class="notice notice-error"><p><strong>' . $n . ' henvendelse' . ($n > 1 ? 'r' : '') . ' blev ikke sendt som mail.</strong> Indholdet er gemt – se under <a href="' . esc_url(admin_url('edit.php?post_type=sg_henvendelse')) . '">Henvendelser</a> og svar afsenderen direkte.</p></div>';
 });
-/* Leadinfo (ønsket af Kristian Frost, 14. dec. 2026) – kun på det offentlige site, ikke for indloggede redaktører */
-add_action('wp_head', function () {
-    if (is_user_logged_in()) return; ?>
-<!-- Leadinfo tracking code -->
-<script>
-(function(l,e,a,d,i,n,f,o){if(!l[i]){l.GlobalLeadinfoNamespace=l.GlobalLeadinfoNamespace||[];
-l.GlobalLeadinfoNamespace.push(i);l[i]=function(){(l[i].q=l[i].q||[]).push(arguments)};l[i].t=l[i].t||n;
-l[i].q=l[i].q||[];o=e.createElement(a);f=e.getElementsByTagName(a)[0];o.async=1;o.src=d;f.parentNode.insertBefore(o,f);}
-}(window,document,'script','https://cdn.leadinfo.net/ping.js','leadinfo','LI-6B06FCE1C7898'));
-</script>
-<?php }, 20);
+/*
+ * Cookie-samtykke (14. dec. 2026). Uden samtykke: Matomo tæller uden cookies (requireCookieConsent), Leadinfo indlæses ikke.
+ * "Accepter alle" → Matomo må sætte cookies, og Leadinfo (ønsket af Kristian Frost) indlæses. Valget gemmes 12 mdr. i cookien sg_consent.
+ * Link med class "sg-cookie-open" (footer) åbner banneret igen.
+ */
+add_action('wp_head', function () { ?>
+<script>window._paq=window._paq||[];_paq.push(['requireCookieConsent']);
+(function(){var c=(document.cookie.match(/(?:^|; )sg_consent=([^;]+)/)||[])[1];window.sgConsent=c||null;
+window.sgLoadLeadinfo=function(){if(window.leadinfo)return;(function(l,e,a,d,i,n,f,o){if(!l[i]){l.GlobalLeadinfoNamespace=l.GlobalLeadinfoNamespace||[];l.GlobalLeadinfoNamespace.push(i);l[i]=function(){(l[i].q=l[i].q||[]).push(arguments)};l[i].t=l[i].t||n;l[i].q=l[i].q||[];o=e.createElement(a);f=e.getElementsByTagName(a)[0];o.async=1;o.src=d;f.parentNode.insertBefore(o,f);}}(window,document,'script','https://cdn.leadinfo.net/ping.js','leadinfo','LI-6B06FCE1C7898'));};
+<?php if (!is_user_logged_in()) : ?>if(c==='all'){_paq.push(['rememberCookieConsentGiven']);window.sgLoadLeadinfo();}<?php endif; ?>})();</script>
+<?php }, 0);
+add_action('wp_footer', function () { ?>
+<div class="sg-cookie" id="sgCookie" role="dialog" aria-labelledby="sgCookieT" hidden>
+  <p class="sg-cookie__t" id="sgCookieT">Vi bruger cookies</p>
+  <p class="sg-cookie__p">Vi bruger cookies til statistik og til at se, hvilke virksomheder der besøger siden. Du vælger selv. <a href="/cookies-og-privatlivspolitik/">Læs mere</a></p>
+  <div class="sg-cookie__b"><button type="button" class="sg-btn sg-btn--outline" data-c="necessary">Kun nødvendige</button><button type="button" class="sg-btn" data-c="all">Accepter alle</button></div>
+</div>
+<script>(function(){var b=document.getElementById('sgCookie');if(!b)return;function show(){b.hidden=false;}
+if(!window.sgConsent)show();
+b.addEventListener('click',function(e){var v=e.target.getAttribute('data-c');if(!v)return;document.cookie='sg_consent='+v+';path=/;max-age=31536000;SameSite=Lax;Secure';
+window._paq=window._paq||[];if(v==='all'){_paq.push(['rememberCookieConsentGiven']);window.sgLoadLeadinfo&&window.sgLoadLeadinfo();}else{_paq.push(['forgetCookieConsentGiven']);}window.sgConsent=v;b.hidden=true;});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.sg-cookie-open');if(a){e.preventDefault();show();}});})();</script>
+<?php });

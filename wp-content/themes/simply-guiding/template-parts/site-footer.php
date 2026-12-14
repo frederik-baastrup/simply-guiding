@@ -36,7 +36,7 @@
           <a href="#" aria-label="Simply Guiding på LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.4V21h-4v-5.8c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.5-2.25 3.1V21H9z"/></svg></a>
           <a href="#" aria-label="Simply Guiding på Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V9c0-.6.4-1 1-1z"/></svg></a>
         </div>
-        <div class="sg-footer__legal"><a href="/cookies-og-privatlivspolitik/">Cookies og privatlivspolitik</a></div>
+        <div class="sg-footer__legal"><a href="/cookies-og-privatlivspolitik/">Cookies og privatlivspolitik</a> · <a href="#" class="sg-cookie-open">Cookie-indstillinger</a></div>
       </div>
     </div>
   </div>
