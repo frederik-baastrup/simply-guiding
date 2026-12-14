@@ -487,3 +487,24 @@
     });
   });
 })();
+
+/* AI-mærkat (AI-forordningen art. 50, 14. dec. 2026): alle temaets fotos er AI-genererede,
+   undtagen medarbejdere, citatpersoner og gamle nyheder (uploads). Logoer/mønstre er png og springes over. */
+(function () {
+  var skip = /(team-|kontakt|lars-avatar|anne-madsen|heidi-iversen|omos-team|blog-|pattern)/;
+  document.querySelectorAll('img[src*="/themes/simply-guiding/assets/"]').forEach(function (img) {
+    var src = img.getAttribute('src').split('?')[0];
+    if (!/\.(jpe?g|webp)$/i.test(src) || skip.test(src)) return;
+    var p = img.parentElement;
+    if (!p || p.querySelector(':scope > .sg-ai-badge')) return;
+    var add = function () {
+      if (img.getBoundingClientRect().width < 220 && img.naturalWidth < 220) return;
+      if (getComputedStyle(p).position === 'static') p.style.position = 'relative';
+      var b = document.createElement('span');
+      b.className = 'sg-ai-badge';
+      b.textContent = 'AI-genereret illustration';
+      p.appendChild(b);
+    };
+    img.complete ? add() : img.addEventListener('load', add, { once: true });
+  });
+})();
