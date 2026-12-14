@@ -590,3 +590,12 @@ add_action('admin_init', function () {
     header('Content-Type: text/csv; charset=utf-8'); header('Content-Disposition: attachment; filename=cookie-samtykker.csv');
     $o = fopen('php://output', 'w'); fputcsv($o, ['tidspunkt', 'samtykke_id', 'valg', 'version', 'side']); foreach ($rows as $r) fputcsv($o, $r); fclose($o); exit;
 });
+/* Favicon (14. dec. 2026): det aflange grønne pil-mærke med luft omkring – bevidst. Bruges kun, hvis der ikke er valgt et webstedsikon i WordPress. */
+add_action('wp_head', function () {
+    if (has_site_icon()) return;
+    $i = get_template_directory_uri() . '/assets/icons/';
+    echo '<link rel="icon" href="' . esc_url($i . 'favicon.ico') . '" sizes="any">' . "\n";
+    echo '<link rel="icon" type="image/png" sizes="32x32" href="' . esc_url($i . 'favicon-32.png') . '">' . "\n";
+    echo '<link rel="icon" type="image/png" sizes="192x192" href="' . esc_url($i . 'icon-192.png') . '">' . "\n";
+    echo '<link rel="apple-touch-icon" href="' . esc_url($i . 'apple-touch-icon.png') . '">' . "\n";
+}, 2);
