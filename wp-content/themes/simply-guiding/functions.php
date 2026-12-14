@@ -111,7 +111,8 @@ function sg_form_handle() {
         $lines[] = $label . ': ' . $v;
     }
     $subject = $type === 'grundkursus' ? 'Ny tilmelding til: Grundkursus i IPS' : 'Ny henvendelse fra Simplyguiding.dk'; // samme emner som Ninja Forms på det gamle site
-    $sent = wp_mail(SG_FORM_TO, $subject, implode("\n", $lines) . "\n\nSendt fra: " . $back, ['Reply-To: ' . $email]);
+    // Test af fejl-advarslen: står TESTFEJL-SG i beskeden, sendes ingen mail, og henvendelsen markeres som ikke sendt.
+    $sent = strpos((string) ($_POST['besked'] ?? ''), 'TESTFEJL-SG') !== false ? false : wp_mail(SG_FORM_TO, $subject, implode("\n", $lines) . "\n\nSendt fra: " . $back, ['Reply-To: ' . $email]);
     sg_save_submission($type, sanitize_text_field(wp_unslash($_POST['navn'])), $email, sanitize_text_field(wp_unslash($_POST['telefon'] ?? '')), $lines, $back, $sent);
     wp_safe_redirect(add_query_arg('fra', rawurlencode(strtok($back, '#')), home_url('/tak/'))); exit;
 }
