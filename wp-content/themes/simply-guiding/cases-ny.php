@@ -7,8 +7,8 @@ $rest = array_slice($cases, 1);
 <section class="sg-cs-intro" aria-labelledby="sgSuccessTitle">
   <div class="sg-wrap">
     <div class="sg-sw2-head">
-      <h2 class="sg-h2" id="sgSuccessTitle">Succeshistorier fra vores kandidater</h2>
-      <div><p class="sg-gk-lead">Vi har eksisteret siden 2015, og siden starten har vi hjulpet flere end 1500 mennesker med at finde retning mod job eller uddannelse gennem individuelle forløb, der tager højde for den enkelte borgers særlige behov. Du kan læse nogle af vores succeshistorier og få indblik i vores metoder her.</p></div>
+      <h2 class="sg-h2" id="sgSuccessTitle">Succeshistorier fra vores samarbejder</h2>
+      <div><p class="sg-gk-lead">Vi har eksisteret siden 2015, og siden starten har vi hjulpet flere end 1500 mennesker med at finde retning mod job eller uddannelse gennem individuelle forløb, der tager højde for den enkelte borgers særlige behov. Her kan du læse historier fra kandidater, arbejdsgivere og kommuner og få indblik i vores metoder.</p></div>
     </div>
   </div>
 </section>
