@@ -298,6 +298,7 @@ function sg_seo_map() {
         'projekter' => ['Vores projekter | Oversigt over aktuelle projekter', 'Simply Guiding har udviklet en række projekter. På denne side kan du læse mere om vores aktuelle projekter og indsatsområder.'],
         'om-os' => ['Om os | Hvem er Simply Guiding? Se teamet her', 'Hos Simply Guiding sørger vi for, at historien ikke gentager sig. Sammen skaber vi et nyt ståsted i livet for mennesket bag borgeren. Mød holdet her.'],
         'cases/gunhilds-historie' => ['Læs Gunhilds historie her – Simply Guiding', 'Efter flere års kamp med sine psykiske lidelser endte Gunhild i et ressourceforløb, hjalp vi hende på arbejdsmarkedet. Læs mere her.'],
+        'cases/ips-inspireret-mindset-i-aalborg-kommune' => ['IPS-inspireret mindset i Aalborg Kommune – Simply Guiding', 'Omkring 140 medarbejdere og ledere i Uddannelseshuset i Aalborg Kommune har været gennem forløbet IPS-inspireret mindset. Læs, hvilket aftryk det har sat.'],
         'cases' => ['Cases | Se vores cases her – Simply Guiding', 'Er du interesseret i at vide, hvad borgerne siger? Så kan du se et overblik over vores cases her.'],
         'cases/sannes-historie' => ['Læs Sannes historie her – Simply Guiding', 'Læs historien om, hvordan vi med IPS-metoden hjalp Sanne i job, efter hun havde været ledig i mere end syv år.'],
         'cases/kadans-historie' => ['Læs Kadans historie her – Simply Guiding', 'Læs om syriske Kadans vej til job som maler efter 1½ år i Danmark. Kadans IPS integrationskonsulent ved Simply Guiding er en succeshistorie.'],
@@ -424,20 +425,21 @@ function sg_logo_list($hidden = false) {
 }
 
 
-/* Artikel: IPS-inspireret mindset i Aalborg Kommune (11. dec. 2026). Oprettes én gang; tekst i content/posts/. */
+/* Case: IPS-inspireret mindset i Aalborg Kommune (14. dec. 2026). Lå først som nyhed (11. dec.) – indlægget lægges i papirkurven, og den gamle adresse viderestilles. */
 add_action('init', function () {
-    if (get_option('sg_post_aalborg_mindset')) return;
+    if (get_option('sg_case_aalborg_mindset')) return;
+    $parent = get_page_by_path('cases');
+    if (!$parent) return;
     $slug = 'ips-inspireret-mindset-i-aalborg-kommune';
-    if (!get_page_by_path($slug, OBJECT, 'post')) {
-        $cat = get_category_by_slug('cases') ?: get_category_by_slug('nyheder');
-        if (!$cat) { $last = get_posts(['numberposts' => 1]); $c = $last ? get_the_category($last[0]->ID) : []; $cat = $c ? $c[0] : null; }
-        wp_insert_post([
-            'post_type' => 'post', 'post_status' => 'publish', 'post_name' => $slug,
-            'post_title' => 'IPS-inspireret mindset i Aalborg Kommune: Når et fælles mindset forandrer den faglige praksis',
-            'post_excerpt' => 'Omkring 140 medarbejdere og ledere i Uddannelseshuset i Aalborg Kommune har været gennem forløbet »IPS-inspireret mindset«. Hvilket aftryk har det sat?',
-            'post_content' => file_get_contents(__DIR__ . '/content/posts/ips-mindset-aalborg.html'),
-            'post_category' => $cat ? [$cat->term_id] : [],
-        ]);
+    if (!get_page_by_path('cases/' . $slug)) {
+        wp_insert_post(['post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'IPS-inspireret mindset i Aalborg Kommune', 'post_name' => $slug, 'post_parent' => $parent->ID]);
     }
-    update_option('sg_post_aalborg_mindset', 1);
-});
+    $old = get_page_by_path($slug, OBJECT, 'post');
+    if ($old) wp_trash_post($old->ID);
+    update_option('sg_case_aalborg_mindset', 1);
+}, 20);
+add_action('template_redirect', function () {
+    if (trim(parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/') === 'ips-inspireret-mindset-i-aalborg-kommune') {
+        wp_redirect(home_url('/cases/ips-inspireret-mindset-i-aalborg-kommune/'), 301); exit;
+    }
+}, 1);
