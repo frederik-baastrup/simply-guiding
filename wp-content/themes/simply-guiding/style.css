@@ -4693,7 +4693,6 @@ html, body { overflow-x: clip; }
   .sg-acc__txt .sg-btn { margin-bottom: 28px; }
   .sg-acc__person { margin-left: auto; margin-right: auto; }
 }
-/* Mærkning af AI-genererede billeder (AI-forordningen art. 50, 14. dec. 2026): tilføj klassen sg-ai på billedets beholder */
-/* beholderen er allerede positioneret (absolute/relative) – ændr ikke position her */
-.sg-ai::after { content: "AI-genereret illustration"; position: absolute; left: 14px; bottom: 14px; z-index: 3; padding: 5px 10px; border-radius: 999px; background: rgba(10,47,42,.78); color: #fff; font: 500 12px/1.2 "General Sans", -apple-system, system-ui, sans-serif; letter-spacing: .01em; pointer-events: none; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
-.sg-hero--sub__media.sg-ai::after, .sg-split__media.sg-ai::after { left: auto; right: 24px; bottom: 64px; }
+/* Mærkning af AI-genererede billeder (AI-forordningen art. 50, 14. dec. 2026): page-hero med 'ai' => true giver <span class="sg-ai-badge"> */
+.sg-ai-badge { position: absolute; right: 24px; bottom: 24px; z-index: 3; padding: 5px 10px; border-radius: 999px; background: rgba(10,47,42,.78); color: #fff; font: 500 12px/1.2 "General Sans", -apple-system, system-ui, sans-serif; letter-spacing: .01em; pointer-events: none; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+@media (max-width: 760px) { .sg-ai-badge { right: 14px; bottom: 14px; font-size: 11px; } }
