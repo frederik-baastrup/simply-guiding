@@ -110,8 +110,9 @@ function sg_form_handle() {
         $v = is_array($_POST[$k]) ? implode(', ', array_map('sanitize_text_field', wp_unslash($_POST[$k]))) : sanitize_textarea_field(wp_unslash($_POST[$k]));
         $lines[] = $label . ': ' . $v;
     }
-    $subject = $type === 'grundkursus' ? 'Tilmelding: Grundkursus i IPS' : 'Ny henvendelse fra simplyguiding.dk';
-    wp_mail(SG_FORM_TO, $subject, implode("\n", $lines) . "\n\nSendt fra: " . $back, ['Reply-To: ' . $email]);
+    $subject = $type === 'grundkursus' ? 'Ny tilmelding til: Grundkursus i IPS' : 'Ny henvendelse fra Simplyguiding.dk'; // samme emner som Ninja Forms på det gamle site
+    $sent = wp_mail(SG_FORM_TO, $subject, implode("\n", $lines) . "\n\nSendt fra: " . $back, ['Reply-To: ' . $email]);
+    sg_save_submission($type, sanitize_text_field(wp_unslash($_POST['navn'])), $email, sanitize_text_field(wp_unslash($_POST['telefon'] ?? '')), $lines, $back, $sent);
     wp_safe_redirect(add_query_arg('fra', rawurlencode(strtok($back, '#')), home_url('/tak/'))); exit;
 }
 add_action('admin_post_nopriv_sg_form', 'sg_form_handle');
@@ -455,3 +456,43 @@ add_action('init', function () {
     }
     update_option('sg_case_aoun', 1);
 }, 20);
+
+/*
+ * Henvendelser i kontrolpanelet (14. dec. 2026): hver indsendelse fra sitets formularer gemmes som en privat post,
+ * så man under "Henvendelser" kan se, hvem der har skrevet, og om mailen til kontakt@ blev sendt. Slettes automatisk efter 12 måneder (GDPR).
+ */
+add_action('init', function () {
+    register_post_type('sg_henvendelse', [
+        'labels' => ['name' => 'Henvendelser', 'singular_name' => 'Henvendelse', 'menu_name' => 'Henvendelser', 'all_items' => 'Alle henvendelser', 'edit_item' => 'Henvendelse', 'search_items' => 'Søg i henvendelser', 'not_found' => 'Ingen henvendelser endnu'],
+        'public' => false, 'show_ui' => true, 'show_in_menu' => true, 'show_in_rest' => false, 'exclude_from_search' => true,
+        'menu_icon' => 'dashicons-email-alt', 'menu_position' => 25, 'supports' => ['title'],
+        'capability_type' => 'page', 'capabilities' => ['create_posts' => 'do_not_allow'], 'map_meta_cap' => true,
+    ]);
+});
+function sg_save_submission($type, $navn, $email, $tlf, $lines, $from, $sent) {
+    $forms = ['kontakt' => 'Kontakt', 'grundkursus' => 'Grundkursus i IPS'];
+    $id = wp_insert_post(['post_type' => 'sg_henvendelse', 'post_status' => 'private', 'post_title' => $navn . ' – ' . ($forms[$type] ?? ucfirst($type)), 'post_content' => implode("\n", $lines)]);
+    if (!$id || is_wp_error($id)) return;
+    foreach (['sg_type' => $forms[$type] ?? $type, 'sg_email' => $email, 'sg_tlf' => $tlf, 'sg_from' => $from, 'sg_sent' => $sent ? 1 : 0] as $k => $v) update_post_meta($id, $k, $v);
+}
+add_filter('manage_sg_henvendelse_posts_columns', function () {
+    return ['cb' => '<input type="checkbox">', 'title' => 'Navn', 'sg_type' => 'Formular', 'sg_email' => 'E-mail', 'sg_tlf' => 'Telefon', 'sg_sent' => 'Mail sendt', 'date' => 'Modtaget'];
+});
+add_action('manage_sg_henvendelse_posts_custom_column', function ($col, $id) {
+    $v = get_post_meta($id, $col, true);
+    if ($col === 'sg_email' && $v) echo '<a href="mailto:' . esc_attr($v) . '">' . esc_html($v) . '</a>';
+    elseif ($col === 'sg_sent') echo $v ? '✓' : '<strong style="color:#b32d2e">Nej – tjek</strong>';
+    else echo esc_html($v);
+}, 10, 2);
+add_action('add_meta_boxes_sg_henvendelse', function ($post) {
+    add_meta_box('sg_henv', 'Indhold', function ($post) {
+        $from = get_post_meta($post->ID, 'sg_from', true);
+        echo '<pre style="white-space:pre-wrap;font:14px/1.6 -apple-system,system-ui,sans-serif;margin:0">' . esc_html($post->post_content) . '</pre>';
+        if ($from) echo '<p>Sendt fra: <a href="' . esc_url($from) . '" target="_blank">' . esc_html($from) . '</a></p>';
+        echo '<p>Mail til ' . esc_html(SG_FORM_TO) . ': ' . (get_post_meta($post->ID, 'sg_sent', true) ? 'sendt' : '<strong>ikke sendt</strong>') . '</p>';
+    }, 'sg_henvendelse', 'normal', 'high');
+});
+add_action('sg_purge_submissions', function () {
+    foreach (get_posts(['post_type' => 'sg_henvendelse', 'post_status' => 'any', 'numberposts' => 200, 'fields' => 'ids', 'date_query' => [['before' => '12 months ago']]]) as $id) wp_delete_post($id, true);
+});
+add_action('init', function () { if (!wp_next_scheduled('sg_purge_submissions')) wp_schedule_event(time() + 3600, 'daily', 'sg_purge_submissions'); });
