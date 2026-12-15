@@ -4711,23 +4711,21 @@ html, body { overflow-x: clip; }
 .sg-gl.is-open::before { opacity: .05; }
 .sg-gl-handle { position: absolute; right: 32px; bottom: calc(100% - 1px); width: 400px; max-width: calc(100vw - 32px); }
 .sg-gl.is-open .sg-gl-handle { pointer-events: none; }
-.sg-gl-dismiss { position: absolute; top: 20px; right: 64px; width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 999px; background: transparent; color: rgba(255,255,255,.55); cursor: pointer; transition: color .2s, background .2s; }
+.sg-gl-dismiss { position: absolute; top: 20px; right: 20px; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; background: transparent; color: rgba(255,255,255,.85); cursor: pointer; transition: color .2s, background .2s; }
 .sg-gl-dismiss svg { width: 16px; height: 16px; }
-.sg-gl-dismiss:hover { color: #fff; background: rgba(255,255,255,.08); }
+.sg-gl-dismiss:hover { color: #fff; border-color: #fff; background: rgba(255,255,255,.08); }
 .sg-gl-dismiss:focus:not(:focus-visible) { outline: none; }
-.sg-gl-tab { position: relative; display: block; width: 100%; padding: 20px 24px 16px; border: 0; border-radius: 14px 14px 0 0; background: var(--gl-bg); color: #fff; text-align: left; cursor: pointer; font: inherit; }
+.sg-gl-tab { position: relative; display: block; width: 100%; padding: 20px 66px 16px 24px; border: 0; border-radius: 14px 14px 0 0; background: var(--gl-bg); color: #fff; text-align: left; cursor: pointer; font: inherit; }
 .sg-gl-handle::before, .sg-gl-handle::after { content: ""; position: absolute; bottom: 1px; width: 6px; height: 6px; pointer-events: none; }
 .sg-gl-handle::before { left: -6px; background: radial-gradient(circle at 0 0, transparent 5.5px, var(--gl-bg) 6px); }
 .sg-gl-handle::after { right: -6px; background: radial-gradient(circle at 100% 0, transparent 5.5px, var(--gl-bg) 6px); }
 .sg-gl-tab__row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.sg-gl-tab__t { margin-right: 40px; font: 500 16px/1.2 "Nohemi", "General Sans", system-ui, sans-serif; letter-spacing: -.01em; }
+.sg-gl-tab__t { font: 500 16px/1.2 "Nohemi", "General Sans", system-ui, sans-serif; letter-spacing: -.01em; }
 .sg-gl-tab__t .sg-gl__hl svg { bottom: -.28em; height: .3em; }
-.sg-gl-tab__btn { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; color: #fff; transition: background .25s, border-color .25s, color .25s, transform .3s; }
-.sg-gl-tab__btn svg { width: 16px; height: 16px; transform: translateY(1.5px); transition: transform .3s; }
+.sg-gl-tab__go { flex: none; display: inline-flex; align-items: center; height: 34px; padding: 0 15px; border-radius: 999px; background: #fff; color: #0E3530; font: 500 13.5px/1 "General Sans", system-ui, sans-serif; transition: background .25s, color .25s; }
 .sg-gl-tab:focus:not(:focus-visible) { outline: none; }
-.sg-gl-tab:hover .sg-gl-tab__btn, .sg-gl-tab:focus-visible .sg-gl-tab__btn { background: #fff; border-color: #fff; color: #0E3530; }
-.sg-gl-tab:hover .sg-gl-tab__btn svg { transform: translateY(.5px); }
-.sg-gl-tab__more { display: block; max-width: 70%; max-height: 0; opacity: 0; overflow: hidden; font-size: 14px; line-height: 1.45; color: rgba(255,255,255,.72); transition: max-height .4s ease, opacity .3s ease, margin .4s ease; }
+.sg-gl-tab:hover .sg-gl-tab__go, .sg-gl-tab:focus-visible .sg-gl-tab__go { background: #7FD1B9; }
+.sg-gl-tab__more { display: block; max-width: 80%; max-height: 0; opacity: 0; overflow: hidden; font-size: 14px; line-height: 1.45; color: rgba(255,255,255,.72); transition: max-height .4s ease, opacity .3s ease, margin .4s ease; }
 .sg-gl-tab:hover .sg-gl-tab__more, .sg-gl-tab:focus-visible .sg-gl-tab__more { max-height: 60px; opacity: 1; margin-top: 6px; }
 .sg-gl.is-open .sg-gl-tab { pointer-events: none; }
 .sg-gl__scroll { position: absolute; inset: 0; z-index: 1; overflow-y: auto; }
@@ -4752,8 +4750,9 @@ html, body { overflow-x: clip; }
 body.sg-gl-lock { overflow: hidden; }
 @media (max-width: 760px) {
   .sg-gl-handle { right: 14px; width: calc(100% - 28px); max-width: none; }
-  .sg-gl-tab { padding: 17px 20px 13px; }
-  .sg-gl-dismiss { top: 17px; right: 58px; }
+  .sg-gl-tab { padding: 17px 60px 13px 18px; }
+  .sg-gl-dismiss { top: 17px; right: 16px; }
+  .sg-gl-tab__go { height: 32px; padding: 0 12px; font-size: 13px; }
   .sg-gl-tab__t { font-size: 15px; }
   .sg-gl-tab__more { max-height: 60px; opacity: 1; margin-top: 6px; font-size: 13px; }
   .sg-gl__inner { width: calc(100% - 44px); padding: 84px 0 40px; justify-content: flex-start; }

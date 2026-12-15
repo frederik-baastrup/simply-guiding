@@ -9,7 +9,7 @@ $areas = [
   <div class="sg-gl-handle">
   <button class="sg-gl-tab" id="sgGlTab" type="button" aria-controls="sgGl" aria-expanded="false">
     <span class="sg-gl-tab__row"><span class="sg-gl-tab__t">Se, hvordan vi kan <span class="sg-gl__hl">hjælpe<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 C 50 3, 120 2, 197 6" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></span> dig</span>
-    <span class="sg-gl-tab__btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14l6-6 6 6"/></svg></span></span>
+    <span class="sg-gl-tab__go" aria-hidden="true">Kom i gang</span></span>
     <span class="sg-gl-tab__more">Svar på fem korte spørgsmål, så viser vi, hvordan vi kan hjælpe dig.</span>
   </button>
     <button class="sg-gl-dismiss" type="button" aria-label="Skjul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
