@@ -4744,3 +4744,4 @@ body.sg-gl-lock { overflow: hidden; }
   .sg-gl__close { top: 16px; right: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .sg-gl-tab, .sg-gl { transition: none; } }
+.sg-gl__logo svg path[fill="#313131"] { fill: #fff; } .sg-gl__logo svg path[fill-opacity] { fill: #fff; fill-opacity: .55; }
