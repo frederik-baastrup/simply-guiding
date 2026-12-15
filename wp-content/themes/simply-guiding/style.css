@@ -4725,7 +4725,7 @@ html, body { overflow-x: clip; }
 .sg-gl-tab__go { flex: none; display: inline-flex; align-items: center; height: 34px; padding: 0 15px; border-radius: 999px; background: #fff; color: #0E3530; font: 500 13.5px/1 "General Sans", system-ui, sans-serif; transition: background .25s, color .25s; }
 .sg-gl-tab:focus:not(:focus-visible) { outline: none; }
 .sg-gl-tab:hover .sg-gl-tab__go, .sg-gl-tab:focus-visible .sg-gl-tab__go { background: #7FD1B9; }
-.sg-gl-tab__more { display: block; max-width: 80%; max-height: 0; opacity: 0; overflow: hidden; font-size: 14px; line-height: 1.45; color: rgba(255,255,255,.72); transition: max-height .4s ease, opacity .3s ease, margin .4s ease; }
+.sg-gl-tab__more { display: block; max-width: 70%; max-height: 0; opacity: 0; overflow: hidden; font-size: 14px; line-height: 1.45; color: rgba(255,255,255,.72); transition: max-height .4s ease, opacity .3s ease, margin .4s ease; }
 .sg-gl-tab:hover .sg-gl-tab__more, .sg-gl-tab:focus-visible .sg-gl-tab__more { max-height: 60px; opacity: 1; margin-top: 6px; }
 .sg-gl.is-open .sg-gl-tab { pointer-events: none; }
 .sg-gl__scroll { position: absolute; inset: 0; z-index: 1; overflow-y: auto; }
