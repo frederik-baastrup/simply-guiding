@@ -521,6 +521,7 @@
     if (last) last.focus({ preventScroll: true });
   }
   tab.addEventListener('click', open);
+  document.querySelectorAll('.sg-guide-open').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); var n = document.querySelector('.sg-nav.is-open'), bg = document.getElementById('sgBurger'); if (n && bg) bg.click(); open(); }); });
   x.addEventListener('click', close);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   gl.querySelectorAll('.sg-gl__card').forEach(function (a) {
