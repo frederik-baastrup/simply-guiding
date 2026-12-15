@@ -7,7 +7,7 @@ $areas = [
 ]; ?>
 <button class="sg-gl-tab" id="sgGlTab" type="button" aria-haspopup="dialog" aria-controls="sgGl" hidden>
   <span class="sg-gl-tab__row"><span class="sg-gl-tab__t">Se, hvordan vi kan <em>hjælpe</em> dig</span>
-  <svg class="sg-gl-tab__arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 8v9H8"/></svg></span>
+  <svg class="sg-gl-tab__arr" width="18" height="18" viewBox="203 176 239 163" fill="currentColor" aria-hidden="true"><path d="M441.983 338.534H394.325V258.484L377.652 275.192C337.178 315.749 282.282 338.534 225.042 338.534H203.692V290.778H205.302C262.541 290.778 317.437 267.993 357.912 227.436L360.626 224.716H281.534V176.961L441.983 176.961V338.534Z"/></svg></span>
   <span class="sg-gl-tab__more">Svar på fem korte spørgsmål, så viser vi, hvordan vi kan hjælpe dig.</span>
 </button>
 <div class="sg-gl" id="sgGl" role="dialog" aria-modal="true" aria-labelledby="sgGlTitle" hidden>
