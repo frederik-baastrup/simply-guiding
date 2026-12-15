@@ -4766,3 +4766,6 @@ body.sg-gl-lock { overflow: hidden; }
   .sg-gl__close { top: 16px; right: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .sg-gl { transition: none; } }
+.sg-nav > .sg-btn--guide { background: transparent; color: inherit; box-shadow: inset 0 0 0 1px currentColor; margin-right: 6px; }
+.sg-nav > .sg-btn--guide:hover { background: rgba(127,127,127,.1); }
+@media (max-width: 960px) { .sg-nav > .sg-btn--guide { margin-right: 0; } }

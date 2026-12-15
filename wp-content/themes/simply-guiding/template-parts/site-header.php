@@ -25,6 +25,7 @@
         <li class="sg-nav__item"><a href="/om-os/">Om SG</a></li>
         <li class="sg-nav__item"><a href="/blog/">Hverdagen i SG</a></li>
       </ul>
+      <?php if (isset($_GET['guide'])) : /* forhåndsvisning af lead-guiden, ikke på live */ ?><a class="sg-btn sg-btn--guide sg-guide-open" href="#guide">Find jeres indsats</a><?php endif; ?>
       <a class="sg-btn" href="/kontakt/">Kontakt os</a>
       <div class="sg-mobile-extra">
         <p class="sg-mobile-extra__head">Mere om Simply Guiding</p>
