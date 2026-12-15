@@ -4727,6 +4727,8 @@ html, body { overflow-x: clip; }
 .sg-gl__scroll { position: absolute; inset: 0; z-index: 1; overflow-y: auto; }
 .sg-gl__close { position: absolute; top: 24px; right: 28px; z-index: 2; width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; background: transparent; color: #fff; cursor: pointer; transition: background .2s; }
 .sg-gl__close:hover { background: rgba(255,255,255,.1); }
+.sg-gl__close { opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility 0s .5s, background .2s; }
+.sg-gl.is-open .sg-gl__close { opacity: 1; visibility: visible; transition: opacity .5s ease 2s, visibility 0s 2s, background .2s; }
 .sg-gl__inner { position: relative; width: min(1152px, calc(100% - 64px)); margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 80px 0; }
 .sg-gl__logo svg { display: block; width: 220px; height: auto; }
 .sg-gl__logo svg path[fill="#313131"] { fill: #fff; } .sg-gl__logo svg path[fill-opacity] { fill: #fff; fill-opacity: .55; }

@@ -503,7 +503,7 @@
   function open() {
     if (isOpen) return; isOpen = true; show(); last = document.activeElement;
     gl.classList.add('is-open'); body.inert = false; tab.setAttribute('aria-expanded', 'true'); document.body.classList.add('sg-gl-lock');
-    setTimeout(function () { x.focus({ preventScroll: true }); }, 300);
+    setTimeout(function () { if (isOpen) x.focus({ preventScroll: true }); }, 2050);
     if (location.hash !== '#guide') history.replaceState(null, '', '#guide');
     if (window._paq) _paq.push(['trackEvent', 'Guide', 'Åbnet']);
   }
