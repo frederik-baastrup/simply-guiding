@@ -24,7 +24,6 @@
         <li class="sg-nav__item"><a href="/saadan-arbejder-vi/">Metode</a></li>
         <li class="sg-nav__item"><a href="/om-os/">Om SG</a></li>
         <li class="sg-nav__item"><a href="/blog/">Hverdagen i SG</a></li>
-        <?php if (isset($_GET['guide'])) : /* forhåndsvisning af lead-guiden, ikke på live */ ?><li class="sg-nav__item sg-nav__item--guide"><a href="#guide" class="sg-guide-open">Kom i gang</a></li><?php endif; ?>
       </ul>
       <a class="sg-btn" href="/kontakt/">Kontakt os</a>
       <div class="sg-mobile-extra">
