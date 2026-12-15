@@ -34,6 +34,7 @@
           <label class="sg-check sg-field--full"><input type="checkbox" name="betingelser" value="Ja" required> <span>Jeg accepterer Simply Guidings <a href="#handelsbetingelser">handelsbetingelser</a>. *</span></label>
         </div>
         <button class="sg-btn sg-btn--lg sg-form__submit" type="submit">Tilmeld</button>
+        <p class="sg-form__privacy">Vi bruger kun dine oplysninger til at administrere din tilmelding. Læs vores <a href="/cookies-og-privatlivspolitik/">privatlivspolitik</a>.</p>
       </form>
     </div>
   </div>

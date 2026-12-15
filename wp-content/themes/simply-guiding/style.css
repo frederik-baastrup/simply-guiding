@@ -4697,3 +4697,5 @@ html, body { overflow-x: clip; }
 .sg-ai-badge { position: absolute; right: 20px; bottom: 20px; z-index: 3; padding: 3px 8px; border-radius: 999px; background: rgba(0,0,0,.22); color: rgba(255,255,255,.9); font: 500 10px/1.2 "General Sans", -apple-system, system-ui, sans-serif; letter-spacing: .02em; pointer-events: none; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 @media (max-width: 760px) { .sg-ai-badge { right: 12px; bottom: 12px; font-size: 9.5px; } }
 .sg-ai-badge--top { top: 14px; right: 14px; bottom: auto; }
+.sg-form__privacy { margin: 12px 0 0; font-size: 12px; line-height: 1.5; color: rgba(49,49,49,.55); text-align: center; }
+.sg-form__privacy a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }

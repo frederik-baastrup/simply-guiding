@@ -41,6 +41,7 @@ get_template_part('template-parts/page-hero', null, [
           <label class="sg-field sg-field--full"><span class="sg-kt__lbl">Besked</span><textarea name="besked" rows="6" placeholder="Hvad drejer henvendelsen sig om?" required></textarea></label>
         </div>
         <button class="sg-btn sg-btn--lg sg-form__submit" type="submit">Send besked</button>
+        <p class="sg-form__privacy">Vi bruger kun dine oplysninger til at besvare din henvendelse. Læs vores <a href="/cookies-og-privatlivspolitik/">privatlivspolitik</a>.</p>
       </form>
     </div>
   </div>
