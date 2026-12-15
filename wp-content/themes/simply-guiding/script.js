@@ -488,3 +488,38 @@
   });
 })();
 
+
+/* Lead-guide: fane nederst → fuldskærm. Forhåndsvisning: ?guide=1 (huskes i sessionen) */
+(function () {
+  var tab = document.getElementById('sgGlTab'), gl = document.getElementById('sgGl');
+  if (!tab || !gl) return;
+  var ss = {}; try { ss = window.sessionStorage; } catch (e) {}
+  try { if (/[?&]guide=1/.test(location.search)) ss.setItem('sgGuidePreview', '1'); } catch (e) {}
+  var preview = false; try { preview = ss.getItem('sgGuidePreview') === '1'; } catch (e) {}
+  if (!preview) return;
+  tab.hidden = false;
+  var shown = false, show = function () { if (shown) return; shown = true; requestAnimationFrame(function () { tab.classList.add('is-in'); }); };
+  setTimeout(show, 2500);
+  window.addEventListener('scroll', function () { if (scrollY > 300) show(); }, { passive: true });
+  var last = null;
+  function open() {
+    last = document.activeElement; gl.hidden = false; document.body.classList.add('sg-gl-lock');
+    requestAnimationFrame(function () { requestAnimationFrame(function () { gl.classList.add('is-open'); }); });
+    gl.querySelector('.sg-gl__close').focus({ preventScroll: true });
+    if (location.hash !== '#guide') history.replaceState(null, '', '#guide');
+    if (window._paq) _paq.push(['trackEvent', 'Guide', 'Åbnet']);
+  }
+  function close() {
+    gl.classList.remove('is-open'); document.body.classList.remove('sg-gl-lock');
+    setTimeout(function () { gl.hidden = true; }, 600);
+    if (location.hash === '#guide') history.replaceState(null, '', location.pathname + location.search);
+    if (last) last.focus({ preventScroll: true });
+  }
+  tab.addEventListener('click', open);
+  gl.querySelector('.sg-gl__close').addEventListener('click', close);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !gl.hidden) close(); });
+  gl.querySelectorAll('.sg-gl__card').forEach(function (a) {
+    a.addEventListener('click', function () { if (window._paq) _paq.push(['trackEvent', 'Guide', 'Område valgt', a.dataset.area]); });
+  });
+  if (location.hash === '#guide') open();
+})();

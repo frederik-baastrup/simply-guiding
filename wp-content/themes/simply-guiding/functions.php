@@ -665,3 +665,9 @@ add_action('wp_head', function () {
     $f = get_template_directory_uri() . '/assets/fonts/';
     foreach (['nohemi-600', 'general-sans-400'] as $n) echo '<link rel="preload" href="' . esc_url($f . $n . '.woff2') . '" as="font" type="font/woff2" crossorigin>' . "\n";
 }, 1);
+
+/* Lead-guide (fane + fuldskærm), se template-parts/guide-launcher.php */
+add_action('wp_footer', function () {
+    if (is_page(['kontakt', 'tak', 'cookies-og-privatlivspolitik'])) return;
+    get_template_part('template-parts/guide-launcher');
+}, 5);
