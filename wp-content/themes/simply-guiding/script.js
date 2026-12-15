@@ -496,12 +496,19 @@
   try { sessionStorage.removeItem('sgGuidePreview'); } catch (e) {}
   if (!/[?&]guide=/.test(location.search)) return;
   gl.hidden = false;
-  var shown = false, show = function () { if (shown) return; shown = true; requestAnimationFrame(function () { gl.classList.add('is-in'); }); };
-  setTimeout(show, 2500);
-  window.addEventListener('scroll', function () { if (scrollY > 300) show(); }, { passive: true });
+  var dismissed = false; try { dismissed = sessionStorage.getItem('sgGuideHidden') === '1'; } catch (e) {}
+  var mobile = matchMedia('(max-width: 760px)').matches;
+  var shown = false, show = function () { if (shown || dismissed) return; shown = true; requestAnimationFrame(function () { gl.classList.add('is-in'); }); };
+  setTimeout(show, mobile ? 12000 : 2500);
+  window.addEventListener('scroll', function () { if (scrollY > (mobile ? innerHeight * 1.5 : 300)) show(); }, { passive: true });
+  gl.querySelector('.sg-gl-dismiss').addEventListener('click', function () {
+    dismissed = true; gl.classList.remove('is-in');
+    try { sessionStorage.setItem('sgGuideHidden', '1'); } catch (e) {}
+    if (window._paq) _paq.push(['trackEvent', 'Guide', 'Skjult']);
+  });
   var last = null, isOpen = false;
   function open() {
-    if (isOpen) return; isOpen = true; show(); last = document.activeElement;
+    if (isOpen) return; isOpen = true; dismissed = false; show(); last = document.activeElement;
     gl.classList.add('is-open'); body.inert = false; tab.setAttribute('aria-expanded', 'true'); document.body.classList.add('sg-gl-lock');
     setTimeout(function () { if (isOpen) x.focus({ preventScroll: true }); }, 2050);
     if (location.hash !== '#guide') history.replaceState(null, '', '#guide');
