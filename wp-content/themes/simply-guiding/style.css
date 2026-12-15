@@ -4753,7 +4753,7 @@ body.sg-gl-lock { overflow: hidden; }
   .sg-gl-tab { padding: 17px 60px 13px 18px; }
   .sg-gl-dismiss { top: 17px; right: 16px; }
   .sg-gl-tab__go { height: 32px; padding: 0 12px; font-size: 13px; }
-  .sg-gl-tab__t { font-size: 15px; }
+  .sg-gl-tab__t { font-size: 15px; white-space: normal; }
   .sg-gl-tab__more { max-height: 60px; opacity: 1; margin-top: 6px; font-size: 13px; }
   .sg-gl__inner { width: calc(100% - 44px); padding: 84px 0 40px; justify-content: flex-start; }
   .sg-gl__logo svg { width: 170px; }
