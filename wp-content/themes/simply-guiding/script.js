@@ -489,35 +489,34 @@
 })();
 
 
-/* Lead-guide: fane nederst → fuldskærm. Forhåndsvisning: ?guide=1 (huskes i sessionen) */
+/* Lead-guide: fanen hænger på panelet, der ruller op. Forhåndsvisning: ?guide=1 (huskes i sessionen) */
 (function () {
-  var tab = document.getElementById('sgGlTab'), gl = document.getElementById('sgGl');
-  if (!tab || !gl) return;
-  var ss = {}; try { ss = window.sessionStorage; } catch (e) {}
-  try { if (/[?&]guide=1/.test(location.search)) ss.setItem('sgGuidePreview', '1'); } catch (e) {}
-  var preview = false; try { preview = ss.getItem('sgGuidePreview') === '1'; } catch (e) {}
+  var gl = document.getElementById('sgGl'); if (!gl) return;
+  var tab = document.getElementById('sgGlTab'), body = gl.querySelector('.sg-gl__scroll'), x = gl.querySelector('.sg-gl__close');
+  var ss = null; try { ss = window.sessionStorage; if (/[?&]guide=1/.test(location.search)) ss.setItem('sgGuidePreview', '1'); } catch (e) {}
+  var preview = false; try { preview = ss && ss.getItem('sgGuidePreview') === '1'; } catch (e) {}
   if (!preview) return;
-  tab.hidden = false;
-  var shown = false, show = function () { if (shown) return; shown = true; requestAnimationFrame(function () { tab.classList.add('is-in'); }); };
+  gl.hidden = false;
+  var shown = false, show = function () { if (shown) return; shown = true; requestAnimationFrame(function () { gl.classList.add('is-in'); }); };
   setTimeout(show, 2500);
   window.addEventListener('scroll', function () { if (scrollY > 300) show(); }, { passive: true });
-  var last = null;
+  var last = null, isOpen = false;
   function open() {
-    last = document.activeElement; gl.hidden = false; document.body.classList.add('sg-gl-lock');
-    requestAnimationFrame(function () { requestAnimationFrame(function () { gl.classList.add('is-open'); }); });
-    gl.querySelector('.sg-gl__close').focus({ preventScroll: true });
+    if (isOpen) return; isOpen = true; show(); last = document.activeElement;
+    gl.classList.add('is-open'); body.inert = false; tab.setAttribute('aria-expanded', 'true'); document.body.classList.add('sg-gl-lock');
+    setTimeout(function () { x.focus({ preventScroll: true }); }, 300);
     if (location.hash !== '#guide') history.replaceState(null, '', '#guide');
     if (window._paq) _paq.push(['trackEvent', 'Guide', 'Åbnet']);
   }
   function close() {
-    gl.classList.remove('is-open'); document.body.classList.remove('sg-gl-lock');
-    setTimeout(function () { gl.hidden = true; }, 600);
+    if (!isOpen) return; isOpen = false;
+    gl.classList.remove('is-open'); body.inert = true; tab.setAttribute('aria-expanded', 'false'); document.body.classList.remove('sg-gl-lock');
     if (location.hash === '#guide') history.replaceState(null, '', location.pathname + location.search);
     if (last) last.focus({ preventScroll: true });
   }
   tab.addEventListener('click', open);
-  gl.querySelector('.sg-gl__close').addEventListener('click', close);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !gl.hidden) close(); });
+  x.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   gl.querySelectorAll('.sg-gl__card').forEach(function (a) {
     a.addEventListener('click', function () { if (window._paq) _paq.push(['trackEvent', 'Guide', 'Område valgt', a.dataset.area]); });
   });
