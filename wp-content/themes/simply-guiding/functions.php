@@ -668,6 +668,7 @@ add_action('wp_head', function () {
 
 /* Lead-guide (fane + fuldskærm), se template-parts/guide-launcher.php */
 add_action('wp_footer', function () {
+    if (!isset($_GET['guide'])) return; // kun forhåndsvisning – ikke på live-sitet endnu
     if (is_page(['kontakt', 'tak', 'cookies-og-privatlivspolitik'])) return;
     get_template_part('template-parts/guide-launcher');
 }, 5);

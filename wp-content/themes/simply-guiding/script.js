@@ -493,9 +493,8 @@
 (function () {
   var gl = document.getElementById('sgGl'); if (!gl) return;
   var tab = document.getElementById('sgGlTab'), body = gl.querySelector('.sg-gl__scroll'), x = gl.querySelector('.sg-gl__close');
-  var ss = null; try { ss = window.sessionStorage; if (/[?&]guide=1/.test(location.search)) ss.setItem('sgGuidePreview', '1'); } catch (e) {}
-  var preview = false; try { preview = ss && ss.getItem('sgGuidePreview') === '1'; } catch (e) {}
-  if (!preview) return;
+  try { sessionStorage.removeItem('sgGuidePreview'); } catch (e) {}
+  if (!/[?&]guide=/.test(location.search)) return;
   gl.hidden = false;
   var shown = false, show = function () { if (shown) return; shown = true; requestAnimationFrame(function () { gl.classList.add('is-in'); }); };
   setTimeout(show, 2500);
