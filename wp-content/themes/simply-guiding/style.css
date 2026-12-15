@@ -4703,7 +4703,6 @@ html, body { overflow-x: clip; }
 /* ===== Lead-guide (15. dec. 2026): panelet ligger under skærmkanten, kun en 4 px kant + fanen stikker op ===== */
 .sg-gl { --gl-rail: 4px; --gl-bg: #0E3530; position: fixed; inset: 0; z-index: 200; color: #fff; background: var(--gl-bg); transform: translateY(calc(100% + 120px)); transition: transform .65s cubic-bezier(.2,.8,.2,1), filter .3s; }
 .sg-gl.is-in:not(.is-open) { filter: drop-shadow(0 -3px 12px rgba(0,0,0,.14)); }
-.sg-gl.is-in:not(.is-open):has(.sg-gl-tab:hover) { --gl-rail: 10px; }
 .sg-gl::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 80% 35%, #13594C 0%, rgba(19,89,76,0) 100%); opacity: 0; transition: opacity .9s ease .15s; pointer-events: none; }
 .sg-gl.is-open::after { opacity: 1; }
 .sg-gl.is-in { transform: translateY(calc(100% - var(--gl-rail))); }
@@ -4711,9 +4710,9 @@ html, body { overflow-x: clip; }
 .sg-gl::before { content: ""; position: absolute; inset: 0; background: url(assets/topo.svg) center top/cover; opacity: 0; transition: opacity .9s ease .15s; pointer-events: none; }
 .sg-gl.is-open::before { opacity: .05; }
 .sg-gl-tab { position: absolute; right: 32px; bottom: calc(100% - 1px); width: 400px; max-width: calc(100vw - 32px); padding: 20px 24px 16px; border: 0; border-radius: 14px 14px 0 0; background: var(--gl-bg); color: #fff; text-align: left; cursor: pointer; font: inherit; }
-.sg-gl-tab::before, .sg-gl-tab::after { content: ""; position: absolute; bottom: 1px; width: 16px; height: 16px; pointer-events: none; }
-.sg-gl-tab::before { left: -16px; background: radial-gradient(circle at 0 0, transparent 15.5px, var(--gl-bg) 16px); }
-.sg-gl-tab::after { right: -16px; background: radial-gradient(circle at 100% 0, transparent 15.5px, var(--gl-bg) 16px); }
+.sg-gl-tab::before, .sg-gl-tab::after { content: ""; position: absolute; bottom: 1px; width: 6px; height: 6px; pointer-events: none; }
+.sg-gl-tab::before { left: -6px; background: radial-gradient(circle at 0 0, transparent 5.5px, var(--gl-bg) 6px); }
+.sg-gl-tab::after { right: -6px; background: radial-gradient(circle at 100% 0, transparent 5.5px, var(--gl-bg) 6px); }
 .sg-gl-tab__row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .sg-gl-tab__t { font: 500 16px/1.2 "Nohemi", "General Sans", system-ui, sans-serif; letter-spacing: -.01em; }
 .sg-gl-tab__t .sg-gl__hl svg { bottom: -.28em; height: .3em; }
