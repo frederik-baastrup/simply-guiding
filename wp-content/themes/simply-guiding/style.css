@@ -4701,17 +4701,18 @@ html, body { overflow-x: clip; }
 .sg-form__privacy a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
 /* ===== Lead-guide (15. dec. 2026): panelet ligger under skærmkanten, kun en 4 px kant + fanen stikker op ===== */
-.sg-gl { --gl-rail: 4px; position: fixed; inset: 0; z-index: 200; color: #fff; background: radial-gradient(ellipse 70% 55% at 82% 0%, #13594C 0%, rgba(19,89,76,0) 100%), #0E3530; transform: translateY(calc(100% + 120px)); transition: transform .65s cubic-bezier(.2,.8,.2,1); }
+.sg-gl { --gl-rail: 4px; position: fixed; inset: 0; z-index: 200; color: #fff; background: radial-gradient(ellipse 60% 50% at 80% 35%, #13594C 0%, rgba(19,89,76,0) 100%), #0E3530; transform: translateY(calc(100% + 120px)); transition: transform .65s cubic-bezier(.2,.8,.2,1); }
 .sg-gl.is-in { transform: translateY(calc(100% - var(--gl-rail))); }
 .sg-gl.is-open { transform: translateY(0); }
 .sg-gl::before { content: ""; position: absolute; inset: 0; background: url(assets/topo.svg) center top/cover; opacity: .05; pointer-events: none; }
-.sg-gl-tab { position: absolute; right: 32px; bottom: calc(100% - 1px); width: 400px; max-width: calc(100vw - 32px); padding: 18px 24px 18px; border: 0; border-radius: 14px 14px 0 0; background: radial-gradient(ellipse 120% 160% at 60% 100%, #12544A 0%, #0F3E36 100%); color: #fff; text-align: left; cursor: pointer; font: inherit; box-shadow: 0 -8px 24px rgba(0,0,0,.14); }
-.sg-gl-tab::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: url(assets/topo.svg) center/cover; opacity: .05; pointer-events: none; }
+.sg-gl-tab { position: absolute; right: 32px; bottom: calc(100% - 1px); width: 400px; max-width: calc(100vw - 32px); padding: 18px 24px 18px; border: 0; border-radius: 14px 14px 0 0; background: #0E3530; color: #fff; text-align: left; cursor: pointer; font: inherit; box-shadow: 0 -10px 24px -8px rgba(0,0,0,.18); }
 .sg-gl-tab__row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .sg-gl-tab__t { font: 500 16px/1.2 "Nohemi", "General Sans", system-ui, sans-serif; letter-spacing: -.01em; }
 .sg-gl-tab__t .sg-gl__hl svg { bottom: -.28em; height: .3em; }
-.sg-gl-tab__arr { flex: none; width: 26px; height: auto; fill: transparent; stroke: #fff; stroke-width: 16; stroke-linejoin: round; transition: fill .25s, transform .3s; }
-.sg-gl-tab:hover .sg-gl-tab__arr, .sg-gl-tab:focus-visible .sg-gl-tab__arr { fill: #fff; transform: translate(2px, -2px); }
+.sg-gl-tab__btn { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; color: #fff; transition: background .25s, border-color .25s, color .25s, transform .3s; }
+.sg-gl-tab__btn svg { width: 16px; height: 16px; transition: transform .3s; }
+.sg-gl-tab:hover .sg-gl-tab__btn, .sg-gl-tab:focus-visible .sg-gl-tab__btn { background: #fff; border-color: #fff; color: #0E3530; }
+.sg-gl-tab:hover .sg-gl-tab__btn svg { transform: translateY(-1px); }
 .sg-gl-tab__more { display: block; max-height: 0; opacity: 0; overflow: hidden; font-size: 14px; line-height: 1.45; color: rgba(255,255,255,.72); transition: max-height .4s ease, opacity .3s ease, margin .4s ease; }
 .sg-gl-tab:hover .sg-gl-tab__more, .sg-gl-tab:focus-visible .sg-gl-tab__more { max-height: 60px; opacity: 1; margin-top: 10px; }
 .sg-gl.is-open .sg-gl-tab { pointer-events: none; }
