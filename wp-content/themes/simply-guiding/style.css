@@ -4710,11 +4710,12 @@ html, body { overflow-x: clip; }
 .sg-gl-tab__t { font: 500 16px/1.2 "Nohemi", "General Sans", system-ui, sans-serif; letter-spacing: -.01em; }
 .sg-gl-tab__t .sg-gl__hl svg { bottom: -.28em; height: .3em; }
 .sg-gl-tab__btn { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; color: #fff; transition: background .25s, border-color .25s, color .25s, transform .3s; }
-.sg-gl-tab__btn svg { width: 16px; height: 16px; transition: transform .3s; }
+.sg-gl-tab__btn svg { width: 16px; height: 16px; transform: translateY(1.5px); transition: transform .3s; }
+.sg-gl-tab:focus:not(:focus-visible) { outline: none; }
 .sg-gl-tab:hover .sg-gl-tab__btn, .sg-gl-tab:focus-visible .sg-gl-tab__btn { background: #fff; border-color: #fff; color: #0E3530; }
-.sg-gl-tab:hover .sg-gl-tab__btn svg { transform: translateY(-1px); }
-.sg-gl-tab__more { display: block; max-height: 0; opacity: 0; overflow: hidden; font-size: 14px; line-height: 1.45; color: rgba(255,255,255,.72); transition: max-height .4s ease, opacity .3s ease, margin .4s ease; }
-.sg-gl-tab:hover .sg-gl-tab__more, .sg-gl-tab:focus-visible .sg-gl-tab__more { max-height: 60px; opacity: 1; margin-top: 10px; }
+.sg-gl-tab:hover .sg-gl-tab__btn svg { transform: translateY(.5px); }
+.sg-gl-tab__more { display: block; max-width: 70%; max-height: 0; opacity: 0; overflow: hidden; font-size: 14px; line-height: 1.45; color: rgba(255,255,255,.72); transition: max-height .4s ease, opacity .3s ease, margin .4s ease; }
+.sg-gl-tab:hover .sg-gl-tab__more, .sg-gl-tab:focus-visible .sg-gl-tab__more { max-height: 60px; opacity: 1; margin-top: 6px; }
 .sg-gl.is-open .sg-gl-tab { pointer-events: none; }
 .sg-gl__scroll { position: absolute; inset: 0; overflow-y: auto; }
 .sg-gl__close { position: absolute; top: 24px; right: 28px; z-index: 2; width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; background: transparent; color: #fff; cursor: pointer; transition: background .2s; }
