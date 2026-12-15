@@ -1,0 +1,61 @@
+name: Udrul til staging (SiteGround)
+
+on:
+  push:
+    branches: [staging]
+  workflow_dispatch:
+
+# Staging: frederikb9.sg-host.com på SiteGround (noindex). Push til branchen staging udrulles hertil; main går til live (deploy.yml).
+# Secrets STAGING_FTP_SERVER/STAGING_FTP_USERNAME/STAGING_FTP_PASSWORD = SiteGround FTP.
+env:
+  SITE_DIR: frederikb9.sg-host.com/public_html
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Stop, hvis mappen ikke er en WordPress-installation – ellers ville vi uploade til en tom mappe.
+      - name: Tjek at mappen findes på serveren
+        env:
+          FTP_SERVER: ${{ secrets.STAGING_FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.STAGING_FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.STAGING_FTP_PASSWORD }}
+        run: |
+          if ! curl -sS -k --ssl-reqd --user "$FTP_USERNAME:$FTP_PASSWORD" --list-only \
+               "ftp://$FTP_SERVER:21/$SITE_DIR/" | grep -qx "wp-config.php"; then
+            echo "::error::Fandt ikke $SITE_DIR/wp-config.php på FTP-serveren. Mapper i roden:"
+            curl -sS -k --ssl-reqd --user "$FTP_USERNAME:$FTP_PASSWORD" --list-only "ftp://$FTP_SERVER:21/" || true
+            exit 1
+          fi
+
+      - name: Udrul temaet
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.STAGING_FTP_SERVER }}
+          username: ${{ secrets.STAGING_FTP_USERNAME }}
+          password: ${{ secrets.STAGING_FTP_PASSWORD }}
+          port: 21
+          protocol: ftps
+          local-dir: ./wp-content/themes/simply-guiding/
+          server-dir: ${{ env.SITE_DIR }}/wp-content/themes/simply-guiding/
+          dangerous-clean-slate: false
+
+      # Must-use plugin der kan tømme sidecachen (se mu-plugins/sg-purge-on-deploy.php)
+      - name: Udrul mu-plugin til cache-tømning
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.STAGING_FTP_SERVER }}
+          username: ${{ secrets.STAGING_FTP_USERNAME }}
+          password: ${{ secrets.STAGING_FTP_PASSWORD }}
+          port: 21
+          protocol: ftps
+          local-dir: ./mu-plugins/
+          server-dir: ${{ env.SITE_DIR }}/wp-content/mu-plugins/
+          dangerous-clean-slate: false
+
+      # Tøm SiteGround-cachen, så ændringer er synlige med det samme (token matcher mu-plugin)
+      - name: Tøm cache
+        run: |
+          curl -sS -H "Cache-Control: no-cache" "https://frederikb9.sg-host.com/?sg_deploy_purge=87d379a20b31f3d4a73f75c3f71f3140&t=$(date +%s%N)" || true
+

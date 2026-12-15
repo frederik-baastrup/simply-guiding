@@ -19,6 +19,8 @@ Når en side skal have sit eget layout (fx "Sådan arbejder vi", "Projekter"), l
 
 Sitet ligger på simplyguiding.dk hos Simply.com (flyttet fra SiteGround-staging 14. dec. 2026). Hvert push til `main` udrulles via GitHub Actions (FTPS) til `public_html/wp-content/themes/simply-guiding/` (se `SITE_DIR` i `.github/workflows/deploy.yml`). Udrulningen stopper, hvis mappen ikke indeholder `wp-config.php`.
 
+Staging: push til branchen `staging` udrulles via `.github/workflows/staging.yml` til SiteGround-staging frederikb9.sg-host.com (noindex), secrets `STAGING_FTP_SERVER`/`STAGING_FTP_USERNAME`/`STAGING_FTP_PASSWORD`. Ændringer testes på staging og flettes derefter ind i `main`.
+
 GitHub-secrets (Settings → Secrets and variables → Actions): `FTP_SERVER` = ftp.simply.com, `FTP_USERNAME` = simplyguiding.dk, `FTP_PASSWORD` (Simply.com FTP).
 
 ## Cache og cookies
