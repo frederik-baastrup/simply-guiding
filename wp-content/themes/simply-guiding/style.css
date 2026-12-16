@@ -4779,3 +4779,5 @@ body.sg-gl-lock { overflow: hidden; }
 .sg-story .sg-principles:not(.sg-story__essence .sg-principles) li svg { width: 20px !important; height: 20px !important; padding: 0 !important; margin: 4px 0 0 !important; border-radius: 0 !important; background: none !important; color: var(--sg-cta) !important; }
 .sg-ai-badge--br { left: auto; right: 16px; }
 .sg-ai-badge--tr { left: auto; right: 16px; top: 14px; bottom: auto; }
+button, [type="submit"], [type="button"], .sg-btn, label.sg-check, .sg-check input { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
