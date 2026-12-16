@@ -4771,3 +4771,11 @@ body.sg-gl-lock { overflow: hidden; }
 .sg-hero--sub__media > .sg-ai-badge, .sg-split__media > .sg-ai-badge { left: auto; right: 24px; bottom: 22px; }
 .sg-post .sg-post__back { margin-top: 80px; }
 @media (max-width: 760px) { .sg-post .sg-post__back { margin-top: 56px; } }
+/* Cases: roligere tjekliste i brødteksten (16. dec. 2026) */
+.sg-story .sg-principles:not(.sg-story__essence .sg-principles) { margin: 8px 0 28px; }
+.sg-story .sg-principles:not(.sg-story__essence .sg-principles) li { gap: 12px; padding: 7px 0 !important; border: 0 !important; }
+.sg-story .sg-principles:not(.sg-story__essence .sg-principles) li:last-child { border: 0 !important; }
+.sg-story .sg-principles:not(.sg-story__essence .sg-principles) li::before { display: none !important; }
+.sg-story .sg-principles:not(.sg-story__essence .sg-principles) li svg { width: 20px !important; height: 20px !important; padding: 0 !important; margin: 4px 0 0 !important; border-radius: 0 !important; background: none !important; color: var(--sg-cta) !important; }
+.sg-ai-badge--br { left: auto; right: 16px; }
+.sg-ai-badge--tr { left: auto; right: 16px; top: 14px; bottom: auto; }
