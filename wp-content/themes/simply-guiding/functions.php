@@ -213,10 +213,19 @@ function sg_team_members($set = 'default') {
     $tania = ['team-tania.jpg', 'Tania Cortes', 'Økonomiansvarlig', '+4551903726', '51 90 37 26', 'tania@simplyguiding.dk'];
     $bianca = ['team-bianca.jpg', 'Bianca Bandholm Thomsen', 'Fagchef for Academy og Udvikling', '+4552151491', '52 15 14 91', 'bianca@simplyguiding.dk'];
     if ($set === 'academy') return [$lars, $marlene, $bianca]; // Academy og områdesider: Bianca i stedet for Tania (7. dec. 2026)
-    if ($set === 'all') { // Om os: hele holdet (ca. 15). Pladsholdere, indtil billeder og navne kommer.
-        $all = [$lars, $marlene, $bianca, $tania];
-        // Pladsholdere fjernet 14. dec. 2026 – kun de fire, indtil resten af holdet er klar (efter launch)
-        return $all;
+    if ($set === 'all') { // Om os: hele holdet (16. dec. 2026). Uden telefon/mail = kun navn og titel.
+        $c = function ($img, $name, $role) { return [$img, $name, $role, '', '', '']; };
+        return [$lars, $marlene, $bianca, $tania,
+            $c('team-august.jpg', 'August Bagge Petterson', 'IPS-konsulent'),
+            $c('team-dorthe.jpg', 'Dorthe Pedersen', 'IPS-konsulent'),
+            $c('team-eva.jpg', 'Eva Wearne', 'IPS/SE-konsulent og fidelity reviewer'),
+            $c('team-celine.jpg', 'Celine Viuff Bang', 'IPS-konsulent'),
+            $c('', 'Morten Kelum', 'IPS Ung-konsulent'), // billede mangler
+            $c('team-monika.jpg', 'Monika Parlar', 'IPS Ung-konsulent'),
+            $c('team-helle-s.jpg', 'Helle Storm', 'IPS-konsulent og faglig konsulent, pension og forsikring'),
+            $c('team-helle-j.jpg', 'Helle Johansen', 'IPS-konsulent og fidelity reviewer'),
+            $c('team-siri.jpg', 'Siri', 'Ungekonsulent og familiebehandler'),
+        ];
     }
     return [$lars, $marlene, $bianca, $tania]; // Bianca med (14. dec. 2026)
 }
