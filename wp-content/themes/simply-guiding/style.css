@@ -4768,3 +4768,4 @@ body.sg-gl-lock { overflow: hidden; }
 .sg-nav > .sg-btn--guide { background: transparent; color: inherit; box-shadow: inset 0 0 0 1px currentColor; margin-right: 6px; }
 .sg-nav > .sg-btn--guide:hover { background: rgba(127,127,127,.1); }
 @media (max-width: 960px) { .sg-nav > .sg-btn--guide { margin-right: 0; } }
+.sg-hero--sub__media > .sg-ai-badge, .sg-split__media > .sg-ai-badge { left: auto; right: 24px; bottom: 22px; }
