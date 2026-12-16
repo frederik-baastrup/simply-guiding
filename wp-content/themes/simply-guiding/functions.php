@@ -167,6 +167,7 @@ function sg_post_fallback_img($post = null) {
         'naar-ips-teamet-faar-professionel-hjaelp-bliver-resultaterne-endnu-bedre' => 'news/naar-ips-teamet.jpg',
         '25-millioner-skal-sikre-at-psykisk-syge-kommer-i-arbejde' => 'ips-hero.jpg',
         'ips-inspireret-mindset-i-aalborg-kommune' => 'blog-aalborg-mindset.jpg',
+        'et-nyt-digitalt-staasted-til-simply-guiding' => 'blog-ny-hjemmeside.jpg',
     ];
     $slug = get_post_field('post_name', $post);
     return isset($map[$slug]) ? get_template_directory_uri() . '/assets/' . $map[$slug] : '';
@@ -672,3 +673,25 @@ add_action('wp_footer', function () {
     if (is_page(['kontakt', 'tak', 'cookies-og-privatlivspolitik'])) return;
     get_template_part('template-parts/guide-launcher');
 }, 5);
+
+/* Nyhed: Et nyt digitalt ståsted til Simply Guiding (16. dec. 2026). Oprettes én gang; tekst i content/posts/ny-hjemmeside.html. */
+add_action('init', function () {
+    if (get_option('sg_post_ny_hjemmeside')) return;
+    $slug = 'et-nyt-digitalt-staasted-til-simply-guiding';
+    if (!get_page_by_path($slug, OBJECT, 'post')) {
+        $cat = get_category_by_slug('nyheder');
+        if (!$cat) { $last = get_posts(['numberposts' => 1]); $c = $last ? get_the_category($last[0]->ID) : []; $cat = $c ? $c[0] : null; }
+        $id = wp_insert_post([
+            'post_type' => 'post', 'post_status' => 'publish', 'post_name' => $slug,
+            'post_title' => 'Et nyt digitalt ståsted til Simply Guiding',
+            'post_excerpt' => 'Simply Guiding har fået en ny hjemmeside. Læs om vores fire områder og vores metoder, og mød holdet bag.',
+            'post_content' => file_get_contents(__DIR__ . '/content/posts/ny-hjemmeside.html'),
+            'post_category' => $cat ? [$cat->term_id] : [],
+        ]);
+        if ($id && !is_wp_error($id)) {
+            update_post_meta($id, 'rank_math_title', 'Et nyt digitalt ståsted til Simply Guiding | Simply Guiding');
+            update_post_meta($id, 'rank_math_description', 'Simply Guiding har fået en ny hjemmeside. Læs om vores fire områder og vores metoder, og mød holdet bag.');
+        }
+    }
+    update_option('sg_post_ny_hjemmeside', 1);
+});
