@@ -529,3 +529,39 @@
   });
   if (location.hash === '#guide') open();
 })();
+
+/* AI-mærkat (16. dec. 2026): "AI-genereret" nederst til venstre på temaets AI-billeder – kun rene fotoflader,
+   ikke hvor tekst ligger oven på billedet (kort m.m.). Undtaget: medarbejdere, citatpersoner, gamle nyheder (blog-), cases/ (fotos fra gamle site), logoer. */
+(function () {
+  var skip = /(team-|kontakt|lars-avatar|anne-madsen|heidi-iversen|omos-team|blog-|\/cases\/|pattern|logo)/;
+  function box(img) {
+    var r = img.getBoundingClientRect(), el = img;
+    while (el.parentElement && el.parentElement !== document.body) {
+      var pr = el.parentElement.getBoundingClientRect();
+      if (Math.abs(pr.width - r.width) > 4 || Math.abs(pr.height - r.height) > 4) break;
+      el = el.parentElement;
+    }
+    return el === img ? img.parentElement : el;
+  }
+  function hit(a, b) { return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top; }
+  function run() {
+    document.querySelectorAll('img[src*="/themes/simply-guiding/assets/"]').forEach(function (img) {
+      var src = img.getAttribute('src').split('?')[0];
+      if (!/\.(jpe?g|webp)$/i.test(src) || skip.test(src)) return;
+      var r = img.getBoundingClientRect();
+      if (r.width < 240 || r.height < 160) return;
+      var b = box(img);
+      if (!b || b.querySelector('.sg-ai-badge') || b.textContent.trim() !== '') return;
+      var zone = { left: r.left, right: r.left + 170, top: r.bottom - 48, bottom: r.bottom };
+      var scope = b.parentElement && b.parentElement.parentElement || document.body, clash = false;
+      scope.querySelectorAll('h1,h2,h3,h4,p,a,span,strong,small,li,button').forEach(function (t) {
+        if (clash || b.contains(t) || !t.textContent.trim()) return;
+        var tr = t.getBoundingClientRect(); if (tr.width && hit(tr, zone)) clash = true;
+      });
+      if (clash) return;
+      if (getComputedStyle(b).position === 'static') b.style.position = 'relative';
+      var s = document.createElement('span'); s.className = 'sg-ai-badge'; s.textContent = 'AI-genereret'; b.appendChild(s);
+    });
+  }
+  if (document.readyState === 'complete') run(); else window.addEventListener('load', run);
+})();

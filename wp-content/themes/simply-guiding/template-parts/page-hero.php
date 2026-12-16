@@ -20,7 +20,7 @@ if ($front) : ?>
     <div class="sg-hero--sub__media<?php echo $a['ai'] ? ' sg-ai' : ''; ?>">
       <?php if ($a['video']) : ?><video src="<?php echo esc_url($u . '/assets/' . $a['video']); ?>" poster="<?php echo esc_url($u . '/assets/' . $a['poster']); ?>" autoplay muted loop playsinline aria-hidden="true"></video>
       <?php else : ?><img src="<?php echo esc_url($u . '/assets/' . $a['img']); ?>" alt="<?php echo esc_attr($a['alt']); ?>" width="<?php echo (int) $a['img_w']; ?>" height="<?php echo (int) $a['img_h']; ?>"<?php echo $a['img_pos'] ? ' style="object-position:' . esc_attr($a['img_pos']) . '"' : ''; ?> fetchpriority="high"><?php endif; ?>
-      <?php if ($a['ai']) : ?><span class="sg-ai-badge">AI-genereret illustration</span><?php endif; ?>
+      <?php if ($a['ai']) : ?><span class="sg-ai-badge">AI-genereret</span><?php endif; ?>
     </div>
     <div class="sg-hero__inner">
       <?php if ($a['label']) : ?><p class="sg-pill"><?php echo esc_html($a['label']); ?></p><?php endif; ?>
@@ -61,7 +61,7 @@ if ($front) : ?>
       <?php elseif ($a['img']) : ?>
       <div class="sg-split__media<?php echo $a['ai'] ? ' sg-ai' : ''; ?>">
         <img src="<?php echo esc_url($u . '/assets/' . $a['img']); ?>" alt="<?php echo esc_attr($a['alt']); ?>" width="<?php echo (int) $a['img_w']; ?>" height="<?php echo (int) $a['img_h']; ?>"<?php echo $a['img_pos'] ? ' style="object-position:' . esc_attr($a['img_pos']) . '"' : ''; ?> fetchpriority="high">
-        <?php if ($a['ai']) : ?><span class="sg-ai-badge">AI-genereret illustration</span><?php endif; ?>
+        <?php if ($a['ai']) : ?><span class="sg-ai-badge">AI-genereret</span><?php endif; ?>
       </div>
       <?php endif; ?>
     </div>
