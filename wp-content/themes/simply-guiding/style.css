@@ -4769,3 +4769,5 @@ body.sg-gl-lock { overflow: hidden; }
 .sg-nav > .sg-btn--guide:hover { background: rgba(127,127,127,.1); }
 @media (max-width: 960px) { .sg-nav > .sg-btn--guide { margin-right: 0; } }
 .sg-hero--sub__media > .sg-ai-badge, .sg-split__media > .sg-ai-badge { left: auto; right: 24px; bottom: 22px; }
+.sg-post .sg-post__back { margin-top: 80px; }
+@media (max-width: 760px) { .sg-post .sg-post__back { margin-top: 56px; } }
