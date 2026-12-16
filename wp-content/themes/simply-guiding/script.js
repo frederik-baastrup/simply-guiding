@@ -557,7 +557,7 @@
         if (!t.textContent.trim() || t.children.length > 2) return;
         var tr = t.getBoundingClientRect(); if (tr.width && hit(tr, r)) texts.push(tr);
       });
-      var W = 110, H = 34, zones = [
+      var W = 150, H = 60, zones = [
         ['bl', { left: r.left, right: r.left + W, top: r.bottom - H, bottom: r.bottom }],
         ['br', { left: r.right - W, right: r.right, top: r.bottom - H, bottom: r.bottom }],
         ['tr', { left: r.right - W, right: r.right, top: r.top, bottom: r.top + H }]
