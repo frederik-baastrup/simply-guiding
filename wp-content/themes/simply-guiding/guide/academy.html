@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a352f">
+  <link rel="icon" href="assets/apple-touch-icon.png">
+  <title>Et nyt fagligt ståsted – Simply Guiding Academy</title>
+
+  <link rel="stylesheet" href="assets/flow.css">
+</head>
+<body>
+  <!-- Velkomst -->
+  <section class="welcome" id="welcome">
+    <div class="welcome-inner">
+      <a class="logo" href="index.html"><img src="assets/logo-white.svg" alt="Simply Guiding, vælg område" width="291" height="42"></a>
+      <div>
+        <span class="eyebrow">Simply Guiding Academy</span>
+        <h1>Skal jeres organisation have et nyt <em class="mark">fagligt</em> ståsted?</h1>
+        <p class="intro">Vi arbejder med implementering og forankring før, under og efter uddannelsesforløbet. Svar på fem korte spørgsmål, og få et forslag til jeres kompetenceløft.</p>
+        <div class="start">
+          <button type="button" class="btn" id="start">Kom i gang</button>
+          <small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Tager 2–3 minutter</small>
+          <small class="enter">eller tryk <kbd>Enter ↵</kbd></small>
+        </div>
+        <div class="proof">
+          <p>Vi har løftet beskæftigelses- og ungeindsatsen i <b>mere end 35 kommuner</b></p>
+          <ul class="logos">
+            <li><img src="assets/kommuner/aalborg.png" alt="Aalborg Kommune" width="271" height="80" style="--k: 0.94"></li>
+            <li><img src="assets/kommuner/gladsaxe.png" alt="Gladsaxe Kommune" width="396" height="80" style="--k: 0.78"></li>
+            <li><img src="assets/kommuner/koege.png" alt="Køge Kommune" width="283" height="80" style="--k: 0.92"></li>
+            <li><img src="assets/kommuner/sonderborg.png" alt="Sønderborg Kommune" width="227" height="80" style="--k: 1.03"></li>
+            <li><img src="assets/kommuner/svendborg.png" alt="Svendborg Kommune" width="207" height="80" style="--k: 1.08"></li>
+            <li><img src="assets/kommuner/varde.png" alt="Varde Kommune" width="247" height="80" style="--k: 0.99"></li>
+          </ul>
+        </div>
+      </div>
+      <aside class="how" aria-labelledby="how-title">
+        <h2 id="how-title">Sådan foregår det</h2>
+        <ol>
+          <li><span class="n">1</span><div><b>Fortæl os om jer</b><span>Fem korte spørgsmål om jer og jeres behov.</span></div></li>
+          <li><span class="n">2</span><div><b>Få et forløb, der holder</b><span>Før, under og efter, så det nye ikke bliver glemt.</span></div></li>
+          <li><span class="n">3</span><div><b>Vi skræddersyr det sammen</b><span>Vi tilpasser indhold, omfang og datoer.</span></div></li>
+        </ol>
+        <div class="hosts">
+          <div class="faces">
+            <img src="assets/team/lars.jpg" alt="" width="240" height="240">
+            <img src="assets/team/marlene.jpg" alt="" width="240" height="240">
+          </div>
+          <p><b>Lars og Marlene</b><span>Send forslaget, så kontakter vi dig inden for to arbejdsdage.</span></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Bjælke og pile, når man er i gang -->
+  <header class="topbar" id="topbar" hidden>
+    <img src="assets/logo.svg" alt="Simply Guiding" width="291" height="42">
+    <span class="tag">Academy</span>
+    <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+  </header>
+
+  <main>
+    <section class="screen" id="quiz" hidden aria-live="polite"></section>
+    <section class="result" id="result" hidden></section>
+  </main>
+
+  <nav class="pager" id="pager" aria-label="Navigation" hidden>
+    <button type="button" class="nav-btn" id="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Tilbage</button>
+    <div class="right">
+      <button type="button" class="nav-btn plain" id="restart">Start forfra</button>
+      <button type="button" class="nav-btn primary" id="next" hidden>Næste<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+  </nav>
+
+  <script>
+    {
+    // Spørgsmålene. Rollerne kommer fra arket "indsatser områder roller sitemap"
+    const STEPS = [
+      {
+        key: "role",
+        short: "Rolle",
+        title: "Hvad er din rolle?",
+        hint: "Så ved vi, om lederne også skal have en rolle i forløbet.",
+        options: [
+          { value: "konsulent", label: "Jobkonsulent eller IPS-konsulent", text: "Du arbejder tæt med borgere og virksomheder." },
+          { value: "raadgiver", label: "Sagsbehandler eller ungerådgiver", text: "Du har ansvaret for sagerne og visiterer til indsatser." },
+          { value: "koordinator", label: "Teamleder eller fagkoordinator", text: "Du har ansvaret for praksis og metode i teamet." },
+          { value: "leder", label: "Afdelingsleder eller jobcenterchef", text: "Du sætter retningen og har ansvaret for resultaterne." },
+          { value: "andet", label: "Noget andet", text: "Fx privat aktør, forsikring eller bosted." },
+        ],
+      },
+      {
+        key: "target",
+        short: "Målgruppe",
+        title: "Hvem arbejder I med?",
+        hint: "Så kan vi bruge eksempler og øvelser, I kan genkende.",
+        options: [
+          { value: "unge", label: "Unge", text: "Fx i ungeindsatsen, et uddannelseshus eller IPS UNG." },
+          { value: "voksne", label: "Voksne borgere", text: "Fx på kontanthjælp, sygedagpenge eller i ressourceforløb." },
+          { value: "begge", label: "Begge dele", text: "I arbejder på tværs af alder og forsørgelsesgrundlag." },
+        ],
+      },
+      {
+        key: "goal",
+        multi: true,
+        short: "Fokus",
+        title: "Hvad skal I blive bedre til?",
+        hint: "Vælg gerne flere.",
+        options: [
+          { value: "mindset", label: "Et fælles mindset og sprog", text: "Hvordan I møder borgerne, taler om dem og tror på dem." },
+          { value: "jobdev", label: "Virksomhedskontakt og jobudvikling", text: "Hvordan I skaber job og løntimer sammen med virksomhederne." },
+          { value: "fidelitet", label: "Metodefidelitet og resultater i IPS", text: "Hvordan I arbejder tro mod metoden og kan se det i resultaterne." },
+          { value: "ledelse", label: "Ledelse af et IPS-team", text: "Hvordan lederen styrer efter metode, kvalitet og resultater." },
+        ],
+      },
+      {
+        key: "size",
+        short: "Antal",
+        title: "Hvor mange skal være med?",
+        hint: "Tæl både medarbejdere og ledere med.",
+        options: [
+          { value: "s", label: "1–5", text: "Én eller nogle få nøglepersoner." },
+          { value: "m", label: "6–20", text: "Ét team." },
+          { value: "l", label: "21–60", text: "Flere teams." },
+          { value: "xl", label: "Over 60", text: "En hel afdeling eller forvaltning." },
+        ],
+      },
+      {
+        key: "timing",
+        short: "Tidspunkt",
+        title: "Hvornår vil I gerne i gang?",
+        hint: "Så ved vi, hvor hurtigt vi skal vende tilbage.",
+        options: [
+          { value: "snart", label: "Inden for tre måneder", text: "I har brug for det snart." },
+          { value: "halvaar", label: "Inden for et halvt år", text: "I er ved at planlægge." },
+          { value: "budget", label: "Næste budgetår", text: "Det skal med i næste års budget." },
+          { value: "undersoeger", label: "Vi undersøger bare", text: "I vil gerne vide, hvad der er muligt." },
+        ],
+      },
+    ];
+
+    // Academy-delene. Formål og metode er fra arket. Teksterne er et udkast, som SG skal godkende
+    const MODULES = {
+      afklaring: { name: "Afklaringssnak", text: "Vi starter med en uforpligtende snak om jeres praksis, jeres borgere og det, der skal være anderledes bagefter." },
+      lederworkshop: { name: "Workshop for ledergruppen", text: "Lederne formulerer et fælles pejlemærke for, hvad forløbet skal ændre, og hvordan det skal kunne ses i hverdagen." },
+      fagoplaeg: { name: "Fagoplæg for hele afdelingen", text: "Et oplæg om IPS, Supported Employment og beskæftigelsesfaglighed, så alle står på samme grund." },
+      grundkursus: { name: "Grundkursus i IPS (online)", text: "En indflyvning i IPS-metoden med afsæt i forskningen og de greb, vi bruger i praksis. Vi holder kurset fire gange om året." },
+      ungeloeftet: { name: "Kursusdage: IPS-mindset for ungeteams", text: "I ser på, hvordan jeres egne antagelser påvirker blikket på den unge, og flytter fokus fra systemets »realisme« til den unges egne valg, håb og drømme." },
+      temadage: { name: "Temadage: IPS-mindset og beskæftigelsesfaglighed", text: "Konkrete redskaber til at møde borgeren dér, hvor vedkommende er, og holde fokus på job hele vejen." },
+      jobdev: { name: "Job Development-træning", text: "Vi træner jobudvikling og virksomhedskontakt ude hos jer: pitch, virksomhedsbesøg sammen og opsamling bagefter." },
+      uddannelse: { name: "IPS-konsulentuddannelsen", text: "90–100 timers intensiv undervisning, supervision og træning i IPS med certificering som Advanced Practitioner." },
+      teamledersup: { name: "Supervision af IPS-teamledere", text: "1:1 sparring, observation af praksis og feedback, så lederen kan løfte teamets metodefidelitet." },
+      sagsrefleksion: { name: "Faglig sagsrefleksion", text: "Vi tager redskaberne med ind i jeres egne sager, så de bliver brugt med det samme og ikke glider ud af hverdagen igen." },
+      lederopfoelgning: { name: "Opfølgning med ledergruppen", text: "Lederne lægger planen for, hvordan mindsettet holdes i live, og hvem der efterspørger det i hverdagen." },
+      caseload: { name: "Supervision og caseload-gennemgang", text: "Vi gennemgår sagerne sammen med teamet og følger resultaterne, så I kan se, om metoden virker." },
+      erfaring: { name: "Erfaringsopsamling efter samkørsel", text: "Vi samler op på, hvad der virkede ude hos virksomhederne, og hvad I gør anderledes næste gang." },
+      resultatledelse: { name: "Introduktion til resultatbaseret ledelse", text: "Lederen lærer at følge op på kvalitet og resultater. Mangler I en leder i en periode, kan vi stille med en interim-teamleder." },
+    };
+
+    // Sætter forløbet sammen af svarene: før, under og efter, ligesom forløbet i Aalborg.
+    // Hver fase får en begrundelse, så man kan se, hvorfor forslaget ser ud, som det gør
+    function buildPlan(a) {
+      const wants = goal => a.goal.includes(goal);
+      const big = a.size === "l" || a.size === "xl";
+      const isLeader = a.role === "leder" || a.role === "koordinator";
+      const unge = a.target === "unge";
+      const before = [];
+      const during = [];
+      const after = [];
+      let whyBefore, whyDuring;
+
+      // Før: lederne skal med, når det er flere end et par stykker
+      if (a.size === "s" && !isLeader) {
+        before.push("afklaring");
+        whyBefore = "I er få, så vi starter med en snak om jeres praksis og det, der skal være anderledes.";
+      } else {
+        before.push("lederworkshop");
+        whyBefore = big
+          ? "Når så mange skal med, er det lederne, der skal bære forandringen. Derfor starter vi med dem."
+          : "Lederne skal kunne efterspørge det nye bagefter. Derfor er de med fra start.";
+      }
+      if (a.size === "xl") before.push("fagoplaeg");
+
+      // Under: det, I vil blive bedre til
+      if (wants("mindset")) {
+        if (a.size === "s") {
+          during.push("grundkursus");
+          whyDuring = "Grundkurset giver jer en fælles start, uden at I skal samle et helt hold.";
+        } else {
+          during.push(unge ? "ungeloeftet" : "temadage");
+          whyDuring = unge
+            ? "I arbejder med unge, så eksempler og øvelser tager udgangspunkt i ungeindsatsen."
+            : "Eksempler og øvelser tager udgangspunkt i de borgere, I møder til daglig.";
+        }
+      }
+      if (wants("jobdev")) {
+        during.push("jobdev");
+        whyDuring = "Jobudvikling lærer man ude hos virksomhederne. Derfor foregår træningen dér.";
+      }
+      if (wants("fidelitet")) {
+        if (big) during.push(unge ? "ungeloeftet" : "temadage");
+        during.push("uddannelse");
+        whyDuring = big
+          ? "Nøglepersonerne tager uddannelsen, og resten af teamet får det samme fundament."
+          : "Metodefidelitet kræver et solidt kendskab til IPS. Derfor er uddannelsen kernen.";
+      }
+      if (wants("ledelse")) {
+        during.push("teamledersup");
+        whyDuring = "Lederen er nøglen til teamets resultater, så sparringen foregår 1:1 og tæt på praksis.";
+      }
+
+      if (a.goal.length > 1) whyDuring = "I vil løfte flere ting på én gang, så vi samler dem i ét forløb med en klar rækkefølge.";
+
+      // Efter: forankringen, så læringen ikke går tabt
+      if (wants("mindset")) after.push("sagsrefleksion", "lederopfoelgning");
+      if (wants("jobdev")) after.push("erfaring", "sagsrefleksion");
+      if (wants("fidelitet")) after.push("caseload");
+      if (wants("ledelse")) after.push("resultatledelse");
+      if (!wants("mindset") && big) after.push("lederopfoelgning");
+
+      return [
+        { title: "Før", when: "Vi lægger retningen sammen", why: whyBefore, items: before },
+        { title: "Under", when: "Selve kompetenceløftet", why: whyDuring, items: [...new Set(during)] },
+        { title: "Efter", when: "Sådan holder I det nye i live", why: "Læring går tabt, hvis den ikke bliver brugt med det samme. Derfor slutter forløbet ikke, når undervisningen gør.", items: [...new Set(after)] },
+      ];
+    }
+
+    // De spørgsmål, købere typisk har. Udkast, som SG skal bekræfte
+    const FAQ = [
+      ["Hvad koster det?", "Prisen afhænger af omfang og antal deltagere. I får et fast tilbud, før I siger ja, og forslaget her er helt uforpligtende."],
+      ["Kan vi søge støtte til det?", "Kompetenceudvikling kan ofte søges støttet af Den Kommunale Kompetencefond. Spørg os, så ser vi på det sammen."],
+      ["Hvor foregår det?", "Ude hos jer. Undervisning og træning foregår på jeres adresse og tager udgangspunkt i jeres egne sager. Grundkurset er online."],
+      ["Hvor lang tid tager det?", "Det afhænger af forløbet. Aalborgs forløb bestod af en workshop for ledergruppen, to halve kursusdage og en opfølgning med lederne."],
+    ];
+
+    window.FLOW = {
+      STEPS, MODULES, FAQ, buildPlan,
+      shareAnswers: true,
+      shareTitle: "Forslag til kompetenceløft fra Simply Guiding Academy",
+      resultTitle: () => "Jeres vej til et nyt fagligt ståsted",
+      lead: "Se det som et udgangspunkt. Når vi har talt sammen, tilpasser vi indhold, omfang og datoer til jer.",
+      mailSubject: "Skræddersyet forløb fra Academy",
+      area: "Academy",
+      orgLabel: "Arbejdsplads",
+      mailIntro: "Vi vil gerne høre mere om et forløb som dette:",
+      contactTitle: "Skal vi tage en snak om forløbet?",
+      contactTitleSoon: "I vil gerne i gang snart. Ring, så finder vi en dato.",
+      case: () => ({
+        label: "Sådan gjorde Aalborg Kommune",
+        text: "Ledergruppen i Uddannelseshuset formulerede et fælles pejlemærke. Derefter var omkring 140 medarbejdere på to halve kursusdage, og til sidst lagde lederne planen for, hvordan mindsettet holdes i live.",
+        quote: "»Noget af undervisningen er blevet så integreret i vores praksis, at vi nærmest ikke tænker over, at det stammer fra kurset med Simply Guiding.«",
+        by: "Sysser Nielsen, konstitueret afdelingsleder, Uddannelseshuset, Job og Social, Aalborg Kommune",
+      }),
+      draft: "Udkast: Teksterne om Academy er skrevet ud fra arket med indsatser og skal godkendes af Simply Guiding. Pris, Kompetencefonden og omfang i »Det spørger mange om« skal bekræftes. Citatet kræver Aalborg Kommunes godkendelse.",
+    };
+    }
+  </script>
+  <script src="assets/flow.js"></script>
+</body>
+</html>

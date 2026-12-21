@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a352f">
+  <link rel="icon" href="assets/apple-touch-icon.png">
+  <title>Hjælp til børn, unge og familier – Simply Guiding</title>
+
+  <link rel="stylesheet" href="assets/flow.css">
+</head>
+<body>
+  <!-- Velkomst -->
+  <section class="welcome" id="welcome">
+    <div class="welcome-inner">
+      <a class="logo" href="index.html"><img src="assets/logo-white.svg" alt="Simply Guiding, vælg område" width="291" height="42"></a>
+      <div>
+        <span class="eyebrow">Børn, unge og familier</span>
+        <h1>Når en ung mister forbindelsen til <em class="mark">hverdagen</em></h1>
+        <p class="intro">Vi hjælper børn, unge og familier med at finde vej til trivsel, mestring og deltagelse. Svar på fem korte spørgsmål, og se hvordan.</p>
+        <div class="start">
+          <button type="button" class="btn" id="start">Kom i gang</button>
+          <small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Tager 2–3 minutter</small>
+          <small class="enter">eller tryk <kbd>Enter ↵</kbd></small>
+        </div>
+        <div class="proof">
+          <p>Vi har løftet beskæftigelses- og ungeindsatsen i <b>mere end 35 kommuner</b></p>
+          <ul class="logos">
+            <li><img src="assets/kommuner/aalborg.png" alt="Aalborg Kommune" width="271" height="80" style="--k: 0.94"></li>
+            <li><img src="assets/kommuner/gladsaxe.png" alt="Gladsaxe Kommune" width="396" height="80" style="--k: 0.78"></li>
+            <li><img src="assets/kommuner/koege.png" alt="Køge Kommune" width="283" height="80" style="--k: 0.92"></li>
+            <li><img src="assets/kommuner/sonderborg.png" alt="Sønderborg Kommune" width="227" height="80" style="--k: 1.03"></li>
+            <li><img src="assets/kommuner/svendborg.png" alt="Svendborg Kommune" width="207" height="80" style="--k: 1.08"></li>
+            <li><img src="assets/kommuner/varde.png" alt="Varde Kommune" width="247" height="80" style="--k: 0.99"></li>
+          </ul>
+        </div>
+      </div>
+      <aside class="how" aria-labelledby="how-title">
+        <h2 id="how-title">Sådan foregår det</h2>
+        <ol>
+          <li><span class="n">1</span><div><b>Fortæl os om jer</b><span>Fem korte spørgsmål om jer og jeres behov.</span></div></li>
+          <li><span class="n">2</span><div><b>Se, hvordan vi kan hjælpe</b><span>Et forslag til samarbejdet, fra start til slut.</span></div></li>
+          <li><span class="n">3</span><div><b>Vi finder løsningen sammen</b><span>Vi tager en snak og tilpasser indsatsen.</span></div></li>
+        </ol>
+        <div class="hosts">
+          <div class="faces">
+            <img src="assets/team/lars.jpg" alt="" width="240" height="240">
+            <img src="assets/team/marlene.jpg" alt="" width="240" height="240">
+          </div>
+          <p><b>Lars og Marlene</b><span>Send forslaget, så kontakter vi dig inden for to arbejdsdage.</span></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Bjælke og pile, når man er i gang -->
+  <header class="topbar" id="topbar" hidden>
+    <img src="assets/logo.svg" alt="Simply Guiding" width="291" height="42">
+    <span class="tag">Børn, unge og familier</span>
+    <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+  </header>
+
+  <main>
+    <section class="screen" id="quiz" hidden aria-live="polite"></section>
+    <section class="result" id="result" hidden></section>
+  </main>
+
+  <nav class="pager" id="pager" aria-label="Navigation" hidden>
+    <button type="button" class="nav-btn" id="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Tilbage</button>
+    <div class="right">
+      <button type="button" class="nav-btn plain" id="restart">Start forfra</button>
+      <button type="button" class="nav-btn primary" id="next" hidden>Næste<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+  </nav>
+
+  <script>
+    {
+    const STEPS = [
+      { key: "role", short: "Rolle", title: "Hvad er din rolle?", hint: "Så ved vi, hvad der er vigtigst for dig.", options: [
+        { value: "raadgiver", label: "Rådgiver", text: "Du har ansvaret for sager om børn, unge eller familier." },
+        { value: "teamleder", label: "Teamleder eller koordinator", text: "Du har ansvaret for arbejdet i teamet." },
+        { value: "chef", label: "Afdelingsleder eller chef", text: "Du har ansvaret for retning og resultater." },
+        { value: "andet", label: "Noget andet", text: "Fx skole, PPR eller ungeenhed." },
+      ] },
+      { key: "target", multi: true, short: "Målgruppe", title: "Hvem vil I gerne hjælpe?", hint: "Vælg gerne flere.", options: [
+        { value: "unge", label: "Unge på 12–17 år", text: "Hjælpen skal især gå til den unge." },
+        { value: "boern", label: "Børn under 12 år", text: "Hjælpen skal især gå til barnet." },
+        { value: "familier", label: "Familien", text: "Hele familien har brug for hjælp." },
+      ] },
+      { key: "challenge", multi: true, short: "Udfordring", title: "Hvad er sværest lige nu?", hint: "Vælg gerne flere.", options: [
+        { value: "mistrivsel", label: "Psykisk mistrivsel", text: "Barnet eller den unge har det svært." },
+        { value: "isolation", label: "Isolation og ensomhed", text: "Barnet eller den unge trækker sig fra andre." },
+        { value: "skole", label: "Skolefravær", text: "Fraværet er omfattende eller har stået på længe." },
+        { value: "familie", label: "Konflikter eller svære relationer", text: "Det er svært derhjemme eller sammen med andre." },
+        { value: "kriminalitet", label: "Kriminalitet eller risiko for det", text: "Den unge er på vej i en forkert retning." },
+      ] },
+      // Rækkefølgen følger Recharge 2.0: trivsel, mestring, relationer, deltagelse, skole og evt. fritidsjob
+      { key: "goal", multi: true, short: "Mål", title: "Hvad er de vigtigste mål?", hint: "Vælg gerne flere.", options: [
+        { value: "trivsel", label: "Bedre trivsel", text: "Barnet eller den unge skal få det bedre." },
+        { value: "mestring", label: "Mestring af hverdagen", text: "Hverdagen skal fungere igen." },
+        { value: "relationer", label: "Relationer og deltagelse", text: "Barnet eller den unge skal være en del af noget igen." },
+        { value: "uddannelse", label: "Skole eller uddannelse", text: "Barnet eller den unge skal finde vej tilbage." },
+        { value: "job", label: "Fritidsjob eller praktik", text: "Når det giver mening for den unge." },
+      ] },
+      { key: "timing", short: "Tidspunkt", title: "Hvornår har I brug for hjælp?", hint: "Så ved vi, hvor meget det haster.", options: [
+        { value: "snart", label: "Nu", text: "I har brug for hjælp hurtigst muligt." },
+        { value: "maaneder", label: "Inden for tre måneder", text: "I er ved at planlægge." },
+        { value: "undersoeger", label: "Vi undersøger bare", text: "I vil gerne vide, hvad der er muligt." },
+      ] },
+    ];
+
+    // Udkast ud fra Simply Guidings hjemmeside og materialet om Recharge 2.0
+    const MODULES = {
+      snak: { name: "En uforpligtende snak", text: "Vi afdækker jeres behov og rammer, hvorefter vi sammensætter et målrettet forløb." },
+      recharge: { name: "Recharge", text: "Individuelt tilrettelagt støtte til unge på 12–17 år i betydelig mistrivsel. Recharge kan indgå som en støttende indsats efter Barnets lov § 32. Vi afklarer sammen, om indsatsen passer til den unges behov." },
+      plan: { name: "En fælles plan", text: "Vi lægger en plan med mål sammen med den unge, forældrene og sagsbehandleren." },
+      familieplan: { name: "Hjælp til hele familien", text: "Vi arbejder systemisk og ressourceorienteret, så hele familien kan bære forandringen videre ind i hverdagen." },
+      skole: { name: "Et skridt tilbage mod skolen", text: "Barnet eller den unge behøver hverken at have en diagnose eller at være klar til skole, når vi kommer ind i billedet." },
+      mistrivsel: { name: "Vi ser barnet og den unge, før vi ser diagnosen", text: "Børn og unge rykker sig, når de bliver mødt som de mennesker, de er." },
+      kriminalitet: { name: "En fast kontaktperson", text: "Den unge får en fast kontaktperson, som holder fast i en mere positiv livsbane og styrker de ressourcer, der mindsker tilknytningen til kriminelle miljøer." },
+      familie: { name: "En voksen at læne sig op ad", text: "Simply Guiding er en ekstern aktør, som barnet, den unge og familien kan læne sig op ad, når tingene er svære." },
+      isolation: { name: "Kontakt og tryghed først", text: "Vi skaber kontakt, lærer situationen at kende og finder et realistisk sted at begynde." },
+      trivsel: { name: "Små skridt mod bedre trivsel", text: "Vi arbejder med det, der betyder mest i hverdagen lige nu." },
+      mestring: { name: "Mestring af hverdagen", text: "Vi støtter med fx struktur, transport og aktiviteter, så hverdagen bliver til at overskue." },
+      relationer: { name: "Relationer og fællesskaber", text: "Vi støtter barnet eller den unge i at udvide sin verden gennem fællesskaber og fritidsaktiviteter." },
+      uddannelse: { name: "Vejen til skole eller uddannelse", text: "Vi støtter med læring og finder et konkret næste skridt." },
+      job: { name: "Vejen til fritidsjob eller praktik", text: "Vi tager kontakt til arbejdsgivere og støtter den unge i gang." },
+      status: { name: "Altid et næste skridt", text: "Vi arbejder mod skole, uddannelse, fritidsjob eller praktik, og vi formulerer altid et konkret næste skridt for barnet eller den unge." },
+      tovholder: { name: "En tovholder", text: "Vores konsulent skaber fremdrift og sammenhæng mellem dem, der er med." },
+      maal: { name: "Mål og resultater", text: "Vi følger udviklingen tæt ud fra klare, aftalte mål og rapporterer løbende til jer." },
+      opfoelgning: { name: "Opfølgning på aftalte mål", text: "Vi følger udviklingen og fortæller jer løbende, hvordan det går." },
+      holdbar: { name: "Holdbart frem for hurtigt", text: "Vi går aldrig efter et quickfix på en kompleks problemstilling. Målet er altid et varigt, nyt ståsted i livet." },
+    };
+
+    const WHY_ROLE = {
+      raadgiver: "Du skal vide, hvad der skal ske, og hvem der gør hvad.",
+      teamleder: "Teamet skal have en fælles retning.",
+      chef: "Vi aftaler målene fra start, så du kan følge resultaterne.",
+      andet: "Vi begynder med at forstå jeres behov og din rolle.",
+    };
+
+    const whyTarget = a => a.target.length > 1
+      ? "Barnet, den unge og familien har brug for hjælp, der hænger sammen."
+      : { unge: "Udviklingsområderne viser en retning. Den konkrete vej formes efter den unges situation og tempo.",
+          boern: "Vi begynder dér, hvor barnet er, og går frem i barnets tempo.",
+          familier: "Når ét barn har det svært, kan det fylde for hele familien." }[a.target[0]];
+
+    // Recharge er til unge på 12–17 år i betydelig mistrivsel og foreslås kun, når svarene peger på det
+    const isRecharge = a => a.target.includes("unge") && a.challenge.some(c => ["mistrivsel", "isolation", "skole"].includes(c));
+
+    const FOLLOW_UP = {
+      raadgiver: "status",
+      teamleder: "tovholder",
+      chef: "maal",
+      andet: "opfoelgning",
+    };
+
+    const WHY_FOLLOW_UP = {
+      raadgiver: "Du skal kunne se, hvad der sker i forløbet.",
+      teamleder: "Alle skal arbejde i samme retning.",
+      chef: "Du skal kunne se, om indsatsen virker.",
+      andet: "I skal kunne se, hvad der sker.",
+    };
+
+    function help(a) {
+      const ids = isRecharge(a) ? ["recharge"] : [];
+      if (a.target.some(t => t !== "familier")) ids.push("plan");
+      if (a.target.includes("familier")) ids.push("familieplan");
+      return [...ids, ...a.challenge, ...a.goal];
+    }
+
+    function buildPlan(a) {
+      return [
+        { title: "Start", when: "Vi finder retningen sammen", why: WHY_ROLE[a.role], items: ["snak"] },
+        { title: "Undervejs", when: "Det kan vi hjælpe med", why: whyTarget(a), items: help(a) },
+        { title: "Opfølgning", when: "Sådan holder vi fast", why: WHY_FOLLOW_UP[a.role], items: [FOLLOW_UP[a.role], "holdbar"] },
+      ];
+    }
+
+    const FAQ = [
+      ["Hvornår er Recharge relevant?", "Når en ung på 12–17 år er i betydelig mistrivsel og har mistet eller er ved at miste forbindelsen til væsentlige dele af sin hverdag. Kommunen træffer afgørelse om indsatsen."],
+      ["Skal barnet have en diagnose?", "Nej. Barnet eller den unge behøver ikke at have en diagnose."],
+      ["Skal barnet være klar til skole?", "Nej. Vi starter dér, hvor barnet er."],
+      ["Skal vi vælge en bestemt indsats først?", "Nej. Fortæl os om behovet, så finder vi den rette løsning sammen."],
+      ["Skal jeg skrive om et bestemt barn?", "Nej. Send ikke navn, CPR-nummer eller andre oplysninger om barnet eller familien."],
+    ];
+
+    window.FLOW = {
+      STEPS, MODULES, FAQ, buildPlan,
+      shareAnswers: false,
+      lead: "Sådan kan vi hjælpe jer. Den konkrete løsning finder vi sammen, når vi har talt om jeres behov.",
+      mailIntro: "Vi vil gerne høre mere om, hvordan I kan hjælpe os:",
+      contactTitles: {
+      snart: "Har I brug for hjælp nu? Ring til os.",
+      maaneder: "Skal vi planlægge det sammen?",
+      undersoeger: "Undersøger I bare? Gem forslaget, og del det med en kollega.",
+    },
+      resultTitle: a => {
+        const familier = a.target.includes("familier"), unge = a.target.some(t => t !== "familier");
+        return familier && unge ? "Børne-, unge- og familieindsatser" : familier ? "Familieindsatser" : "Børne- og ungeindsatser";
+      },
+      mailSubject: "Samarbejde om børn, unge og familier",
+      area: "Børn, unge og familier",
+      orgLabel: "Kommune",
+      case: a => [
+        isRecharge(a) && {
+          label: "Sådan kan et forløb i Recharge se ud",
+          text: "Den unge får en fast ungekonsulent. Udgangspunktet er ca. 3½ times kapacitet om ugen, typisk i 6–12 måneder, og I får en kort status hver 8. uge. Den unges behov afgør, hvordan indsatsen tilrettelægges.",
+        },
+        // Fra simplyguiding.dk/omraade/boern-unge-familier
+        {
+          label: "Erfaring på børne- og familieområdet",
+          text: "Vi har 11 års erfaring som ekstern aktør for børne- og familieafdelinger og ungeenheder i hele landet.",
+        },
+        a.target.includes("unge") && {
+          label: "Det siger Gladsaxe Kommune om vores indsats IPS UNG",
+          quote: "»Vi oplever, at Simply Guiding har investeret både tid og ressourcer i at bygge et fornuftigt samarbejde op, og der er generelt stor tillid til fagligheden mellem os i Gladsaxe Kommune og IPS UNG-indsatsen.«",
+          by: "Anne Madsen, leder for Ungeenheden, Gladsaxe Kommune",
+        },
+      ].filter(Boolean),
+      draft: "Udkast: Simply Guiding skal godkende tekster, kobling mellem svar og hjælp, tal, citat og beskrivelsen af Recharge. Der mangler en historie om et barn eller en familie.",
+    };
+    }
+  </script>
+  <script src="assets/flow.js"></script>
+</body>
+</html>

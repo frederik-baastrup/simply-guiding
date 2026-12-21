@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a352f">
+  <link rel="icon" href="assets/apple-touch-icon.png">
+  <title>Hjælp til forsikring og pension – Simply Guiding</title>
+
+  <link rel="stylesheet" href="assets/flow.css">
+</head>
+<body>
+  <!-- Velkomst -->
+  <section class="welcome" id="welcome">
+    <div class="welcome-inner">
+      <a class="logo" href="index.html"><img src="assets/logo-white.svg" alt="Simply Guiding, vælg område" width="291" height="42"></a>
+      <div>
+        <span class="eyebrow">Forsikring og pension</span>
+        <h1>Skal jeres sygemeldte kunder have et nyt <em class="mark">ståsted</em> i livet?</h1>
+        <p class="intro">Vi arbejder for at fastholde arbejdsevnen, nedbringe sygefraværet og begrænse langvarige forsikringsudbetalinger. Svar på fem korte spørgsmål, og se hvordan.</p>
+        <div class="start">
+          <button type="button" class="btn" id="start">Kom i gang</button>
+          <small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Tager 2–3 minutter</small>
+          <small class="enter">eller tryk <kbd>Enter ↵</kbd></small>
+        </div>
+        <div class="proof">
+          <p>Vi har hjulpet <b>mere end 1.500 mennesker</b> videre mod job, uddannelse eller fællesskab</p>
+        </div>
+      </div>
+      <aside class="how" aria-labelledby="how-title">
+        <h2 id="how-title">Sådan foregår det</h2>
+        <ol>
+          <li><span class="n">1</span><div><b>Fortæl os om jer</b><span>Fem korte spørgsmål om jer og jeres behov.</span></div></li>
+          <li><span class="n">2</span><div><b>Se, hvordan vi kan hjælpe</b><span>Et forslag til samarbejdet, fra start til slut.</span></div></li>
+          <li><span class="n">3</span><div><b>Vi finder løsningen sammen</b><span>Vi tager en snak og tilpasser indsatsen.</span></div></li>
+        </ol>
+        <div class="hosts">
+          <div class="faces">
+            <img src="assets/team/lars.jpg" alt="" width="240" height="240">
+            <img src="assets/team/marlene.jpg" alt="" width="240" height="240">
+          </div>
+          <p><b>Lars og Marlene</b><span>Send forslaget, så kontakter vi dig inden for to arbejdsdage.</span></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Bjælke og pile, når man er i gang -->
+  <header class="topbar" id="topbar" hidden>
+    <img src="assets/logo.svg" alt="Simply Guiding" width="291" height="42">
+    <span class="tag">Forsikring og pension</span>
+    <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+  </header>
+
+  <main>
+    <section class="screen" id="quiz" hidden aria-live="polite"></section>
+    <section class="result" id="result" hidden></section>
+  </main>
+
+  <nav class="pager" id="pager" aria-label="Navigation" hidden>
+    <button type="button" class="nav-btn" id="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Tilbage</button>
+    <div class="right">
+      <button type="button" class="nav-btn plain" id="restart">Start forfra</button>
+      <button type="button" class="nav-btn primary" id="next" hidden>Næste<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+  </nav>
+
+  <script>
+    {
+    const STEPS = [
+      { key: "role", short: "Rolle", title: "Hvad er din rolle?", hint: "Så ved vi, hvad der er vigtigst for dig.", options: [
+        { value: "raadgiver", label: "Skadebehandler", text: "Du har ansvaret for kundernes sager." },
+        { value: "social", label: "Socialrådgiver eller sundhedskonsulent", text: "Du støtter kunderne undervejs." },
+        { value: "chef", label: "Leder eller chef", text: "Du har ansvaret for retning og resultater." },
+        { value: "andet", label: "Noget andet", text: "Du arbejder med området på en anden måde." },
+      ] },
+      { key: "target", short: "Målgruppe", title: "Hvem vil I gerne hjælpe?", hint: "Vælg den gruppe, det mest handler om.", options: [
+        { value: "syge", label: "Sygemeldte", text: "Kunden har stadig et job." },
+        { value: "opsagte", label: "Opsagte", text: "Kunden er opsagt eller i opsigelsesperioden." },
+        { value: "begge", label: "Begge dele", text: "I har brug for hjælp til begge grupper." },
+      ] },
+      { key: "challenge", multi: true, short: "Udfordring", title: "Hvad står mest i vejen?", hint: "Vælg gerne flere.", options: [
+        { value: "psykisk", label: "Psykisk helbred", text: "Fx stress, angst eller depression." },
+        { value: "fysisk", label: "Fysisk helbred", text: "Kroppen gør det svært at arbejde." },
+        { value: "barn", label: "Et barn i mistrivsel", text: "Problemer derhjemme tager kundens kræfter." },
+        { value: "system", label: "Svært at finde vej i systemet", text: "Kunden mangler overblik over kommunen og sagen." },
+      ] },
+      { key: "goal", multi: true, short: "Mål", title: "Hvad er de vigtigste mål?", hint: "Vælg gerne flere.", options: [
+        { value: "evne", label: "Fastholdelse af arbejdsevnen", text: "Kunden skal bevare kontakten til arbejdslivet." },
+        { value: "samme", label: "Tilbage til samme job", text: "Kunden skal tilbage på sin arbejdsplads." },
+        { value: "nyt", label: "Et nyt job", text: "Kunden skal finde en ny vej." },
+        { value: "ro", label: "Ro til at tænke på arbejde", text: "Det praktiske skal på plads først." },
+      ] },
+      { key: "timing", short: "Tidspunkt", title: "Hvornår har I brug for hjælp?", hint: "Så ved vi, hvor meget det haster.", options: [
+        { value: "snart", label: "Nu", text: "I har brug for hjælp hurtigst muligt." },
+        { value: "maaneder", label: "Inden for tre måneder", text: "I er ved at planlægge." },
+        { value: "undersoeger", label: "Vi undersøger bare", text: "I vil gerne vide, hvad der er muligt." },
+      ] },
+    ];
+
+    // Typer af hjælp, ikke navngivne indsatser. Udkast ud fra Simply Guidings hjemmeside
+    const MODULES = {
+      snak: { name: "En uforpligtende snak", text: "Vi afdækker jeres behov og rammer, hvorefter vi sammensætter et målrettet forløb." },
+      arbejdsgiver: { name: "Dialog med arbejdsgiveren", text: "Vi hjælper med en god plan for, hvordan kunden kan begynde at arbejde igen." },
+      retning: { name: "Afklaring af branche", text: "Sammen finder vi ud af, hvilken branche der passer, og hjælper med jobsøgning og praktik." },
+      psykisk: { name: "Støtte ved psykiske problemer", text: "Vi hjælper kunden med at passe på sig selv og bruge sine kræfter rigtigt." },
+      fysisk: { name: "Vi møder den sygemeldte, hvor vedkommende er", text: "Vi møder mennesket, hvor det er, uanset hvilken police vedkommende måtte have." },
+      barn: { name: "Hjælp, når et barn er i mistrivsel", text: "Vi skaber fremdrift i sagen og dermed plads til, at den sygemeldte igen kan fokusere på vejen tilbage til arbejdsmarkedet." },
+      system: { name: "Hjælp til det praktiske", text: "Vi tager med til møderne, læser akterne igennem og hjælper med at finde vej i systemet." },
+      evne: { name: "Fastholdelse af arbejdsevnen", text: "Vi tager udgangspunkt i det, kunden kan, og arbejder for at bevare kontakten til arbejdslivet." },
+      samme: { name: "Vejen tilbage til jobbet", text: "Vi lader ikke den sygemeldte vente i lange afklaringsforløb. Sammen lægger vi en plan for vejen tilbage." },
+      nyt: { name: "Fokus rettet mod arbejdsmarkedet", text: "Når der er overblik og ro om det praktiske, kan den sygemeldte begynde at tænke på arbejde igen." },
+      ro: { name: "Ro om det praktiske", text: "Som tovholder, bisidder og bindeled sørger vi for, at den sygemeldte ikke står alene med det hele." },
+      status: { name: "Fremdrift i sagen", text: "Vi holder fast i næste skridt, så sagen ikke går i stå." },
+      samspil: { name: "Samarbejde med de andre omkring kunden", text: "Vi kan tale med kommune, jobcenter, læge og behandler." },
+      maal: { name: "Mål og resultater", text: "Vi aftaler mål for fx sygefravær og tilbagevenden til arbejde, følger udviklingen tæt og rapporterer løbende til jer." },
+      opfoelgning: { name: "Opfølgning på aftalte mål", text: "Vi følger udviklingen og fortæller jer løbende, hvordan det går." },
+      holdbar: { name: "Varigt frem for midlertidigt", text: "Vi går aldrig efter et quickfix på en kompleks problemstilling. Målet er altid et varigt, nyt ståsted i livet." },
+    };
+
+    const WHY_ROLE = {
+      raadgiver: "Du skal vide, hvad næste skridt er.",
+      social: "Vi finder ud af, hvem der hjælper kunden med hvad.",
+      chef: "Vi aftaler målene fra start, så du kan følge resultaterne.",
+      andet: "Vi begynder med at forstå jeres behov og din rolle.",
+    };
+
+    const WHY_TARGET = {
+      syge: "Kunden har et job, så vi arbejder for en tryg vej tilbage.",
+      opsagte: "Kunden skal finde en ny vej, og derfor ser vi fremad fra det første møde.",
+      begge: "Sygemeldte og opsagte har ikke altid brug for det samme. Derfor tilpasser vi hjælpen.",
+    };
+
+    const FOLLOW_UP = {
+      raadgiver: "status",
+      social: "samspil",
+      chef: "maal",
+      andet: "opfoelgning",
+    };
+
+    const WHY_FOLLOW_UP = {
+      raadgiver: "Du skal kunne se, at der sker noget.",
+      social: "Kunden skal ikke få forskellige beskeder fra alle omkring sig.",
+      chef: "Du skal kunne se, om indsatsen nedbringer sygefraværet og begrænser langvarige udbetalinger.",
+      andet: "I skal kunne se, hvad der sker.",
+    };
+
+    function help(a) {
+      const first = { syge: ["arbejdsgiver"], opsagte: ["retning"], begge: ["arbejdsgiver", "retning"] }[a.target];
+      // En opsagt kunde kan ikke vende tilbage til samme job, så målet bliver et nyt
+      const goals = a.goal.map(g => a.target === "opsagte" && g === "samme" ? "nyt" : g);
+      return [...new Set([...first, ...a.challenge, ...goals])];
+    }
+
+    function buildPlan(a) {
+      return [
+        { title: "Start", when: "Vi finder retningen sammen", why: WHY_ROLE[a.role], items: ["snak"] },
+        { title: "Undervejs", when: "Det kan vi hjælpe med", why: WHY_TARGET[a.target], items: help(a) },
+        { title: "Opfølgning", when: "Sådan holder vi fast", why: WHY_FOLLOW_UP[a.role], items: [FOLLOW_UP[a.role], "holdbar"] },
+      ];
+    }
+
+    const FAQ = [
+      ["Hvor hurtigt arbejder I mod job?", "Vi arbejder mod praktik eller lønnet arbejde fra det allerførste møde."],
+      ["Hjælper I også, når problemet er derhjemme?", "Ja. Vi kan fx hjælpe forældre, når et barn er i mistrivsel."],
+      ["Skal vi vælge en bestemt indsats først?", "Nej. Fortæl os om behovet, så finder vi den rette løsning sammen."],
+      ["Skal jeg skrive om en bestemt kunde?", "Nej. Send ikke navn, CPR-nummer eller helbredsoplysninger om kunden."],
+    ];
+
+    window.FLOW = {
+      STEPS, MODULES, FAQ, buildPlan,
+      shareAnswers: false,
+      lead: "Målet er at fastholde arbejdsevnen, nedbringe sygefraværet og begrænse langvarige udbetalinger. Den konkrete løsning finder vi sammen, når vi har talt om jeres behov.",
+      mailIntro: "Vi vil gerne høre mere om, hvordan I kan hjælpe os:",
+      contactTitles: {
+      snart: "Har I brug for hjælp nu? Ring til os.",
+      maaneder: "Skal vi planlægge det sammen?",
+      undersoeger: "Undersøger I bare? Gem forslaget, og del det med en kollega.",
+    },
+      resultTitle: () => "Forsikrings- og pensionsindsatser",
+      mailSubject: "Samarbejde med forsikring og pension",
+      area: "Forsikring og pension",
+      orgLabel: "Selskab",
+      case: () => ({
+        label: "Annas historie",
+        text: "Anna var sygemeldt med stress i 18 måneder. Efter 5 måneders forløb kunne hun forsørge sig selv. Hun kom til os gennem et jobcenter.",
+        quote: "»Nu er jeg en, der kan noget igen.«",
+        by: "Anna, deltager på IPS-forløb",
+      }),
+      draft: "Udkast: Simply Guiding skal godkende tekster, kobling mellem svar og hjælp, tal og citat. Der mangler en kundehistorie fra et forsikrings- eller pensionsselskab.",
+    };
+    }
+  </script>
+  <script src="assets/flow.js"></script>
+</body>
+</html>

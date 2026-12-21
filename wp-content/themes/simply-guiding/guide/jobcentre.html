@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a352f">
+  <link rel="icon" href="assets/apple-touch-icon.png">
+  <title>Hjælp til jobcentre – Simply Guiding</title>
+
+  <link rel="stylesheet" href="assets/flow.css">
+</head>
+<body>
+  <!-- Velkomst -->
+  <section class="welcome" id="welcome">
+    <div class="welcome-inner">
+      <a class="logo" href="index.html"><img src="assets/logo-white.svg" alt="Simply Guiding, vælg område" width="291" height="42"></a>
+      <div>
+        <span class="eyebrow">Jobcentre</span>
+        <h1>Skal jeres borgere have et nyt <em class="mark">ståsted</em> i livet?</h1>
+        <p class="intro">Vi hjælper jobcentre med at skabe et nyt ståsted i livet for borgere i en sårbar situation. Svar på seks korte spørgsmål, og se hvordan.</p>
+        <div class="start">
+          <button type="button" class="btn" id="start">Kom i gang</button>
+          <small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Tager 2–3 minutter</small>
+          <small class="enter">eller tryk <kbd>Enter ↵</kbd></small>
+        </div>
+        <div class="proof">
+          <p>Vi har løftet beskæftigelses- og ungeindsatsen i <b>mere end 35 kommuner</b></p>
+          <ul class="logos">
+            <li><img src="assets/kommuner/aalborg.png" alt="Aalborg Kommune" width="271" height="80" style="--k: 0.94"></li>
+            <li><img src="assets/kommuner/gladsaxe.png" alt="Gladsaxe Kommune" width="396" height="80" style="--k: 0.78"></li>
+            <li><img src="assets/kommuner/koege.png" alt="Køge Kommune" width="283" height="80" style="--k: 0.92"></li>
+            <li><img src="assets/kommuner/sonderborg.png" alt="Sønderborg Kommune" width="227" height="80" style="--k: 1.03"></li>
+            <li><img src="assets/kommuner/svendborg.png" alt="Svendborg Kommune" width="207" height="80" style="--k: 1.08"></li>
+            <li><img src="assets/kommuner/varde.png" alt="Varde Kommune" width="247" height="80" style="--k: 0.99"></li>
+          </ul>
+        </div>
+      </div>
+      <aside class="how" aria-labelledby="how-title">
+        <h2 id="how-title">Sådan foregår det</h2>
+        <ol>
+          <li><span class="n">1</span><div><b>Fortæl os om jer</b><span>Seks korte spørgsmål om jer og jeres behov.</span></div></li>
+          <li><span class="n">2</span><div><b>Se, hvordan vi kan hjælpe</b><span>Et forslag til samarbejdet, fra start til slut.</span></div></li>
+          <li><span class="n">3</span><div><b>Vi finder løsningen sammen</b><span>Vi tager en snak og tilpasser indsatsen.</span></div></li>
+        </ol>
+        <div class="hosts">
+          <div class="faces">
+            <img src="assets/team/lars.jpg" alt="" width="240" height="240">
+            <img src="assets/team/marlene.jpg" alt="" width="240" height="240">
+          </div>
+          <p><b>Lars og Marlene</b><span>Send forslaget, så kontakter vi dig inden for to arbejdsdage.</span></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Bjælke og pile, når man er i gang -->
+  <header class="topbar" id="topbar" hidden>
+    <img src="assets/logo.svg" alt="Simply Guiding" width="291" height="42">
+    <span class="tag">Jobcentre</span>
+    <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+  </header>
+
+  <main>
+    <section class="screen" id="quiz" hidden aria-live="polite"></section>
+    <section class="result" id="result" hidden></section>
+  </main>
+
+  <nav class="pager" id="pager" aria-label="Navigation" hidden>
+    <button type="button" class="nav-btn" id="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Tilbage</button>
+    <div class="right">
+      <button type="button" class="nav-btn plain" id="restart">Start forfra</button>
+      <button type="button" class="nav-btn primary" id="next" hidden>Næste<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+  </nav>
+
+  <script>
+    {
+    const STEPS = [
+      { key: "role", short: "Rolle", title: "Hvad er din rolle?", hint: "Så ved vi, hvad der er vigtigst for dig.", options: [
+        { value: "raadgiver", label: "Sagsbehandler eller rådgiver", text: "Du har ansvaret for borgernes sager." },
+        { value: "teamleder", label: "Teamleder eller koordinator", text: "Du har ansvaret for arbejdet i teamet." },
+        { value: "chef", label: "Afdelingsleder eller jobcenterchef", text: "Du har ansvaret for retning og resultater." },
+        { value: "andet", label: "Noget andet", text: "Du arbejder med området på en anden måde." },
+      ] },
+      { key: "target", short: "Målgruppe", title: "Hvem vil I gerne hjælpe?", hint: "Vælg den gruppe, det mest handler om.", options: [
+        { value: "unge", label: "Unge", text: "Under 30 år." },
+        { value: "voksne", label: "Voksne", text: "30 år og opefter." },
+        { value: "begge", label: "Begge dele", text: "I har brug for hjælp til flere aldersgrupper." },
+      ] },
+      { key: "challenge", multi: true, short: "Udfordring", title: "Hvad er sværest lige nu?", hint: "Vælg gerne flere.", options: [
+        { value: "psykisk", label: "Psykisk sårbarhed", text: "Borgerne har det svært og har brug for tæt støtte." },
+        { value: "fravaer", label: "Borgerne kommer ikke", text: "Høj udeblivelse gør det svært at komme videre." },
+        { value: "fastlaast", label: "Sagen er gået i stå", text: "I har en sag i hårdknude." },
+        { value: "afklaring", label: "Afklaringen trækker ud", text: "Forløbet mangler fremdrift og et klart næste skridt." },
+      ] },
+      { key: "goal", multi: true, short: "Mål", title: "Hvad er de vigtigste mål?", hint: "Vælg gerne flere.", options: [
+        { value: "job", label: "Job og løntimer", text: "Borgeren skal ud på en arbejdsplads." },
+        { value: "uddannelse", label: "Uddannelse", text: "Borgeren skal i gang med en uddannelse." },
+        { value: "hverdag", label: "En bedre hverdag", text: "Borgeren skal kunne klare mere selv." },
+      ] },
+      { key: "volume", short: "Antal", title: "Hvor mange deltagere forventer I?", hint: "Et cirkatal er fint.", options: [
+        { value: "1-3", label: "1–3", text: "Enkelte borgere." },
+        { value: "4-6", label: "4–6", text: "En lille gruppe." },
+        { value: "7-15", label: "7–15", text: "Et hold eller flere små grupper." },
+        { value: "15+", label: "Flere end 15", text: "En større indsats." },
+        { value: "uafklaret", label: "Endnu uafklaret", text: "Det finder vi ud af sammen." },
+      ] },
+      { key: "timing", short: "Tidspunkt", title: "Hvornår har I brug for hjælp?", hint: "Så ved vi, hvor meget det haster.", options: [
+        { value: "snart", label: "Nu", text: "I har brug for hjælp hurtigst muligt." },
+        { value: "maaneder", label: "Inden for tre måneder", text: "I er ved at planlægge." },
+        { value: "undersoeger", label: "Vi undersøger bare", text: "I vil gerne vide, hvad der er muligt." },
+      ] },
+    ];
+
+    // Typer af hjælp, ikke navngivne indsatser. Udkast ud fra områdesiden for jobcentre
+    const MODULES = {
+      snak: { name: "En uforpligtende snak", text: "Vi afdækker jeres behov og rammer, hvorefter vi sammensætter et målrettet forløb." },
+      // Enkeltforløb afhænger af, hvor i landet Simply Guiding er til stede
+      snak_faa: { name: "En uforpligtende snak", text: "Vi afdækker jeres behov og rammer. Mulighederne for enkeltforløb afhænger af, hvor i landet I er, så det afklarer vi med det samme." },
+      psykisk: { name: "Vi starter dér, hvor borgeren er", text: "Borgeren behøver hverken at være i psykiatrisk behandling, færdigbehandlet eller 100 % arbejdsmarkedsafklaret, når forløbet starter." },
+      fravaer: { name: "Kontakt i borgerens hverdag", text: "Vi møder borgeren dér, hvor livet leves, og skaber det afgørende vendepunkt for den enkelte." },
+      fastlaast: { name: "Der skal ro på", text: "Simply Guiding agerer ekstern beskæftigelsesaktør, som borgeren og jobcenteret kan læne sig op ad, når gulvet vipper, og der er behov for en specialist med fokus på fremdrift." },
+      afklaring: { name: "Fremdrift i komplekse borgerforløb", text: "Vi arbejder altid henimod løntimer, uddannelse eller selvhjulpenhed, og vi formulerer altid et konkret næste skridt for borgeren." },
+      job: { name: "Systematisk fokus på job og løntimer", text: "Borgerens egne drømme og ressourcer er drivkraften, og vi holder fokus på job hele vejen." },
+      uddannelse: { name: "Vejen til uddannelse", text: "Vi tager udgangspunkt i borgerens egne drømme og støtter frem mod uddannelsen." },
+      hverdag: { name: "Støtte i hverdagen", text: "Vi arbejder med at være i hverdagen, skabe tryghed og styrke borgerens evne til at klare sig selv." },
+      psykisk_unge: { name: "Støtte ved psykisk sårbarhed", text: "Vi starter dér, hvor den unge er, og ser mennesket før diagnosen." },
+      fravaer_unge: { name: "Kontakt i den unges hverdag", text: "Vi møder den unge dér, hvor livet leves, og bygger tilliden op derfra." },
+      fastlaast_unge: { name: "En tæt indsats i nærmiljøet", text: "Vi er tæt på den unge og holder fast i, at der skal ske noget." },
+      afklaring_unge: { name: "Et konkret næste skridt", text: "Vi undgår lange afklaringsforløb og aftaler næste skridt med den unge." },
+      job_unge: { name: "Systematisk fokus på job og løntimer", text: "Vi tager udgangspunkt i den unges ønsker og hjælper med at finde og holde fast i et job." },
+      uddannelse_unge: { name: "Vejen til uddannelse", text: "Vi genopbygger livsmodet, styrker trivslen og hjælper den unge med at finde sin egen vej mod uddannelse eller job." },
+      hverdag_unge: { name: "Støtte i hverdagen", text: "Vi skaber tryghed og hjælper den unge med at klare mere på egen hånd." },
+      faellesskab: { name: "Fællesskab med andre unge", text: "Unge kan mødes i netværksgrupper og dele erfaringer med hinanden." },
+      plan: { name: "Individuel indsats med tydelige mål", text: "Vi kortlægger borgerens muligheder og drømme og lægger en plan, der sætter retning." },
+      konsulent: { name: "Egen konsulent med ugentlig kontakt", text: "Borgeren får sin egen konsulent, og de har altid kontakt hver uge." },
+      konsulent_unge: { name: "Egen konsulent med ugentlig kontakt", text: "Den unge får sin egen konsulent, og de har altid kontakt hver uge." },
+      tovholder: { name: "En tovholder for teamet", text: "Vores konsulenter fungerer som tovholdere, der skaber fremdrift og sammenhæng for både borgeren og de involverede afdelinger." },
+      maal: { name: "Mål og resultater", text: "Vi følger udviklingen tæt ud fra klare, aftalte mål og rapporterer løbende til jer." },
+      status: { name: "Klare statusnotater", text: "I får et overblik i god tid før opfølgningen." },
+      opfoelgning: { name: "Opfølgning på aftalte mål", text: "Vi følger udviklingen og fortæller jer løbende, hvordan det går." },
+      fasthold: { name: "Fastholdelse af opnåede resultater", text: "Hvor det er muligt, fortsætter støtten efter forløbet." },
+    };
+
+    const WHY_ROLE = {
+      raadgiver: "Du skal kunne følge med i sagen uden at bruge unødig tid på den.",
+      teamleder: "Teamet skal vide, hvem der gør hvad, og hvad målet er.",
+      chef: "Vi aftaler målene fra start, så du kan følge resultaterne.",
+      andet: "Vi begynder med at forstå jeres behov og din rolle.",
+    };
+    const WHY_TARGET = {
+      unge: "Vi tager udgangspunkt i den unges egne drømme, behov og tempo.",
+      voksne: "Vi tager udgangspunkt i borgerens erfaringer, ønsker og situation.",
+      begge: "Unge og voksne har ikke altid brug for det samme. Derfor tilpasser vi hjælpen.",
+    };
+
+    // Hver rolle får den opfølgning, der betyder mest for den
+    const FOLLOW_UP = { raadgiver: "status", teamleder: "tovholder", chef: "maal", andet: "opfoelgning" };
+    const WHY_FOLLOW_UP = {
+      raadgiver: "Du skal kende status, før du selv skal følge op.",
+      teamleder: "Teamet skal kunne arbejde videre i samme retning.",
+      chef: "Du skal kunne se, om indsatsen virker.",
+      andet: "I skal kunne se, hvad der sker, og resultatet skal holde.",
+    };
+
+    // Unge får egne tekster. »Begge« får de brede tekster og begge tilbud
+    function help(a) {
+      const ids = ["konsulent", ...a.challenge, ...a.goal].map(id => a.target === "unge" ? `${id}_unge` : id);
+      if (a.target !== "voksne") ids.push("faellesskab");
+      if (a.target !== "unge") ids.push("plan");
+      return ids;
+    }
+
+    function buildPlan(a) {
+      return [
+        { title: "Start", when: "Vi finder retningen sammen", why: WHY_ROLE[a.role], items: [a.volume === "1-3" ? "snak_faa" : "snak"] },
+        { title: "Undervejs", when: "Det kan vi hjælpe med", why: WHY_TARGET[a.target], items: help(a) },
+        { title: "Opfølgning", when: "Sådan holder vi fast", why: WHY_FOLLOW_UP[a.role], items: [FOLLOW_UP[a.role], "fasthold"] },
+      ];
+    }
+
+    const FAQ = [
+      ["Skal borgeren have en diagnose?", "Nej. Borgeren behøver hverken at være i behandling eller være helt afklaret, før forløbet starter."],
+      ["Skal vi vælge en bestemt indsats først?", "Nej. Fortæl os om behovet, så finder vi den rette løsning sammen."],
+      ["Hvad med unge under 18 år?", "Vi har også hjælp til børn, unge og familier. Nævn det, når vi taler sammen."],
+      ["Skal jeg skrive om en bestemt borger?", "Nej. Send ikke navn, CPR-nummer eller andre oplysninger om borgeren."],
+    ];
+
+    window.FLOW = {
+      STEPS, MODULES, FAQ, buildPlan,
+      shareAnswers: false,
+      resultTitle: a => ({ unge: "Ungeindsatser", voksne: "Beskæftigelsesindsatser", begge: "Beskæftigelses- og ungeindsatser" })[a.target],
+      lead: "Sådan kan vi hjælpe jer. Den konkrete løsning finder vi sammen, når vi har talt om jeres behov.",
+      mailSubject: "Samarbejde med jobcenter",
+      area: "Jobcentre",
+      orgLabel: "Kommune",
+      mailIntro: "Vi vil gerne høre mere om, hvordan I kan hjælpe os:",
+      contactTitles: {
+        snart: "Har I brug for hjælp nu? Ring til os.",
+        maaneder: "Skal vi planlægge det sammen?",
+        undersoeger: "Undersøger I bare? Gem forslaget, og del det med en kollega.",
+      },
+      case: a => {
+        const unge = {
+          label: "Det viser en evaluering fra DEFACTUM",
+          text: "6 ud af 10 unge i IPS UNG var i job, uddannelse eller fleksjob, da forløbet sluttede. Det er én af vores ungeindsatser.",
+        };
+        const gladsaxe = {
+          label: "Det siger Gladsaxe Kommune",
+          quote: "»Vi oplever, at Simply Guiding har investeret både tid og ressourcer i at bygge et fornuftigt samarbejde op, og der er generelt stor tillid til fagligheden mellem os i Gladsaxe Kommune og IPS UNG-indsatsen.«",
+          by: "Anne Madsen, leder for Ungeenheden, Gladsaxe Kommune",
+        };
+        const voksne = {
+          label: "Sannes historie",
+          text: "Sanne havde været uden job i 7 år. I sit forløb hos os kom hun i fleksjob.",
+          quote: "»Det bedste ved IPS-forløbet var, at jeg havde én, der troede på mig.«",
+          by: "Sanne, deltager på IPS-forløb. Hun er anonym, og navnet er opdigtet.",
+        };
+        return { unge: [unge, gladsaxe], voksne, begge: [voksne, unge, gladsaxe] }[a.target];
+      },
+      draft: "Udkast: Simply Guiding skal godkende tekster, kobling mellem svar og hjælp, tal, evaluering og citater.",
+    };
+    }
+  </script>
+  <script src="assets/flow.js"></script>
+</body>
+</html>

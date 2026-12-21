@@ -481,7 +481,7 @@ add_action('init', function () {
     ]);
 });
 function sg_save_submission($type, $navn, $email, $tlf, $lines, $from, $sent) {
-    $forms = ['kontakt' => 'Kontakt', 'grundkursus' => 'Grundkursus i IPS'];
+    $forms = ['kontakt' => 'Kontakt', 'grundkursus' => 'Grundkursus i IPS', 'guide' => 'Leadgenerator'];
     $id = wp_insert_post(['post_type' => 'sg_henvendelse', 'post_status' => 'private', 'post_title' => $navn . ' – ' . ($forms[$type] ?? ucfirst($type)), 'post_content' => implode("\n", $lines)]);
     if (!$id || is_wp_error($id)) return;
     foreach (['sg_type' => $forms[$type] ?? $type, 'sg_email' => $email, 'sg_tlf' => $tlf, 'sg_from' => $from, 'sg_sent' => $sent ? 1 : 0] as $k => $v) update_post_meta($id, $k, $v);
@@ -704,3 +704,48 @@ add_action('init', function () {
     }
     update_option('sg_post_ny_hjemmeside', 1);
 });
+
+/* Leadgenerator (21. dec. 2026): 1:1-klon af sg-lead-generator.vercel.app i guide/.
+   Siderne vises på /guide/ og /guide/<område>/ (uden .html); filerne serveres som de er, med <base> til guide/,
+   så assets virker. /api/send modtager forslaget (samme JSON som på Vercel) → mail + Henvendelser. */
+function sg_guide_pages() { return ['jobcentre', 'boern-unge-familier', 'forsikring-pension', 'academy']; }
+add_action('parse_request', function () {
+    $path = trim(parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/');
+    if ($path === 'api/send') { sg_guide_send(); exit; }
+    if ($path === 'guide/index.html') { wp_redirect(home_url('/guide/'), 301); exit; }
+    if (preg_match('#^guide/([a-z-]+)\.html$#', $path, $m) && in_array($m[1], sg_guide_pages(), true)) { wp_redirect(home_url('/guide/' . $m[1] . '/'), 301); exit; }
+    if ($path !== 'guide' && !preg_match('#^guide/([a-z-]+)$#', $path, $m)) return;
+    $slug = $path === 'guide' ? 'index' : $m[1];
+    if ($slug !== 'index' && !in_array($slug, sg_guide_pages(), true)) return;
+    $html = file_get_contents(get_template_directory() . '/guide/' . $slug . '.html');
+    if ($html === false) return;
+    $base = get_template_directory_uri() . '/guide/';
+    $html = preg_replace('#<head>#', '<head>' . "\n  " . '<base href="' . esc_url($base) . '">', $html, 1);
+    $html = preg_replace_callback('#href="(index|' . implode('|', sg_guide_pages()) . ')\.html"#', function ($m) {
+        return 'href="' . esc_url(home_url($m[1] === 'index' ? '/guide/' : '/guide/' . $m[1] . '/')) . '"';
+    }, $html);
+    status_header(200);
+    header('Content-Type: text/html; charset=utf-8');
+    header('X-Robots-Tag: noindex');
+    echo $html;
+    exit;
+}, 0);
+
+function sg_guide_send() {
+    header('Content-Type: application/json; charset=utf-8');
+    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { status_header(405); echo '{"ok":false}'; return; }
+    $d = json_decode(file_get_contents('php://input'), true);
+    if (!is_array($d)) { status_header(400); echo '{"ok":false}'; return; }
+    if (!empty($d['website'])) { echo '{"ok":true}'; return; } // honeypot
+    $s = function ($v) { return sanitize_text_field(is_scalar($v) ? (string) $v : ''); };
+    $org = $s($d['org'] ?? ''); $name = $s($d['name'] ?? ''); $phone = $s($d['phone'] ?? ''); $email = sanitize_email($d['email'] ?? ''); $area = $s($d['area'] ?? '');
+    if ($org === '' || $name === '' || $phone === '') { status_header(400); echo '{"ok":false}'; return; }
+    $lines = ['Område: ' . $area, 'Organisation: ' . $org, 'Navn: ' . $name, 'Telefon: ' . $phone, 'E-mail: ' . ($email ?: '–'), '', 'Svar:'];
+    foreach ((array) ($d['answers'] ?? []) as $a) if (is_array($a)) $lines[] = '- ' . $s($a['short'] ?? '') . ': ' . $s($a['answer'] ?? '');
+    $lines[] = ''; $lines[] = 'Forslag:';
+    foreach ((array) ($d['plan'] ?? []) as $p) if (is_array($p)) $lines[] = '- ' . $s($p['title'] ?? '') . ': ' . $s($p['items'] ?? '');
+    $headers = $email ? ['Reply-To: ' . $name . ' <' . $email . '>'] : [];
+    $sent = wp_mail(SG_FORM_TO, 'Ny henvendelse fra leadgeneratoren: ' . $area, implode("\n", $lines) . "\n\nSendt fra: " . home_url('/guide/'), $headers);
+    sg_save_submission('guide', $name . ' (' . $org . ')', $email, $phone, $lines, home_url('/guide/'), $sent);
+    echo wp_json_encode(['ok' => (bool) $sent]);
+}
