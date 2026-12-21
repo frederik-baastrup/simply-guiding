@@ -1,9 +1,9 @@
 <?php /* Lead-guide: fane nederst + fuldskærm med valg af område (15. dec. 2026). Fanen hænger på toppen af panelet, der ruller op. Vises kun med ?guide=1 indtil godkendt (huskes i sessionen). */
 $areas = [
-  ['Jobcentre', 'Når sagen er i hårdknude, og borgeren skal videre mod job eller uddannelse.', '/omraade/jobcentre/', 'jobcentre'],
-  ['Børn, unge og familier', 'Når et barn ikke går i skole, eller mistrivslen fylder for hele familien.', '/omraade/boern-unge-familier/', 'familier'],
-  ['Forsikring og pension', 'Når en sygemelding handler om mere end sygdom.', '/omraade/forsikring-pension/', 'forsikring'],
-  ['Academy', 'Når metoden glider, eller teamets kvalitet og resultater skal løftes.', '/academy/', 'academy'],
+  ['Jobcentre', 'Når sagen er i hårdknude, og borgeren skal videre mod job eller uddannelse.', '/guide/jobcentre/', 'jobcentre'],
+  ['Børn, unge og familier', 'Når et barn ikke går i skole, eller mistrivslen fylder for hele familien.', '/guide/boern-unge-familier/', 'familier'],
+  ['Forsikring og pension', 'Når en sygemelding handler om mere end sygdom.', '/guide/forsikring-pension/', 'forsikring'],
+  ['Academy', 'Når metoden glider, eller teamets kvalitet og resultater skal løftes.', '/guide/academy/', 'academy'],
 ]; ?>
 <div class="sg-gl" id="sgGl" role="dialog" aria-modal="true" aria-labelledby="sgGlTitle" hidden>
   <div class="sg-gl-handle">
