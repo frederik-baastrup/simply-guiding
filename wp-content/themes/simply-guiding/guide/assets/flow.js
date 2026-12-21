@@ -304,7 +304,7 @@ function renderResult() {
     ),
     contactForm(plan),
     el("div", { className: "cta" }, again),
-    el("p", { className: "draft", textContent: FLOW.draft }),
+    FLOW.draft ? el("p", { className: "draft", textContent: FLOW.draft }) : "",
   ));
   bar.style.width = "100%";
   title.focus({ preventScroll: true });
