@@ -720,6 +720,9 @@ add_action('parse_request', function () {
     $html = file_get_contents(get_template_directory() . '/guide/' . $slug . '.html');
     if ($html === false) return;
     $base = get_template_directory_uri() . '/guide/';
+    foreach (['flow.css', 'flow.js'] as $asset) { // cache-busting, så rettelser slår igennem
+        $html = str_replace('assets/' . $asset . '"', 'assets/' . $asset . '?v=' . filemtime(get_template_directory() . '/guide/assets/' . $asset) . '"', $html);
+    }
     $html = preg_replace('#<head>#', '<head>' . "\n  " . '<base href="' . esc_url($base) . '">', $html, 1);
     $html = preg_replace_callback('#href="(index|' . implode('|', sg_guide_pages()) . ')\.html"#', function ($m) {
         return 'href="' . esc_url(home_url($m[1] === 'index' ? '/guide/' : '/guide/' . $m[1] . '/')) . '"';
