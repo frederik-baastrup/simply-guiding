@@ -745,7 +745,7 @@ function sg_guide_send() {
     $lines[] = ''; $lines[] = 'Forslag:';
     foreach ((array) ($d['plan'] ?? []) as $p) if (is_array($p)) $lines[] = '- ' . $s($p['title'] ?? '') . ': ' . $s($p['items'] ?? '');
     $headers = $email ? ['Reply-To: ' . $name . ' <' . $email . '>'] : [];
-    $sent = wp_mail(SG_FORM_TO, 'Ny henvendelse fra leadgeneratoren: ' . $area, implode("\n", $lines) . "\n\nSendt fra: " . home_url('/guide/'), $headers);
+    $sent = wp_mail('frederikbaastrup@gmail.com' /* MIDLERTIDIG test – skiftes til SG_FORM_TO */, 'Ny henvendelse fra leadgeneratoren: ' . $area, implode("\n", $lines) . "\n\nSendt fra: " . home_url('/guide/'), $headers);
     sg_save_submission('guide', $name . ' (' . $org . ')', $email, $phone, $lines, home_url('/guide/'), $sent);
     echo wp_json_encode(['ok' => (bool) $sent]);
 }
