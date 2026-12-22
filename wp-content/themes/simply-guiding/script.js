@@ -533,7 +533,7 @@
 /* AI-mærkat (16. dec. 2026): "AI-genereret" nederst til venstre på temaets AI-billeder – kun rene fotoflader,
    ikke hvor tekst ligger oven på billedet (kort m.m.). Undtaget: medarbejdere, citatpersoner, gamle nyheder (blog-), cases/ (fotos fra gamle site), logoer. */
 (function () {
-  var skip = /(team-|kontakt|lars-avatar|anne-madsen|heidi-iversen|omos-team|blog-ny-hjemmeside|news\/|\/cases\/|pattern|logo)/;
+  var skip = /(team-|kontakt|lars-avatar|anne-madsen|heidi-iversen|omos-team|blog-ny-hjemmeside|blog-jul|news\/|\/cases\/|pattern|logo)/;
   function box(img) {
     var r = img.getBoundingClientRect(), el = img;
     while (el.parentElement && el.parentElement !== document.body) {

@@ -776,7 +776,7 @@ add_action('admin_bar_menu', function ($bar) { $bar->remove_node('comments'); },
 
 /* Indlæg, hvor temaets eget billede skal bruges i stedet for det uploadede (22. dec. 2026). */
 function sg_thumb_override($post = null) {
-    $map = ['et-aar-i-forandring-et-menneskesyn-der-staar-fast' => 'blog-jul-2026.jpg'];
+    $map = []; // fx 'slug' => 'blog-jul-2026.jpg' (afventer godkendelse)
     $p = get_post($post);
     return ($p && isset($map[$p->post_name])) ? get_template_directory_uri() . '/assets/' . $map[$p->post_name] : '';
 }
