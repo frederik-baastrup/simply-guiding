@@ -773,3 +773,15 @@ add_action('admin_init', function () {
     remove_meta_box('dashboard_recent_comments', 'dashboard', 'normal');
 });
 add_action('admin_bar_menu', function ($bar) { $bar->remove_node('comments'); }, 999);
+
+/* Indlæg, hvor temaets eget billede skal bruges i stedet for det uploadede (22. dec. 2026). */
+function sg_thumb_override($post = null) {
+    $map = ['et-aar-i-forandring-et-menneskesyn-der-staar-fast' => 'blog-jul-2026.jpg'];
+    $p = get_post($post);
+    return ($p && isset($map[$p->post_name])) ? get_template_directory_uri() . '/assets/' . $map[$p->post_name] : '';
+}
+add_filter('post_thumbnail_html', function ($html, $post_id) {
+    $src = sg_thumb_override($post_id);
+    return $src ? '<img src="' . esc_url($src) . '" alt="" width="1600" height="1050" loading="lazy" decoding="async">' : $html;
+}, 10, 2);
+add_filter('post_thumbnail_url', function ($url, $post) { $src = sg_thumb_override($post); return $src ?: $url; }, 10, 2);
