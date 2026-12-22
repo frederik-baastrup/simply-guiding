@@ -753,3 +753,23 @@ function sg_guide_send() {
     sg_save_submission('guide', $name . ' (' . $org . ')', $email, $phone, $lines, home_url('/guide/'), $sent);
     echo wp_json_encode(['ok' => (bool) $sent]);
 }
+
+/* Kommentarer slået helt fra (22. dec. 2026): ingen kommentarer/pingbacks, ingen menupunkter, eksisterende skjules. */
+add_action('init', function () {
+    foreach (get_post_types() as $pt) { if (post_type_supports($pt, 'comments')) { remove_post_type_support($pt, 'comments'); remove_post_type_support($pt, 'trackbacks'); } }
+    if (get_option('default_comment_status') !== 'closed') { update_option('default_comment_status', 'closed'); update_option('default_ping_status', 'closed'); }
+}, 100);
+add_filter('comments_open', '__return_false', 20);
+add_filter('pings_open', '__return_false', 20);
+add_filter('comments_array', '__return_empty_array', 10);
+add_filter('xmlrpc_methods', function ($m) { unset($m['pingback.ping'], $m['pingback.extensions.getPingbacks']); return $m; });
+add_filter('wp_headers', function ($h) { unset($h['X-Pingback']); return $h; });
+add_filter('rest_endpoints', function ($e) { unset($e['/wp/v2/comments'], $e['/wp/v2/comments/(?P<id>[\d]+)']); return $e; });
+add_filter('feed_links_show_comments_feed', '__return_false');
+add_action('admin_menu', function () { remove_menu_page('edit-comments.php'); remove_submenu_page('options-general.php', 'options-discussion.php'); });
+add_action('admin_init', function () {
+    global $pagenow;
+    if ($pagenow === 'edit-comments.php' || $pagenow === 'options-discussion.php') { wp_safe_redirect(admin_url()); exit; }
+    remove_meta_box('dashboard_recent_comments', 'dashboard', 'normal');
+});
+add_action('admin_bar_menu', function ($bar) { $bar->remove_node('comments'); }, 999);
