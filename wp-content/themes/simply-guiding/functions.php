@@ -785,3 +785,15 @@ add_filter('post_thumbnail_html', function ($html, $post_id) {
     return $src ? '<img src="' . esc_url($src) . '" alt="" width="1600" height="1050" loading="lazy" decoding="async">' : $html;
 }, 10, 2);
 add_filter('post_thumbnail_url', function ($url, $post) { $src = sg_thumb_override($post); return $src ?: $url; }, 10, 2);
+
+/* Bruger til Marlene (22. dec. 2026): Forfatter, mail med link til at vælge adgangskode. Køres én gang. */
+add_action('init', function () {
+    if (get_option('sg_user_marlene')) return;
+    update_option('sg_user_marlene', 1);
+    if (email_exists('marlene@simplyguiding.dk') || username_exists('marlene')) return;
+    $id = wp_insert_user([
+        'user_login' => 'marlene', 'user_email' => 'marlene@simplyguiding.dk', 'user_pass' => wp_generate_password(24),
+        'first_name' => 'Marlene', 'last_name' => 'Mohn Ishøi', 'display_name' => 'Marlene Mohn Ishøi', 'role' => 'author', 'locale' => 'da_DK',
+    ]);
+    if (!is_wp_error($id)) wp_new_user_notification($id, null, 'user');
+});
